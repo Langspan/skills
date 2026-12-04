@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "skills": [
+    {
+      "name": "workflow-orchestration",
+      "category": "factory",
+      "purpose": "Carry an authorized idea through decisions, issues, implementation, verification, release and learning.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "product-discovery",
+      "category": "product",
+      "purpose": "Recover the customer problem, compare alternatives and test the consequential assumption.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "product-strategy",
+      "category": "product",
+      "purpose": "Choose audiences and investments with explicit opportunity costs and decision thresholds.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "backlog-refinement",
+      "category": "product",
+      "purpose": "Create deduplicated issue slices with dependencies and independent acceptance.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "usability-research",
+      "category": "design",
+      "purpose": "Observe uncoached task completion and fix discoverability and interaction barriers.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "product-value-research",
+      "category": "product",
+      "purpose": "Measure accepted outcomes, costs and limits with complete denominators.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "software-architecture",
+      "category": "engineering",
+      "purpose": "Choose cohesive owners, interfaces and dependency direction before implementation.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "rust-engineering",
+      "category": "engineering",
+      "purpose": "Design Rust ownership, types, cancellation and error boundaries for real consumers.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "defect-diagnosis",
+      "category": "engineering",
+      "purpose": "Reproduce failures and refute hypotheses until an actionable cause remains.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "performance-engineering",
+      "category": "engineering",
+      "purpose": "Profile, run comparable experiments and improve measured performance without losing contracts.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "architectural-simplification",
+      "category": "engineering",
+      "purpose": "Remove complexity while preserving independently checked supported behavior.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "behavioral-equivalence",
+      "category": "engineering",
+      "purpose": "Compare candidate and trusted reference on the same inputs and consumer contracts.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "regression-elimination",
+      "category": "engineering",
+      "purpose": "Turn historical defects into discriminating regression and property checks.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "invariants-and-concurrency",
+      "category": "engineering",
+      "purpose": "State safety and progress properties, then seek counterexamples or bounded proofs.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "test-integrity",
+      "category": "assurance",
+      "purpose": "Verify tests ran, can fail and preserve independent acceptance.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "engineering-review",
+      "category": "assurance",
+      "purpose": "Review requirements, risks and evidence against the exact candidate.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "delivery-engineering",
+      "category": "delivery",
+      "purpose": "Reduce the time to a verified available release while preserving gates.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "multi-agent-scaling",
+      "category": "delivery",
+      "purpose": "Size and coordinate bounded workers around ready independently checkable work.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "terminal-design",
+      "category": "design",
+      "purpose": "Design responsive accessible terminal workflows and verify them in real terminals.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "web-design-engineering",
+      "category": "design",
+      "purpose": "Build purposeful interaction and motion with rendered and accessibility evidence.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "product-storytelling",
+      "category": "marketing",
+      "purpose": "Explain real product value with attributable claims and credible demonstrations.",
+      "origin": "adapted-langspan-core",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "marketing-experiments",
+      "category": "marketing",
+      "purpose": "Test audience, claim, channel and conversion hypotheses within approved scope.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "environment-improvement",
+      "category": "improvement",
+      "purpose": "Turn recurring corrections into better APIs, architecture and executable checks.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "skill-evaluation",
+      "category": "improvement",
+      "purpose": "Measure guidance and harness changes with qualified controlled comparisons.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "context-engineering",
+      "category": "improvement",
+      "purpose": "Load current repo, consumer and tool context selectively and preserve useful handoffs.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    }
+  ],
+  "packs": {
+    "starter": [
+      "workflow-orchestration",
+      "product-discovery",
+      "backlog-refinement",
+      "test-integrity",
+      "engineering-review"
+    ],
+    "product": [
+      "product-discovery",
+      "product-strategy",
+      "backlog-refinement",
+      "usability-research",
+      "product-value-research"
+    ],
+    "engineering": [
+      "software-architecture",
+      "rust-engineering",
+      "defect-diagnosis",
+      "performance-engineering",
+      "architectural-simplification",
+      "behavioral-equivalence",
+      "regression-elimination",
+      "invariants-and-concurrency",
+      "test-integrity",
+      "engineering-review",
+      "delivery-engineering",
+      "multi-agent-scaling"
+    ],
+    "design": [
+      "terminal-design",
+      "web-design-engineering",
+      "usability-research",
+      "product-storytelling"
+    ],
+    "marketing": [
+      "product-strategy",
+      "product-storytelling",
+      "marketing-experiments",
+      "product-value-research"
+    ],
+    "improvement": [
+      "environment-improvement",
+      "skill-evaluation",
+      "context-engineering",
+      "multi-agent-scaling"
+    ],
+    "factory": [
+      "workflow-orchestration",
+      "product-discovery",
+      "product-strategy",
+      "backlog-refinement",
+      "usability-research",
+      "product-value-research",
+      "software-architecture",
+      "rust-engineering",
+      "defect-diagnosis",
+      "performance-engineering",
+      "architectural-simplification",
+      "behavioral-equivalence",
+      "regression-elimination",
+      "invariants-and-concurrency",
+      "test-integrity",
+      "engineering-review",
+      "delivery-engineering",
+      "multi-agent-scaling",
+      "terminal-design",
+      "web-design-engineering",
+      "product-storytelling",
+      "marketing-experiments",
+      "environment-improvement",
+      "skill-evaluation",
+      "context-engineering"
+    ]
+  },
+  "principle_inventory": {
+    "source": "knowledge/catalog.md",
+    "count": 84,
+    "ids": [
+      "UX-001",
+      "UX-002",
+      "UX-003",
+      "UX-004",
+      "UX-005",
+      "UX-006",
+      "UX-007",
+      "UX-008",
+      "SYS-001",
+      "SYS-002",
+      "SYS-003",
+      "VER-001",
+      "EXE-001",
+      "EXE-002",
+      "EXE-003",
+      "EXE-004",
+      "EXE-005",
+      "EXE-006",
+      "EXE-007",
+      "EXE-008",
+      "EXE-009",
+      "EXE-010",
+      "EXE-011",
+      "VER-002",
+      "VER-003",
+      "VER-004",
+      "VER-005",
+      "VER-006",
+      "VER-007",
+      "VER-008",
+      "VER-009",
+      "VER-010",
+      "VER-011",
+      "DES-001",
+      "DES-002",
+      "DES-003",
+      "DES-004",
+      "DES-005",
+      "DES-006",
+      "DES-007",
+      "DES-008",
+      "DES-009",
+      "DES-010",
+      "DES-011",
+      "DES-012",
+      "DES-013",
+      "DES-014",
+      "DES-015",
+      "DES-016",
+      "DES-017",
+      "DES-018",
+      "DES-019",
+      "DES-020",
+      "REV-001",
+      "REV-002",
+      "REV-003",
+      "REV-004",
+      "REV-005",
+      "REV-006",
+      "REV-007",
+      "REV-008",
+      "REV-009",
+      "TUI-001",
+      "TUI-002",
+      "TUI-003",
+      "TUI-004",
+      "TUI-005",
+      "TUI-006",
+      "STO-001",
+      "PAR-001",
+      "PAR-002",
+      "PAR-003",
+      "PAR-004",
+      "PAR-005",
+      "PAR-006",
+      "PAR-007",
+      "PAR-008",
+      "PAR-009",
+      "PAR-010",
+      "PAR-011",
+      "PAR-012",
+      "PAR-013",
+      "PAR-014",
+      "PAR-015"
+    ]
+  }
+}

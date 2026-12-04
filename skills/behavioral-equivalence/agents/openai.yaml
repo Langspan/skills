@@ -1,0 +1,4 @@
+interface:
+  display_name: "Behavioral Equivalence"
+  short_description: "Apply behavioral equivalence with evidence"
+  default_prompt: "Use $behavioral-equivalence to preserve observable behavior through a rewrite, port, refactor, migration or optimization."

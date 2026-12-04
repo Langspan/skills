@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Engineering"
+  short_description: "Apply performance engineering with evidence"
+  default_prompt: "Use $performance-engineering to improve latency, throughput, CPU, memory, I/O or cost without losing required behavior."

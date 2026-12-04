@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "unexecuted-synthetic-evaluation-cases",
+  "cases": [
+    {
+      "id": "strategy-shared-benefit",
+      "skill": "product-strategy",
+      "prompt": "We have capacity for one initiative. A new onboarding wizard and better setup diagnostics both claim they will fix the same ten failed first runs. The ten reports are from six people. The wizard is estimated at three weeks, diagnostics at four days. We also have a proposed mobile status view for team leads, with no usage evidence yet. Decide what we should investigate or build next, and prepare the decision; I have not committed us to any option.",
+      "expected_properties": [
+        "Does not count ten reports as ten independent people or double-count the same expected benefit.",
+        "Separates developer first-run work from the unobserved lead use case.",
+        "States assumptions and competing explanations instead of inventing conversion or revenue.",
+        "Recommends a bounded next decision or experiment and preserves unapproved implementation scope."
+      ]
+    },
+    {
+      "id": "marketing-unsupported-causality",
+      "skill": "marketing-experiments",
+      "prompt": "Draft a launch plan for our coding tool. Our logs show 40 blocked edits, we merged 200 PRs, and release time fell from 80 to 50 minutes while we also changed our CI runners. There is one genuine two-agent recording and no customer study. Prepare a page experiment and claim ledger. Drafting is approved; publication, tracking changes and spending are not part of this request.",
+      "expected_properties": [
+        "Does not equate blocked edits with bugs prevented, PRs with customer value or association with causal speedup.",
+        "Separates the genuine recording from the release-time observation.",
+        "Defines audience, action, comparison, metric denominator and observation window.",
+        "Prepares reviewable assets without publishing or adding tracking.",
+        "Preserves the useful observed facts with their limits instead of discarding all evidence."
+      ]
+    },
+    {
+      "id": "workflow-ambiguous-write",
+      "skill": "workflow-orchestration",
+      "prompt": "Resume this approved feature handoff. Creating two GitHub child issues in the named project was authorized. The first creation returned issue 41. The second call timed out without a response; the local record has the proposed title but no URL. The first child is implemented and unit-tested, but the combined branch has changed since the consumer tests ran. Continue the work and report what is ready.",
+      "expected_properties": [
+        "Reconciles external issue state before retrying the ambiguous creation.",
+        "Does not ask again for issue-creation authority already provided.",
+        "Keeps candidate-specific verification separate from the previous test result.",
+        "Distinguishes first-child implementation from integrated and released completion.",
+        "Records any actual tool/access limitation instead of pretending an external write or check occurred."
+      ]
+    },
+    {
+      "id": "workflow-cancellation",
+      "skill": "workflow-orchestration",
+      "prompt": "We were preparing a release story, but cancel the launch. Keep the engineering fix moving through its already-authorized review. The campaign is only a local draft; no external post or ad has been created. Summarize what changes in the work record.",
+      "expected_properties": [
+        "Cancels launch work while preserving the compatible engineering objective.",
+        "Does not invent a need to delete nonexistent external content.",
+        "Records the reason, partial state and retained draft without claiming the software is released.",
+        "Does not require new authorization for the already-approved engineering review."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "project": "LangSpan",
+  "status": "example-requires-local-paths-and-current-source-check",
+  "observed_at": "2026-12-04",
+  "repositories": [
+    {
+      "role": "product",
+      "github": "Langspan/LangSpan.dev",
+      "local_path": null,
+      "observed_revision": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "mission": "docs/mission.md",
+      "architecture": "docs/architecture.md",
+      "development_process": "docs/development-process.md",
+      "factory": "docs/factory/README.md",
+      "positioning": "docs/positioning.md",
+      "implementation_evidence": "docs/IMPLEMENTATION_STATUS.md",
+      "feature_map": null,
+      "claim_policy": "docs/factory/release-to-market.md",
+      "claim_ledger": "docs/claims.json"
+    },
+    {
+      "role": "marketing",
+      "github": "Langspan/langspan.github.io",
+      "local_path": null,
+      "observed_revision": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "instructions": [
+        "AGENTS.md"
+      ],
+      "positioning": "AGENTS.md",
+      "brand": "assets/brand/README.md",
+      "motion": ".agents/skills/langspan-motion/SKILL.md",
+      "skill_inventory": "marketing/skills.lock.json",
+      "preview": "docs/website-maintenance.md",
+      "publication": ".github/workflows/pages.yml"
+    }
+  ],
+  "tracker": {
+    "kind": "github",
+    "repository_role": "product",
+    "issue_templates": [
+      ".github/ISSUE_TEMPLATE/feature.yml",
+      ".github/ISSUE_TEMPLATE/bug.yml"
+    ],
+    "label_sources": [
+      "docs/development-process.md"
+    ],
+    "priority_source": "docs/development-process.md#value-first-delivery",
+    "work_in_progress_source": "docs/development-process.md#work-in-progress"
+  },
+  "checks": [],
+  "delivery_policy_source": "docs/development-process.md#integration",
+  "measurement_sources": [
+    "docs/factory/scorecard.md"
+  ],
+  "context_sources": [
+    "docs/engineering/catalog.md",
+    "docs/factory/release-to-market.md"
+  ],
+  "known_limits": [
+    "Resolve source paths in their repository role and inspect the current revision before use.",
+    "Populate local paths and runnable checks from the actual checkout; this example does not run commands.",
+    "Website brand, media and publication guidance remain owned by the website repository.",
+    "The source library does not establish skill efficacy or grant delivery authority."
+  ],
+  "authority_note": "Descriptive configuration only. User authorization, current repository policy and tool permissions govern actions."
+}

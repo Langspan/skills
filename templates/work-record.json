@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "work_id": "local-example",
+  "state": "captured",
+  "requested_outcome": "",
+  "requested_stopping_point": "decision",
+  "repositories": [],
+  "source_refs": [],
+  "decision_refs": [],
+  "authority": {
+    "recorded_from": "",
+    "scope": [],
+    "exclusions": [],
+    "unresolved": []
+  },
+  "constraints": [],
+  "acceptance": [],
+  "dependencies": [],
+  "issue_refs": [],
+  "candidate_refs": [],
+  "evidence_refs": [],
+  "delivery_refs": [],
+  "claim_refs": [],
+  "external_operations": [],
+  "blockers": [],
+  "next_action": "Recover the source observation and existing decisions.",
+  "outcome": null,
+  "updated_at": null
+}

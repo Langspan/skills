@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project": "Example project",
+  "status": "example-requires-configuration",
+  "observed_at": null,
+  "repositories": [
+    {
+      "role": "product",
+      "github": "OWNER/PRODUCT",
+      "local_path": null,
+      "observed_revision": null,
+      "instructions": ["AGENTS.md"],
+      "mission": null,
+      "architecture": null,
+      "development_process": null,
+      "feature_map": null,
+      "claim_policy": null
+    },
+    {
+      "role": "marketing",
+      "github": "OWNER/WEBSITE",
+      "local_path": null,
+      "observed_revision": null,
+      "instructions": ["AGENTS.md"],
+      "positioning": null,
+      "brand": null,
+      "motion": null,
+      "preview": null,
+      "publication": null
+    }
+  ],
+  "tracker": {
+    "kind": "github",
+    "repository_role": "product",
+    "issue_templates": [],
+    "label_sources": [],
+    "priority_source": null,
+    "work_in_progress_source": null
+  },
+  "checks": [],
+  "delivery_policy_source": null,
+  "measurement_sources": [],
+  "context_sources": [],
+  "known_limits": [],
+  "authority_note": "Descriptive configuration only. Use current user authorization, repository policy and tool permissions for actions."
+}

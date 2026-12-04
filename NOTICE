@@ -1,0 +1,25 @@
+LangSpan Skills
+Copyright 2026 the LangSpan authors
+
+Original collection and adaptations are provided under Apache License 2.0.
+Private repository visibility does not change the notices for upstream material.
+
+This collection adapts nineteen skill methods and selected knowledge documents
+from Langspan/LangSpan.dev at commit 9927ef9d7926189b4247cee6b4305367f3e82cea,
+licensed under Apache License 2.0. Source instructions were changed for portability,
+self-contained references, explicit evidence limits and project-specific adapters.
+Per-skill provenance identifies those adaptations. See LICENSE and licenses/.
+
+Some upstream methods adapt Matt Pocock's skills under the MIT License.
+The notice is retained in licenses/Matt-Pocock-MIT.txt and affected skill packages.
+
+The upstream LangSpan NOTICE attributes selected writing guidance to the Google
+developer documentation style guide, created by Google LLC under CC BY 4.0:
+https://developers.google.com/style
+https://creativecommons.org/licenses/by/4.0/
+See licenses/LangSpan-upstream-NOTICE.txt for the complete upstream notice.
+
+Video references identify Lauren Tan and @thehypekevin as source authors.
+This collection includes original synthesis and metadata, not complete video
+transcripts. No endorsement by source authors or referenced projects is implied.
+Their reported numerical results are not claims of this collection's efficacy.

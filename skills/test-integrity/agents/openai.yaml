@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Integrity"
+  short_description: "Apply test integrity with evidence"
+  default_prompt: "Use $test-integrity to determine whether a passing result supports its claim. Use before relying on green tests, when tests, fixtures, golden outputs, benchmarks or CI change, when zero tests run, or when validating agent completion and verification evidence."

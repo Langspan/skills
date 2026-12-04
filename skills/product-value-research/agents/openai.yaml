@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Value Research"
+  short_description: "Apply product value research with evidence"
+  default_prompt: "Use $product-value-research to measure whether a product or workflow improves accepted outcomes for its cost. Use for dogfood studies, productivity or adoption claims, matched comparisons, cost per accepted change, and research that must retain failures and honest denominators."

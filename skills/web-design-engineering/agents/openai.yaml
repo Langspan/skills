@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Design Engineering"
+  short_description: "Apply web design engineering with evidence"
+  default_prompt: "Use $web-design-engineering to design, build or review web interaction, product pages, demos and motion. Use for responsiveness, touch, accessibility, interruptible animation, reduced motion, truthful media and rendered desktop/phone verification."

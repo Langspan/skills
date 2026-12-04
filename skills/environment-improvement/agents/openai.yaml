@@ -1,0 +1,4 @@
+interface:
+  display_name: "Environment Improvement"
+  short_description: "Turn recurring agent mistakes into durable checks"
+  default_prompt: "Use $environment-improvement to turn this recurring agent mistake into a verified prevention mechanism."

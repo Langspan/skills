@@ -1,0 +1,4 @@
+interface:
+  display_name: "Usability Research"
+  short_description: "Apply usability research with evidence"
+  default_prompt: "Use $usability-research to observe and improve how people discover, understand and complete a task. Use for confusing onboarding, navigation, labels, error recovery, setup, attention design, or evaluation of task completion without coaching."

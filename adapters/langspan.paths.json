@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-04",
+  "method": "GitHub recursive tree at pinned revision; non-truncated tree plus direct content reads for claims, issue forms, implementation status, brand, maintenance and Pages workflow.",
+  "repositories": [
+    {
+      "repository": "Langspan/LangSpan.dev",
+      "revision": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "tree_truncated": false,
+      "paths": [
+        {
+          "path": "AGENTS.md",
+          "exists": true,
+          "blob_sha": "5476c09a25aa0ff5c65372f0bb7b9c037dc92e9b"
+        },
+        {
+          "path": "docs/mission.md",
+          "exists": true,
+          "blob_sha": "bfdcd738689f5f5cfa5bfb45a220f2e5fe602c9a"
+        },
+        {
+          "path": "docs/architecture.md",
+          "exists": true,
+          "blob_sha": "b9452d8f3abf6af4cc015e2be8a51d30eee0360b"
+        },
+        {
+          "path": "docs/development-process.md",
+          "exists": true,
+          "blob_sha": "6cfa4a8290fadc8a8d2979e085b2a5385158887e"
+        },
+        {
+          "path": "docs/factory/README.md",
+          "exists": true,
+          "blob_sha": "ab1a637d96bc191011bd7abaa9f22e8ff5674822"
+        },
+        {
+          "path": "docs/positioning.md",
+          "exists": true,
+          "blob_sha": "2657dd2753bfc6d33e0a60057df75e2f889aa2f2"
+        },
+        {
+          "path": "docs/IMPLEMENTATION_STATUS.md",
+          "exists": true,
+          "blob_sha": "a2ea96a10d069b26fa7f3e5ec412e5e38bc8811e"
+        },
+        {
+          "path": "docs/claims.json",
+          "exists": true,
+          "blob_sha": "15d72e03d681bc7449c51cf03fa9fc0edc194a9e"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature.yml",
+          "exists": true,
+          "blob_sha": "2efe909c9cca5cf95aecc158d4e20c37c6caba48"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug.yml",
+          "exists": true,
+          "blob_sha": "a594673b4392e587bbac634fac29284a81f48976"
+        },
+        {
+          "path": "docs/factory/scorecard.md",
+          "exists": true,
+          "blob_sha": "c6cc999c71bad1adfc6c846100d3ee566e670ec8"
+        },
+        {
+          "path": "docs/engineering/catalog.md",
+          "exists": true,
+          "blob_sha": "914799b693808a6f2e6b5c3048efe77196c8a5d6"
+        },
+        {
+          "path": "docs/factory/release-to-market.md",
+          "exists": true,
+          "blob_sha": "a78738b2e267d8a6064fbf1ffad1d0af6ad132c5"
+        }
+      ]
+    },
+    {
+      "repository": "Langspan/langspan.github.io",
+      "revision": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "tree_truncated": false,
+      "paths": [
+        {
+          "path": "AGENTS.md",
+          "exists": true,
+          "blob_sha": "35e4b9b0e31d5b7c42795f301c4d93dfe6b8da45"
+        },
+        {
+          "path": "assets/brand/README.md",
+          "exists": true,
+          "blob_sha": "5b123010aa8832cd903f955ab362ad49f6e976dd"
+        },
+        {
+          "path": ".agents/skills/langspan-motion/SKILL.md",
+          "exists": true,
+          "blob_sha": "25e6c871a481251387a7b2d8c8c0ab99db1e02fb"
+        },
+        {
+          "path": "marketing/skills.lock.json",
+          "exists": true,
+          "blob_sha": "d25441926de43d8d867d8ba0a59c888929bccc5a"
+        },
+        {
+          "path": "docs/website-maintenance.md",
+          "exists": true,
+          "blob_sha": "e28779f8e33b90f17c3b07332510e55bec45ae34"
+        },
+        {
+          "path": ".github/workflows/pages.yml",
+          "exists": true,
+          "blob_sha": "6786d8810dc31c9b70a3c97fe27e33c3615cf070"
+        }
+      ]
+    }
+  ]
+}

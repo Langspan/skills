@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Storytelling"
+  short_description: "Apply product storytelling with evidence"
+  default_prompt: "Use $product-storytelling to write a truthful product story for a demo, launch, release note, case study, page, announcement or recording."

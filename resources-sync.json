@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "copies": {
+    "adapters/README.md": [
+      "skills/marketing-experiments/references/repo-adapter.md",
+      "skills/product-strategy/references/repo-adapter.md",
+      "skills/workflow-orchestration/references/repo-adapter.md"
+    ],
+    "adapters/repo.example.json": [
+      "skills/marketing-experiments/assets/repo.example.json",
+      "skills/product-strategy/assets/repo.example.json",
+      "skills/workflow-orchestration/assets/repo.example.json"
+    ],
+    "templates/claims.md": [
+      "skills/marketing-experiments/assets/claims.md",
+      "skills/workflow-orchestration/assets/claims.md"
+    ],
+    "templates/decision.md": [
+      "skills/product-strategy/assets/decision.md",
+      "skills/workflow-orchestration/assets/decision.md"
+    ],
+    "templates/evidence.md": [
+      "skills/marketing-experiments/assets/evidence.md",
+      "skills/workflow-orchestration/assets/evidence.md"
+    ],
+    "templates/idea.md": [
+      "skills/workflow-orchestration/assets/idea.md"
+    ],
+    "templates/issue.md": [
+      "skills/workflow-orchestration/assets/issue.md"
+    ],
+    "templates/marketing-experiment.md": [
+      "skills/marketing-experiments/assets/marketing-experiment.md",
+      "skills/workflow-orchestration/assets/marketing-experiment.md"
+    ],
+    "templates/work-record.json": [
+      "skills/workflow-orchestration/assets/work-record.json"
+    ],
+    "workflows/idea-to-release.md": [
+      "skills/workflow-orchestration/references/idea-to-release.md"
+    ],
+    "workflows/release-to-market.md": [
+      "skills/marketing-experiments/references/release-to-market.md",
+      "skills/workflow-orchestration/references/release-to-market.md"
+    ],
+    "workflows/verification-and-recovery.md": [
+      "skills/workflow-orchestration/references/verification-and-recovery.md"
+    ],
+    "templates/feature-map.json": [
+      "skills/engineering-review/assets/feature-map.json"
+    ]
+  }
+}

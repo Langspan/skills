@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Discovery"
+  short_description: "Apply product discovery with evidence"
+  default_prompt: "Use $product-discovery to investigate a rough idea or opportunity before committing scope."

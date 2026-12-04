@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product strategy"
+  short_description: "Choose product investments with evidence"
+  default_prompt: "Use $product-strategy to compare these product investments and recommend the next decision."

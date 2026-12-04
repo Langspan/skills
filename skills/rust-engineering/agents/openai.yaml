@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Engineering"
+  short_description: "Apply rust engineering with evidence"
+  default_prompt: "Use $rust-engineering to choose Rust types, ownership, borrowing, error boundaries and resource lifetimes."

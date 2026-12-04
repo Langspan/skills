@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Architecture"
+  short_description: "Apply software architecture with evidence"
+  default_prompt: "Use $software-architecture to design ownership, interfaces and separation of concerns before implementation."

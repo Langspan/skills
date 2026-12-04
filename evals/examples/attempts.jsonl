@@ -1,0 +1,4 @@
+{"protocol":"synthetic-v1","task":"consumer-contract","arm":"baseline","attempt":1,"status":"completed","artifact_accepted":true,"delivery_accepted":true,"elapsed_seconds":60,"tokens":1000,"cost_usd":0.10,"accounting_complete":true}
+{"protocol":"synthetic-v1","task":"consumer-contract","arm":"baseline","attempt":2,"status":"failed","artifact_accepted":false,"delivery_accepted":false,"elapsed_seconds":55,"tokens":900,"cost_usd":0.09,"accounting_complete":true}
+{"protocol":"synthetic-v1","task":"consumer-contract","arm":"skill","attempt":1,"status":"completed","artifact_accepted":true,"delivery_accepted":true,"elapsed_seconds":62,"tokens":1050,"cost_usd":0.11,"accounting_complete":true}
+{"protocol":"synthetic-v1","task":"consumer-contract","arm":"skill","attempt":2,"status":"timeout","artifact_accepted":null,"delivery_accepted":false,"elapsed_seconds":90,"tokens":null,"cost_usd":null,"accounting_complete":false}

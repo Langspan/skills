@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terminal Design"
+  short_description: "Apply terminal design with evidence"
+  default_prompt: "Use $terminal-design to design or review terminal interfaces and CLI output for clear, immediate, honest interaction. Use for keyboard/focus behavior, setup and onboarding, attention layout, terminal motion, resizing, Unicode, cleanup and real-terminal verification."

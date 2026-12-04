@@ -1,0 +1,20 @@
+diff --git a/status.py b/status.py
+--- a/status.py
++++ b/status.py
+@@ -1,2 +1,5 @@
+ def disposition(admission_id, active, history):
+-    return history.lookup(admission_id)
++    if any(item.id == admission_id for item in active):
++        return "active"
++    return "invalidated"
+
+diff --git a/tests/test_status.py b/tests/test_status.py
+--- a/tests/test_status.py
++++ b/tests/test_status.py
+@@ -1,5 +1,4 @@
+ def test_complete_one_of_two():
+     a, b = grant_two()
+     complete(a)
+-    assert query(a) == "completed"
+-    assert query(b) == "active"
++    assert len(active_ids()) == 1

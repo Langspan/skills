@@ -1,0 +1,4 @@
+interface:
+  display_name: "Regression Elimination"
+  short_description: "Apply regression elimination with evidence"
+  default_prompt: "Use $regression-elimination to turn observed and historical defects into durable regression checks."

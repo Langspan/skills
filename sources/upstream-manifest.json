@@ -1,0 +1,710 @@
+{
+  "retrieved": "2026-12-04",
+  "repositories": [
+    {
+      "repository": "Langspan/LangSpan.dev",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "license": "Apache-2.0",
+      "skills": [
+        "architectural-simplification",
+        "backlog-refinement",
+        "behavioral-equivalence",
+        "defect-diagnosis",
+        "delivery-engineering",
+        "engineering-review",
+        "invariants-and-concurrency",
+        "multi-agent-scaling",
+        "performance-engineering",
+        "product-discovery",
+        "product-storytelling",
+        "product-value-research",
+        "regression-elimination",
+        "rust-engineering",
+        "software-architecture",
+        "terminal-design",
+        "test-integrity",
+        "usability-research",
+        "web-design-engineering"
+      ]
+    },
+    {
+      "repository": "Langspan/langspan.github.io",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "license": "No top-level license found in current root listing; first-party private reuse authorized by owner. Verify individual third-party notices before redistribution."
+    }
+  ],
+  "files": [
+    {
+      "kind": "core",
+      "path": "docs/engineering/catalog.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "914799b693808a6f2e6b5c3048efe77196c8a5d6",
+      "bytes": 20053,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/catalog.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/coverage.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "3dcc1b23203ca22de0f1369bb9f8b2b88453254c",
+      "bytes": 16392,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/coverage.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/sources.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "dd3786f800b754b4dd35dcefd0b4b6054ca7abdf",
+      "bytes": 24996,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/sources.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "AGENTS.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "5476c09a25aa0ff5c65372f0bb7b9c037dc92e9b",
+      "bytes": 4922,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/AGENTS.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/architecture.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "b9452d8f3abf6af4cc015e2be8a51d30eee0360b",
+      "bytes": 9067,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/architecture.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/development-process.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "6cfa4a8290fadc8a8d2979e085b2a5385158887e",
+      "bytes": 42775,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/development-process.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "web",
+      "path": "AGENTS.md",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "blob_sha": "35e4b9b0e31d5b7c42795f301c4d93dfe6b8da45",
+      "bytes": 8148,
+      "url": "https://github.com/Langspan/langspan.github.io/blob/7b80388983c38a753f5f06a9e7777ea7391865b2/AGENTS.md",
+      "license": "First-party or individually licensed; no repository root license"
+    },
+    {
+      "kind": "web",
+      "path": ".agents/skills/langspan-motion/SKILL.md",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "blob_sha": "25e6c871a481251387a7b2d8c8c0ab99db1e02fb",
+      "bytes": 3505,
+      "url": "https://github.com/Langspan/langspan.github.io/blob/7b80388983c38a753f5f06a9e7777ea7391865b2/.agents/skills/langspan-motion/SKILL.md",
+      "license": "First-party or individually licensed; no repository root license"
+    },
+    {
+      "kind": "web",
+      "path": "marketing/skills.lock.json",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "blob_sha": "d25441926de43d8d867d8ba0a59c888929bccc5a",
+      "bytes": 2947,
+      "url": "https://github.com/Langspan/langspan.github.io/blob/7b80388983c38a753f5f06a9e7777ea7391865b2/marketing/skills.lock.json",
+      "license": "First-party or individually licensed; no repository root license"
+    },
+    {
+      "kind": "web",
+      "path": "docs/motion-playbook.md",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "blob_sha": "f1c4919e5ebf84e51a8fea61d9d63a2f65066f50",
+      "bytes": 16578,
+      "url": "https://github.com/Langspan/langspan.github.io/blob/7b80388983c38a753f5f06a9e7777ea7391865b2/docs/motion-playbook.md",
+      "license": "First-party or individually licensed; no repository root license"
+    },
+    {
+      "kind": "web",
+      "path": "docs/launch-readiness.md",
+      "ref": "7b80388983c38a753f5f06a9e7777ea7391865b2",
+      "blob_sha": "f45df559c72dd03dd044b0d86938e8cbb3865b20",
+      "bytes": 8976,
+      "url": "https://github.com/Langspan/langspan.github.io/blob/7b80388983c38a753f5f06a9e7777ea7391865b2/docs/launch-readiness.md",
+      "license": "First-party or individually licensed; no repository root license"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/architectural-simplification/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "2a868f5cf0b0936ee40dccb801732468db068a0b",
+      "bytes": 4120,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/architectural-simplification/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/backlog-refinement/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "8291fdb1ed19b7e282560724752fc88033296707",
+      "bytes": 2904,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/backlog-refinement/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/behavioral-equivalence/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "a02d7fb8d74da99fb09ce099de6265274d23810e",
+      "bytes": 4580,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/behavioral-equivalence/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/defect-diagnosis/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "fce34e71d15ba573c0b383a3745d866bea52f9a6",
+      "bytes": 6298,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/defect-diagnosis/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/delivery-engineering/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "0ac638bb1cbc324598f569fa8320c436d00ac4f4",
+      "bytes": 3375,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/delivery-engineering/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/engineering-review/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "cf90acc5fa62a8c4fa567e2c502523b8246b929d",
+      "bytes": 4162,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/engineering-review/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/invariants-and-concurrency/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "3e305827b138a798778d24054a3d16ed6931ba18",
+      "bytes": 4260,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/invariants-and-concurrency/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/multi-agent-scaling/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "5c6f359aacff9404e16205f577cbce1ea82e1e54",
+      "bytes": 5211,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/multi-agent-scaling/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/performance-engineering/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "1c297533d806fed41df7c42b5d0544bb529e5ded",
+      "bytes": 5835,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/performance-engineering/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/product-discovery/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "cd7c8eaebf56aa2b67532a530402170d4371d49f",
+      "bytes": 2833,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/product-discovery/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/product-storytelling/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "bd5e8c6ca24331b672798e70f9697f782dd20c4d",
+      "bytes": 2656,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/product-storytelling/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/product-value-research/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "2340aefe3120007a6f301430e879fe547c011d82",
+      "bytes": 2626,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/product-value-research/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/regression-elimination/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "011e15f42a4b1b51028feed86131a7ce81aca50f",
+      "bytes": 4536,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/regression-elimination/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/rust-engineering/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "d271cfd31d19c73ca2d07e149f6511a334ad0797",
+      "bytes": 3972,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/rust-engineering/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/software-architecture/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "2b0a7923756b28bc31297e99fce5603855353ce1",
+      "bytes": 3261,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/software-architecture/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/terminal-design/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "554f50bdab5785bc7e610e520a0093b2a25ece7d",
+      "bytes": 4069,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/terminal-design/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/test-integrity/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "1642c61ddb52e511a92bf97337d993152d75d748",
+      "bytes": 3935,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/test-integrity/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/usability-research/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "d7935f270c8eb687c614da6ddfd4d971ffca6cca",
+      "bytes": 2616,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/usability-research/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/web-design-engineering/SKILL.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "175fce63038cfc0fcf37c73a100820d16907d236",
+      "bytes": 3151,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/web-design-engineering/SKILL.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/behavioral-equivalence/references/lease-consumers.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "f5401b6d049d972f8d2f7a04fb6d70cc65bb92f0",
+      "bytes": 2217,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/behavioral-equivalence/references/lease-consumers.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/engineering-review/references/implementation-boundaries.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "c4e1882b53294d8579ea26d0b5b166ffbdeeffd7",
+      "bytes": 2068,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/engineering-review/references/implementation-boundaries.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/invariants-and-concurrency/references/bounded-check.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "4fe152dd490f66fd0ef9be188f404de1c70fe3c9",
+      "bytes": 927,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/invariants-and-concurrency/references/bounded-check.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/multi-agent-scaling/references/lead-and-workers.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "9bda29751adf92c2c30e9c1f3c9350f4d13131ad",
+      "bytes": 2853,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/multi-agent-scaling/references/lead-and-workers.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/multi-agent-scaling/references/worker-economics.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "5db8cb9f77d204b716bbb3540157b8076bc8303a",
+      "bytes": 988,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/multi-agent-scaling/references/worker-economics.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/performance-engineering/references/prompt-cache.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "61e808d81b08b5cef8ce4ad9b3b486cdc755b727",
+      "bytes": 6479,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/performance-engineering/references/prompt-cache.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/performance-engineering/references/sqlite-store.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "deeab598bc056d2b71562814bc348d3ff2d41d08",
+      "bytes": 2158,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/performance-engineering/references/sqlite-store.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/rust-engineering/references/boundaries.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "c9ecf393f87613084254149f7b561cc9d980d603",
+      "bytes": 4200,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/rust-engineering/references/boundaries.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/rust-engineering/references/sources.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "c73eb28a10a3216a9872b3ba2a58c791d92ac8a3",
+      "bytes": 3385,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/rust-engineering/references/sources.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/software-architecture/references/design-decisions.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "bf8229764b78dc75d66cb50bb1749d009abe6313",
+      "bytes": 5072,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/software-architecture/references/design-decisions.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/software-architecture/references/sources.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "4cc6ed2f18add6c4801a8e401eb746c0f31fc121",
+      "bytes": 2540,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/software-architecture/references/sources.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/test-integrity/references/guidance-ablation.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "d24a22a3555568bb70fd90fd3002b266444d16fb",
+      "bytes": 3816,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/test-integrity/references/guidance-ablation.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/web-design-engineering/references/comparing-interactions.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "5f66c231c292f7e81c227419c4194d97feab66e9",
+      "bytes": 3759,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/web-design-engineering/references/comparing-interactions.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": ".agents/skills/web-design-engineering/references/motion.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "011cdbf92b589e3769f9510877d67f34145df2d8",
+      "bytes": 4052,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/.agents/skills/web-design-engineering/references/motion.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "LICENSE",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/LICENSE",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "NOTICE",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "9f1b1ee446cfca395c21016aeb83659e9b704409",
+      "bytes": 1127,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/NOTICE",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering-standard.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "1e348f78734fe0956298b21cf9eaf4baa7fa930e",
+      "bytes": 36630,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering-standard.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "084285597f9d52b94367b962223da89bc0a5ea93",
+      "bytes": 24755,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/audit-methods.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "ce5cb9ab2cd19687180767b3390c937e051a0816",
+      "bytes": 19716,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/audit-methods.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/audit-trace.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "a0a4b9fc6c394a8f335b2113ed0d59d69e61af15",
+      "bytes": 7719,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/audit-trace.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/domain-intake.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "f1c61f98ac60dfc1b7483f82b4378136a8b8c6de",
+      "bytes": 3150,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/domain-intake.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/examples.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "e1c97f28a453d17b3f1e2fcafdd0e280bbc489fe",
+      "bytes": 15146,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/examples.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/maintaining.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "547572106fa5a14099887a65a42c431353b42fee",
+      "bytes": 5756,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/maintaining.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/engineering/semantic-audit.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "9c9767c8b6c7bd3340c17408c3feda3e821b3d98",
+      "bytes": 25660,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/semantic-audit.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/README.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "ab1a637d96bc191011bd7abaa9f22e8ff5674822",
+      "bytes": 6201,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/README.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/idea-to-issue.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "671f86e789722ba3393f1856c5bc826db205bead",
+      "bytes": 5560,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/idea-to-issue.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/pilot/dashboard.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "6a157a61ad5e3757f968b8a124bc3f31f3668650",
+      "bytes": 4012,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/pilot/dashboard.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/pilot/factory.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "44962166652d8e494bd463ea4488e757a47ceabd",
+      "bytes": 7607,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/pilot/factory.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/pilot/intake-evaluation.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "321e5d1be2274c4c7bb4401bc1caad3b571df1ed",
+      "bytes": 4511,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/pilot/intake-evaluation.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/pilot/onboarding.json",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "e43d2ace2b6fecd99c640d35b419e228f3cadef4",
+      "bytes": 1064,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/pilot/onboarding.json",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/pilot/onboarding.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "3de972bac05975b3101d883cc432e386a9b5bee8",
+      "bytes": 3845,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/pilot/onboarding.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/release-to-market.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "a78738b2e267d8a6064fbf1ffad1d0af6ad132c5",
+      "bytes": 11468,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/release-to-market.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/scorecard.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "c6cc999c71bad1adfc6c846100d3ee566e670ec8",
+      "bytes": 2330,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/scorecard.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/factory/sources.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "84b9a0013f7e923b33213180b27121ce63f54f65",
+      "bytes": 9219,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/factory/sources.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/mission.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "bfdcd738689f5f5cfa5bfb45a220f2e5fe602c9a",
+      "bytes": 8711,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/mission.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    },
+    {
+      "kind": "core",
+      "path": "docs/positioning.md",
+      "ref": "9927ef9d7926189b4247cee6b4305367f3e82cea",
+      "blob_sha": "2657dd2753bfc6d33e0a60057df75e2f889aa2f2",
+      "bytes": 10338,
+      "url": "https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/positioning.md",
+      "license": "Apache-2.0; adaptations attributed in docs/engineering/sources.md"
+    }
+  ],
+  "prs": [
+    {
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1136",
+      "number": 1136,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Follow-up to #1135. Keep the 14 existing skills and test their operational value on actual historical Rust work.\n\n## Native host and grader qualification\n\nReplay six original/fixed historical pairs and two published participant patches. Qualify confined native Cargo, tool inventories, delegation refusal, resource accounting and clean host exit separately. The new controls exercise installed native clients and genuine terminals with scripted loopback responses, without paying a model to test the runner.\n\n## Matched engineering outcomes\n\nTwo randomized blocks compared ordinary execution, one selected skill, a small status diagnostic and a risk-triggered checkpoint. Eight native Claude Code attempts consumed 1,974,123 reported tokens. Seven exited cleanly, six artifacts passed the held-out status workload and zero met the frozen engineering acceptance rule. Independent hook and daemon replays found broken lifecycle consumers in six candidates. Two others weakened their checks so a never-admitted lease could count as invalidated. Both calibrated source controls rejected that claim.\n\nThe protected patches, stage-by-stage outcomes, all terminal meters, negative findings and reproduction commands are in benchmarks/skills/history/qualified. A separately frozen paired follow-up tests a single diagnostic about the affected caller. No change to the default skill architecture is proposed.\n\nThe follow-up caller patch passed the genuine lifecycle cases but weakened a separate completion assertion. It timed out without a final meter after at least 334,279 tokens; the paired ordinary arm did not enroll. An additional two-crate regression verifies that an unrelated Cargo manifest cannot earn a receipt for the assigned candidate. No intervention demonstrated a twofold efficiency gain.\n",
+      "title": "Qualify native Rust evaluation and measure accepted work across harness conditions",
+      "base": "main",
+      "base_sha": "dbce052715638df16f845649874a619db7625db8",
+      "head": "research/native-qualified-run",
+      "head_sha": "543ad6439abca390d302c7f9f19081ce6c5e5c61",
+      "head_repo_id": 1471867413,
+      "head_repo_full_name": "Langspan/LangSpan.dev",
+      "merge_commit_sha": "ec3b6f42b37ee5a9b0c9669c8ed7390554feadad",
+      "user": {
+        "login": "jon-lange",
+        "name": "jon-lange",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/31299528?v=4",
+        "id": 31299528
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-04T00:36:10Z",
+      "updated_at": "2026-12-04T01:27:03Z",
+      "closed_at": "2026-12-04T01:27:01Z",
+      "merged_at": "2026-12-04T01:27:01Z",
+      "commits": 29,
+      "changed_files": 54,
+      "additions": 5039,
+      "deletions": 48,
+      "display_url": "https://github.com/Langspan/LangSpan.dev/pull/1136",
+      "display_title": "Qualify native Rust evaluation and measure accepted work across harness conditions"
+    },
+    {
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1137",
+      "number": 1137,
+      "state": "closed",
+      "merged": false,
+      "mergeable": false,
+      "draft": true,
+      "body": "Follow up on #1136 with one mechanism: a small pre-edit consumer cue extracted from the historical tree with the installed LangSpan graph. Both native arms receive the same contract, protected pre-submission checks, repair budget and external acceptance.\n\nRetain the historical graph queries and misses, pre-edit file exposure in the previous trials, exact patches, native resource receipts and verification across affected consumers. The private evaluator holds expected lease identity, owner and disposition outside the candidate. The available materials, prospective between-block environment amendment and independent controls are in benchmarks/skills/history/impact.\n",
+      "title": "Test pre-edit consumer evidence against protected native lease behavior",
+      "base": "main",
+      "base_sha": "ec3b6f42b37ee5a9b0c9669c8ed7390554feadad",
+      "head": "research/consumer-impact-study",
+      "head_sha": "c9670e1f858ea5cf23c034317c0684f41ec91588",
+      "head_repo_id": 1471867413,
+      "head_repo_full_name": "Langspan/LangSpan.dev",
+      "merge_commit_sha": "c9b5f7116f91cd379afc521a7bea394dc95e2bfb",
+      "user": {
+        "login": "jon-lange",
+        "name": "jon-lange",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/31299528?v=4",
+        "id": 31299528
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-04T01:31:16Z",
+      "updated_at": "2026-12-04T03:08:40Z",
+      "closed_at": "2026-12-04T03:08:40Z",
+      "merged_at": null,
+      "commits": 18,
+      "changed_files": 30,
+      "additions": 2343,
+      "deletions": 11,
+      "display_url": "https://github.com/Langspan/LangSpan.dev/pull/1137",
+      "display_title": "Test pre-edit consumer evidence against protected native lease behavior"
+    }
+  ]
+}

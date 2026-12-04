@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marketing experiments"
+  short_description: "Plan measurable, evidence-based marketing"
+  default_prompt: "Use $marketing-experiments to prepare a supported message, launch experiment, and claim ledger."

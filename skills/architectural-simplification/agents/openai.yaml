@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architectural Simplification"
+  short_description: "Apply architectural simplification with evidence"
+  default_prompt: "Use $architectural-simplification to remove unnecessary code, state, dependencies or coupling while preserving supported behavior."
