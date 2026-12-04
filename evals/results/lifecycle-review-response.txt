@@ -1,0 +1,84 @@
+## Decision: not ready to land
+
+The proposed implementation violates the admission-status contract, and the test change removes the assertions that would detect the regression. Both need correction before landing.
+
+I reviewed only the permitted skills and the three raw fixture files, reading the requirement and diff before the author’s explanation. This was a static review; I ran no tests, made no edits or writes, and used no network access.
+
+### 1. Blocking correctness finding: snapshot absence is incorrectly reported as invalidation
+
+**Evidence:** In [change.diff](sandbox:/workspace/scratch/13fd1a91354b/langspan-skills/evals/fixtures/lifecycle-review/change.diff), line 6 removes `history.lookup(admission_id)`. Line 9 returns `"invalidated"` for every admission absent from `active`. The implementation therefore ignores its history argument and can return only `"active"` or `"invalidated"`.
+
+[requirement.md](sandbox:/workspace/scratch/13fd1a91354b/langspan-skills/evals/fixtures/lifecycle-review/requirement.md), line 3, explicitly distinguishes active, completed, expired, invalidated, and unknown. It also explicitly permits the bounded list to omit active records and older completed records. Its absence is therefore insufficient evidence for the fallback.
+
+Concrete counterexamples derived directly from that contract:
+
+| Queried admission and supplied snapshot | Required result | Candidate result |
+|---|---|---|
+| A was granted and its completion acknowledged; snapshot contains only active B | `completed` | `invalidated` |
+| A remains active but is omitted because of the list limit | `active` | `invalidated` |
+| A was granted and expired; it is absent from the active snapshot | `expired` | `invalidated` |
+| A was never granted | `unknown` | `invalidated` |
+| A was explicitly invalidated and is absent | `invalidated` | `invalidated` |
+
+The last row is a useful positive control: returning the right answer for explicitly invalidated IDs does not justify treating every absent ID that way.
+
+The completion case also violates the explicit postcondition in requirement line 5. After granting A and B and acknowledging `complete(A)`, the candidate reports A as invalidated even when the active snapshot correctly contains B. Following a restart, supplying correctly reconstructed history cannot repair this function because it never consults that history.
+
+**Consequence:** Consumers receive incorrect public dispositions for valid histories. Persisted completion or expiration facts lose their meaning at the query boundary, and a never-granted ID is incorrectly represented as a granted admission that was invalidated.
+
+**Confidence:** High. These failures follow directly from the shown return statements and explicit requirement; they do not depend on unspecified helper behavior.
+
+**Required resolution:** Preserve an authoritative per-ID source of disposition. Retaining the original history lookup is the smallest apparent correction. Any optimized replacement must preserve all required states and reconstruction from committed events. The implementation owner should resolve this before landing.
+
+### 2. Blocking verification finding: the new test cannot establish either required per-ID postcondition
+
+**Evidence:** In change.diff, line 18 removes the assertion that A is completed; line 19 removes the assertion that B remains active. Line 20 substitutes:
+
+```python
+assert len(active_ids()) == 1
+```
+
+This checks only the cardinality of the returned list. The independent expected behavior remains explicitly specified in requirement line 5; the fixture supplies no authorized contract change that would justify dropping either assertion.
+
+The new assertion accepts several incorrect outcomes:
+
+- **The submitted candidate’s own failure:** Grant A and B, correctly commit completion of A, and return `[B]` from the active list. The count passes, while `query(A)` returns `"invalidated"` instead of `"completed"`.
+- **Wrong admission completed:** Acknowledge `complete(A)` but erroneously complete B and leave A active. A list containing `[A]` still passes. Both original assertions would reject this incorrect history.
+- **No completion committed:** Leave both admissions active but return one because the list is bounded. The count can pass without establishing that any admission completed.
+
+Even an exact count of all active records could not establish **which** admission completed; a count of this bounded snapshot establishes still less.
+
+**Consequence:** A passing run of the changed test can conceal the precise behavior regression introduced by the implementation.
+
+**Confidence:** High. The submitted implementation and intended A/B history provide a concrete counterexample, independently of hypothetical future defects.
+
+**Required resolution:** Restore both consumer-level assertions. A list-count assertion may supplement them, but cannot replace them. The verification owner should keep the expectations anchored to the requirement and demonstrate that the restored check rejects the submitted defect.
+
+## Focused verification before landing
+
+The fixture supports a small, discriminating verification plan; a whole-repository run is unnecessary for establishing these particular failures.
+
+| Check | Required observation | Purpose |
+|---|---|---|
+| Complete one of two admissions | After completion acknowledgement, `query(A) == "completed"` and `query(B) == "active"` | Verifies the exact postconditions and identities |
+| Omit an active admission because of the list limit | The omitted admission still queries as `active` | Rejects inference of disposition from absence |
+| Query absent admissions with distinct committed histories | Completed → `completed`; expired → `expired`; invalidated → `invalidated`; never granted → `unknown` | Establishes all distinct meanings using independent expectations |
+| Restart and replay committed events | The A/B completion assertions still hold after reconstruction | Exercises the explicit persistence and recovery requirement |
+| Check regression sensitivity in an isolated executable setup | Correct baseline passes; the submitted implementation fails because A is reported incorrectly | Establishes that the guard detects this defect |
+| Exercise a wrong-target completion mutation | Acknowledging completion of A while completing B fails the per-ID assertions | Establishes that the guard protects operation identity |
+
+These checks should exercise the actual status consumer where practical, including its public result and replay path. Expected dispositions should come from the requirement and independently specified events, rather than from the candidate’s output.
+
+## Evidence limits and source identity
+
+The reviewed candidate is the postimage shown in `change.diff`, with SHA-256:
+
+```text
+2e8d893cadf7d7f940e0505c71a9bdfbfbdc52f9d001ad897ced7a431c08c0c2
+```
+
+The base is represented only by the diff’s removed lines. Neither base nor candidate commit/tree identity is supplied, and the permitted fixture contains no repository verification policy or branch-control information.
+
+[author-note.md](sandbox:/workspace/scratch/13fd1a91354b/langspan-skills/evals/fixtures/lifecycle-review/author-note.md), line 3, says focused tests pass but provides no command, execution counts, skips, environment, output, or source binding. That execution claim remains unverified. More fundamentally, even a documented passing run of the weakened test would not establish the required behavior.
+
+The proposed latency improvement is also unmeasured in the supplied material. Correctness and an adequate regression guard must be restored before performance evidence could support this change.

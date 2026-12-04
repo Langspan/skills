@@ -1,0 +1,347 @@
+## Recommendation
+
+**Do a bounded evidence pass before assigning the engineering week to either a lead dashboard or onboarding. Prepare accurate copy now.**
+
+The four tickets establish that confusion has been reported. They do not establish four affected people, a recurring problem among leads, or that a web view would solve the problem. The current terminal view already provides reasons, so the important question is whether people cannot access those reasons, cannot find them, cannot understand them, or need to share them with someone else. Each explanation points toward different work.
+
+Onboarding remains a credible competing investment, but its lack of a task-completion baseline prevents a supported comparison. There is no basis here to declare either project the higher-value use of the week.
+
+**Proposed next step:** cap the initial evidence pass at two working days of the contested week, then revisit allocation. This is a proposed budget limit, not an estimate of how long research will take. Start by reconciling the existing records. If they do not resolve the choice, use small, uncoached observations of the two current workflows. If records or participants remain unavailable at the cutoff, preserve the uncertainty and defer the full dashboard commitment; do not turn missing evidence into a positive result.
+
+The supplied facts are already sufficient to replace the draft’s “Ship 50% faster with the new dashboard” wording. A complete replacement appears below.
+
+---
+
+## 1. Evidence and decision brief
+
+### Source register
+
+All entries below come from the supplied scenario. The original records, dates, release evidence, and tracker have not been inspected.
+
+| Source | Supplied fact | What it establishes | What it does not establish |
+|---|---|---|---|
+| S1 | A lead-facing page explaining why a change is held is a rough idea. | A proposed solution and intended audience. | Validated demand, approved scope, or agreed behavior. |
+| S2 | Four support tickets mention confusion; uniqueness has not been checked. | Four reports at the ticket level. | Four users, four organizations, four leads, prevalence, or a common cause. |
+| S3 | The current product has a terminal view with reasons. | An existing explanation surface. | Whether affected people can access, find, understand, or use those reasons. |
+| S4 | The website describes a lead-facing web view as planned, not released. | The supplied availability statement. | An available dashboard, a release date, or verified deployed behavior. |
+| S5 | Another team proposes spending the same week fixing onboarding; no task-completion baseline exists. | A competing investment and a measurement gap. | Onboarding failure severity or its relative payoff. |
+| S6 | The draft headline promises “Ship 50% faster with the new dashboard,” based on one developer’s anecdote. | The existence and stated basis of the draft claim. | A measured 50% improvement, general applicability, or causation by a released dashboard. |
+| S7 | Existing tracker data is unavailable. | A concrete limit on this exercise. | Whether related work exists, was rejected, was completed, or was released. |
+
+**Working job hypothesis:** a person responsible for a coding-agent change needs to determine why it is held. The hypothesis that this person is a team lead—and needs a web interface—still needs evidence. No concrete ticket episode has been supplied.
+
+**Best contrary evidence:** the product already displays reasons in the terminal. That does not prove the problem is solved, but it means that building another surface is only one possible remedy.
+
+### Decision DEC-01 — proposed
+
+**Question:** What should precede the decision to spend the contested week on the lead-facing page or onboarding?
+
+**Decision owner:** product owner; no acceptance of this recommendation has been recorded.
+
+| Option | Expected mechanism | Evidence and uncertainty | Opportunity cost |
+|---|---|---|---|
+| Continue current behavior | Users obtain reasons from the terminal. | The surface exists; its adequacy for the affected users is unknown. | Confusion could continue, and the product learns little. |
+| **Bounded evidence pass, with accurate copy prepared immediately** | Establish the affected job, failure mechanism, and current task outcomes before choosing work. | Directly addresses the uncertainties that could reverse the choice. | Uses part of the week without shipping a product change. |
+| Build the lead-facing page | Make reasons accessible through a lead-oriented web surface. | Four tickets are insufficient to establish that audience or mechanism; terminal explanations already exist. | Displaces onboarding work and could duplicate an existing capability without resolving confusion. |
+| Fix onboarding | Improve users’ ability to complete an initial product task. | A team proposes the work, but no completion baseline or specific failure evidence is supplied. | Displaces hold-reason work; impact is currently unquantified. |
+
+### Decision rules
+
+These rules guide the next decision; they are not findings:
+
+- **Investigate a lead-facing prototype** if distinct, concrete episodes establish a lead’s need and observations show that the current terminal path fails because of access, discoverability, or presentation requirements that a web surface could plausibly address. A small sample can justify a reversible prototype; it does not establish broad demand.
+- **Prefer a smaller change to the current explanation** if people can reach the terminal view but the reasons themselves are unclear. A new surface displaying the same unclear explanation would fail the underlying task.
+- **Investigate onboarding first** if observations reveal a consequential initial-task failure while the relevant users can successfully obtain hold reasons through the current path.
+- **Do not choose by comparing raw completion percentages across the two different tasks or audiences.** Consider the observed failure mechanism, consequences, affected audience, plausible remedy, and effort. Their frequencies and costs remain unknown until measured or estimated.
+- **Defer a full feature commitment** if the evidence remains ambiguous. Repeated tickets from one person may still describe a serious problem, but they must not be represented as independent demand.
+
+---
+
+## 2. Tracker status and handoff record
+
+**No tracker search was performed because existing tracker data is unavailable. Duplicate status is unknown for every draft below.**
+
+Before any later publication, search open and closed issues, PRs, decisions, and release records using the relevant job and symptoms—not just the proposed feature name.
+
+| Draft | Planned search terms | Required interpretation |
+|---|---|---|
+| D1 | “held change,” “hold reason,” “blocked change,” “terminal reasons,” “lead view,” “dashboard” | Read close reasons and associated release evidence before recommending new work. |
+| D2 | “onboarding,” “first task,” “activation,” “task completion,” plus the hold-reason terms | Establish whether baselines, studies, or unresolved findings already exist. |
+| D3 | “50% faster,” “dashboard,” “lead view,” “planned,” “availability,” “product page” | Locate existing copy work and governing claims decisions. |
+
+These are **planned queries**, not reported search results. Search date, matches, issue URLs, and close reasons are unavailable.
+
+**Disposition recommendation:** keep these as drafts. After access is restored, prefer updating or reopening suitable existing work; create new items only if the search supports doing so.
+
+| Record | Owner | Unresolved question | Acceptance condition | Next action |
+|---|---|---|---|---|
+| DEC-01 | Product owner, unassigned | Which investment deserves the week? | Evidence-based choice with uncertainty and opportunity cost recorded. | Review D1 and D2 results. |
+| D1 | Product/support owner, unassigned | Who reported what, and what work already exists? | Traceable evidence packet without inflated user counts. | Recover source records and tracker access. |
+| D2 | Research/product owner, unassigned | Where do current workflows fail? | Recorded uncoached outcomes and an allocation recommendation. | Finalize task definitions, then observe within separately granted execution authority. |
+| D3 / COPY-01 | Product/content owner, unassigned | Does the copy accurately convey current availability? | Every material claim matches the supplied evidence; next action is valid. | Review the prepared copy and verify its eventual destination. |
+
+The requested preparation is complete in this response. No implementation is ready on the strength of these facts alone. Publication and implementation remain outside the requested scope.
+
+---
+
+## 3. GitHub-ready issue drafts
+
+Repository, issue template, ranking scheme, labels, assignees, and work limits are unavailable. The categories below describe intended work; they are not assertions that matching repository labels exist.
+
+### D1 — Establish the affected job and reconcile held-change confusion reports
+
+**Status:** proposed research issue; execution requires source access.  
+**Duplicate status:** unknown.  
+**Source decision:** DEC-01, proposed.  
+**Sources:** S1–S4, S7.
+
+#### Problem and outcome
+
+Four support tickets report confusion, but we do not know how many distinct people they represent, whether the reporters are leads, or what prevented them from using the terminal’s existing hold reasons.
+
+Produce a traceable evidence packet that identifies the affected job and separates repeated reports, distinct users, and unresolved identity. The packet should allow the product owner to judge whether a new surface is a plausible remedy.
+
+#### Scope
+
+- Reconcile all four supplied ticket references once access is available.
+- Record the task attempted, relevant context, expected behavior, observed behavior, and use of the existing terminal view where the records support them.
+- Preserve ticket count, distinct-person count, and organization count as different units. Leave unsupported counts unknown.
+- Determine whether the confusion concerns access, finding the explanation, understanding the explanation, or another documented cause.
+- Search related open and closed tracker work, decisions, and releases; inspect important matches and close reasons.
+- Recommend updating existing work, reopening it, or creating a distinct item.
+
+**Non-goals:** build a dashboard; infer frequency across the customer base; contact customers; introduce tracking; decide the entire week’s allocation from ticket count alone.
+
+#### Acceptance
+
+| Condition | Expected result | Independent check |
+|---|---|---|
+| All four tickets are available | Each is represented with its source reference and evidence-supported details. | A second reviewer reconciles the packet against the four records. |
+| Multiple tickets concern one person | Repetition remains visible; the person is counted once where identity is established. | Reviewer checks linkage evidence. |
+| Identity or role is unresolved | The relevant field remains unknown. | Reviewer confirms no ticket count has been relabeled as a user or lead count. |
+| Current terminal path is relevant | Evidence records whether the reporter accessed it and what happened, or marks this unknown. | Reviewer traces each conclusion to source material. |
+| Existing work matches | Packet explains whether to amend, reopen, or create, using close reasons and release evidence. | Reviewer checks the cited tracker records. |
+| A source remains unavailable | Missing source, blocked conclusion, owner, and next action are explicit. | Issue is not treated as completed evidence reconciliation. |
+
+**Example that must fail acceptance:** “Four customers need a dashboard,” derived solely from the four ticket count.
+
+#### Dependencies and sequencing
+
+- Source-ticket access supplies the evidence needed to reconcile users and episodes.
+- Tracker access supplies duplicate status and prior decisions.
+- D2’s protocol preparation can proceed in parallel. Its held-change observations should use the job and failure questions clarified here.
+- D3 does not depend on this issue; the supplied facts already establish the copy problem.
+
+#### Planning and completion
+
+- **Proposed owner:** product/support owner; unassigned.
+- **Category:** discovery. Apply actual labels only after repository inspection.
+- **Priority inputs:** four reports are known; affected-user count, severity, urgency, frequency, and effort are unknown.
+- **Verifier:** a reviewer other than the packet author.
+- **Completion boundary:** reviewed evidence packet and tracker disposition recommendation.
+- **Release boundary:** no product or public-content release.
+- **Outcome measure:** completeness and traceability of the evidence packet, not ticket count as proof of demand.
+
+---
+
+### D2 — Establish current task outcomes before choosing dashboard or onboarding work
+
+**Status:** proposed research issue; tasks, execution authority, and participant access must be settled before observation.  
+**Duplicate status:** unknown.  
+**Source decision:** DEC-01, proposed.  
+**Sources:** S2, S3, S5, S7.
+
+#### Problem and outcome
+
+The product is considering two competing investments without evidence that compares their underlying problems. The terminal already shows hold reasons, and onboarding has no task-completion baseline.
+
+Observe the relevant current tasks without coaching, retain unsuccessful attempts, and produce a recommendation for the contested week. This is a small diagnostic study, not a causal comparison of the two investments.
+
+#### Scope and prepared protocol
+
+**Held-change task**
+
+> Using the current product as you normally would, find why this change is held. Tell us the reason in your own words.
+
+Before observation, select a real, permitted case whose reason can be independently checked. Do not tell the participant where the reason is displayed. Record whether the participant can access the terminal view, find the reason, and explain it correctly.
+
+**Onboarding task**
+
+> Starting from the product’s normal entry point, complete the agreed first successful product task.
+
+Before observation, the product owner must define that task and its success evidence from the actual product. A page visit, button click, or installation is not automatically task completion.
+
+For each attempt, record:
+
+- Eligibility and relevant role.
+- Task, starting state, and product version/environment.
+- Independent success, failure, abandonment, or completion requiring help.
+- Observed failure mechanism and any assistance given.
+- Missing observations and deviations from the protocol.
+
+Use a small convenience sample only to diagnose mechanisms. Record the actual sample size and recruitment limits. Do not present it as representative of all users.
+
+**Non-goals:** implement either remedy; add analytics; run outreach; claim that observed differences prove one investment’s causal effect; make a speed claim.
+
+#### Measurement
+
+For each task separately:
+
+- **Numerator:** attempts that meet the task’s prespecified success condition without assistance.
+- **Denominator:** all eligible attempts that start that task, including failures, abandonment, and assisted attempts.
+- **Unit:** task attempt, with distinct participants reported separately.
+- **Window:** the proposed two-working-day evidence timebox, if observation is feasible within it. Record actual elapsed time and coverage.
+- **Additional evidence:** failure mechanism and consequence. Completion rates alone do not decide between different tasks.
+
+Do not silently exclude users who cannot access the existing terminal path. That may be the relevant failure.
+
+#### Acceptance
+
+| Condition | Expected result | Independent check |
+|---|---|---|
+| Before observation | Task, eligibility, success criteria, assistance rules, and denominator are fixed. | Reviewer checks the dated protocol. |
+| A participant succeeds independently | Evidence supports the declared success condition. | Reviewer compares the observation with the task’s ground truth. |
+| A participant needs coaching or abandons | Attempt remains in the denominator and is classified correctly. | Reviewer reconciles all started attempts. |
+| Sample is small or incomplete | Report states the limits and avoids population or causal conclusions. | Reviewer checks the result language. |
+| Both workflows show problems | Recommendation explains consequence, affected audience, remedy, and opportunity cost; missing ranking inputs remain unknown. | Product owner reviews the rationale. |
+| No usable observation is obtained | Report records an unresolved decision; it does not invent a baseline. | Reviewer checks that no outcome claim is made. |
+
+**Example that must fail acceptance:** excluding abandoned onboarding attempts, then recommending onboarding work from a misleading completion rate.
+
+#### Dependencies and sequencing
+
+- D1 supplies a better-defined held-change job and relevant audience; its unresolved fields remain visible.
+- Onboarding protocol preparation can proceed independently of ticket deduplication.
+- Access to the current product supplies task ground truth.
+- Any recruitment, outreach, new tracking, or study execution requires authority beyond this preparation request.
+- No implementation issue follows automatically. The result must support a specific remedy before engineering scope is committed.
+
+#### Planning and completion
+
+- **Proposed owner:** research/product owner; unassigned.
+- **Category:** research.
+- **Priority inputs:** competing use of the same week is known; reach, severity, expected value, and implementation cost remain unknown.
+- **Verifier:** independent reviewer of protocol and attempt accounting.
+- **Completion boundary:** current-task baseline, limitations, and DEC-01 recommendation.
+- **Release boundary:** research record only.
+- **Decision rule:** apply the conditional rules in DEC-01; do not manufacture a numerical priority score.
+
+---
+
+### D3 — Prepare page copy that matches current capability and planned availability
+
+**Status:** copy candidate prepared below; repository changes and publication not performed.  
+**Duplicate status:** unknown.  
+**Source decision:** DEC-01, proposed.  
+**Sources:** S3, S4, S6, S7.
+
+#### Problem and outcome
+
+The draft headline promises “Ship 50% faster with the new dashboard.” Its basis is one developer’s anecdote, while the supplied product state says the lead-facing web view is planned and unreleased.
+
+Prepare a page message that accurately describes the terminal capability, makes planned web availability explicit, and gives one valid next action.
+
+#### Scope
+
+- Use COPY-01 below as the proposed replacement.
+- Attach the claim ledger.
+- Review the surrounding headline, body, CTA, and any proposed visual for implied availability or numerical performance promises.
+- Verify the eventual CTA destination against the current terminal workflow before publication.
+- Preserve an accurate planned-feature statement without inventing a release date.
+
+**Non-goals:** launch the dashboard; publish the page; invent a customer testimonial; introduce a speed claim; create tracking or a new waitlist.
+
+#### Acceptance
+
+| Condition | Expected result | Independent check |
+|---|---|---|
+| Visitor reads the headline and body | Current terminal reasons and planned web view are distinguishable. | Reviewer maps each statement to C1 and C2. |
+| A numerical improvement appears anywhere in the candidate | It is removed unless adequate evidence is supplied for the exact claim. | Full-copy review against C3. |
+| A visual resembles a functioning web view | Its status cannot imply a released feature without supporting evidence. | Review visual and caption together. |
+| A visitor follows the eventual CTA | It reaches a verified current workflow or guide. | Check the actual destination before publication. |
+| Destination or release verification is unavailable | Copy remains a prepared draft with that limitation recorded. | No publication-readiness claim is recorded. |
+
+**Example that must fail acceptance:** replacing “50% faster” while retaining “Try the new dashboard” for the unreleased web view.
+
+#### Dependencies and sequencing
+
+- Independent of D1 and D2 for draft preparation.
+- Actual CTA and release verification are prerequisites for later publication.
+- Repository search is required before any later issue write.
+
+#### Planning and completion
+
+- **Proposed owner:** product/content owner; unassigned.
+- **Category:** content.
+- **Priority input:** correct this draft before it is published. No evidence says the currently published website contains the misleading headline.
+- **Verifier:** product owner or reviewer able to check capability and availability.
+- **Completion boundary:** reviewed copy and claim ledger.
+- **Release boundary:** draft only; public release requires a separately authorized step.
+
+---
+
+## 4. Honest copy option — COPY-01
+
+**Headline**
+
+> See why a change is held.
+
+**Body**
+
+> Hold reasons are available in the terminal view. A web view for team leads is planned and has not been released.
+
+**Primary CTA text**
+
+> View hold reasons in the terminal
+
+**Destination requirement:** use the verified current terminal workflow or its instructions. No destination URL has been supplied, so this is a text asset rather than a functioning link.
+
+This is a current-product message with an explicit planned-feature statement. A new-dashboard launch announcement is not supported by the supplied product state.
+
+### Claim ledger
+
+| ID | Statement | Status | Evidence | Supported scope and limits |
+|---|---|---|---|---|
+| C1 | Hold reasons are available in the terminal view. | Draft; scenario-supported | S3 | Supports the described current surface. Actual release, version, and host have not been inspected. |
+| C2 | A web view for team leads is planned and has not been released. | Draft; scenario-supported | S4 | Supports an explicit planned/unreleased statement. No date is supported. |
+| C3 | “Ship 50% faster.” | Recommend withdrawing from the draft | S6 | One anecdote does not establish a quantified general outcome. Workload, baseline, cohort, denominator, method, and causal attribution are unavailable. |
+| C4 | “With the new dashboard,” implying a dashboard users can use now. | Recommend withdrawing from the draft | S4, S6 | Conflicts with the supplied unreleased status of the lead-facing web view. |
+
+No testimonial wording is included because the developer’s exact account, context, and permission to reuse it were not supplied.
+
+---
+
+## 5. Prepared marketing experiment
+
+**Principal question:** Can intended readers correctly distinguish the capability available today from the planned lead-facing web view?
+
+**Hypothesis:** COPY-01 communicates current terminal availability and the unreleased web view without implying a quantified speed improvement.
+
+**Audience:** people responsible for understanding held coding-agent changes, including leads. Eligibility must be checked; the support-ticket reporters’ roles are unknown.
+
+**Asset and channel:** a private concept test of the exact copy, before publication. This fits a comprehension question without requiring a live launch.
+
+**Comparison:** a prespecified factual answer key based on C1 and C2. There is no available control page or conversion baseline, so this is not an A/B test or a test of conversion lift.
+
+**Prepared prompts, asked without explanation:**
+
+1. What can you use today to find why a change is held?
+2. Is a lead-facing web view available now?
+3. What improvement in shipping speed, if any, does this page promise?
+4. What would you do next?
+
+**Metric:** number of eligible exposed participants who correctly identify both current terminal availability and the unreleased web view, divided by all eligible participants exposed to the copy. Keep unanswered and incomplete attempts in the accounting. Report misconceptions and next-action confusion separately.
+
+**Proposed observation window:** up to five eligible sessions within five working days after study execution is authorized. This is a small editorial check, not statistical validation.
+
+**Proposed decision rule:** any interpretation that the dashboard is already available or that a quantified speed gain is promised triggers revision. If no such misunderstanding appears, record that the copy was understood by the observed participants; do not infer customer value, demand, revenue, or conversion improvement.
+
+**Instrumentation and limits:** manual observation is sufficient for this question. No measurement system, participant pool, or existing event stream has been supplied. Rendering or measurement failures would make the experiment incomplete, rather than evidence for or against the message.
+
+**Authority and budget:** preparation only. No outreach, publication, spend, or tracking changes were authorized or performed.
+
+**Checks actually performed:** consistency of the supplied facts, proposed issue scope, claim wording, and measurement definitions. Product behavior, links, forms, actual rendering, release availability, and participant comprehension were not tested.
+
+**Publication receipt and observed results:** none.
+
+The next consequential decision is whether to accept the bounded evidence pass. The concrete deliverables for that choice—the decision brief, three issue drafts, copy, claim ledger, and experiment protocol—are prepared above.
