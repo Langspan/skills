@@ -1,4 +1,4 @@
 interface:
   display_name: "Rust Engineering"
-  short_description: "Apply rust engineering with evidence"
-  default_prompt: "Use $rust-engineering to choose Rust types, ownership, borrowing, error boundaries and resource lifetimes."
+  short_description: "Preserve Rust ownership, errors and recovery contracts"
+  default_prompt: "Use $rust-engineering to choose ownership and typed outcomes, preserve caller contracts, and verify cleanup and recovery at the relevant boundaries."

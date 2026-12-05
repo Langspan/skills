@@ -1,4 +1,4 @@
 interface:
   display_name: "Architectural Simplification"
-  short_description: "Apply architectural simplification with evidence"
-  default_prompt: "Use $architectural-simplification to remove unnecessary code, state, dependencies or coupling while preserving supported behavior."
+  short_description: "Remove concepts and code while preserving contracts"
+  default_prompt: "Use $architectural-simplification to reach the requested footprint reduction by removing obligations, migrating callers and checking preserved contracts."

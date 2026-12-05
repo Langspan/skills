@@ -12,6 +12,8 @@ The original [knowledge catalog](https://github.com/Langspan/LangSpan.dev/blob/9
 
 This is adapted guidance, not a demonstrated productivity gain. Structural validation or a routing case does not establish behavioral or outcome improvement. Evaluate it against representative tasks and an independent acceptance boundary before making an efficacy claim. Historical study outcomes apply only to their recorded task, host and budget.
 
+The 5 December 2026 revision incorporates the user-supplied Engineering Brain methods §§2–4 and 6: discriminate causes from raw observations, verify source/runtime correspondence, repair recurring mechanisms and match verification to risk. Advice and execution retain different completion boundaries; this guidance does not claim an actual defect was repaired.
+
 ## Retained third-party attribution
 
 The upstream source records adapted methods from [Matt Pocock’s skills](https://github.com/mattpocock/skills), including diagnosis, decomposition, review, decision clarification and agent-writing guidance. The relevant original permission notice is retained below; this collection modifies the methods for portability and proportionality.

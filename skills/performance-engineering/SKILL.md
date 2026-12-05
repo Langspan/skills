@@ -1,6 +1,6 @@
 ---
 name: performance-engineering
-description: "Improve latency, throughput, CPU, memory, I/O or cost without losing required behavior. Use when profiling a bottleneck, speeding a command or service, cutting agent token cost, or pursuing a measurable stretch target."
+description: "Improve latency, throughput, CPU, memory, I/O or cost without losing required behavior. Use when profiling a bottleneck, speeding a command or service, cutting agent token cost, or executing a literal target such as making a path 100× faster."
 ---
 
 # Performance engineering
@@ -12,6 +12,8 @@ Measure the original workload before editing and repeat it on the final candidat
 Read current project instructions and the relevant adapter. Resolve benchmarks, build mode and test commands from that repository. Name the user-visible path, supported behavior and hard constraints such as durability, authorization and refusal semantics.
 
 Record baseline source identity, workload, hardware, sample count and units. Protect the independent acceptance boundary; a faster wrong result does not qualify.
+
+Use the checks needed to distinguish the current hypotheses and preserve existing gates. A small optimization does not require a campaign. Carry authorized implementation through the requested delivery boundary.
 
 ## Method
 
@@ -35,6 +37,7 @@ Include failed and discarded trials. When a denominator or host usage meter is m
 
 - [Storage investigation](references/sqlite-store.md) for query cost, transaction ownership and migration truth.
 - [Prompt-cache investigation](references/prompt-cache.md) for agent context and cost.
+- [100× campaign](references/100x-campaign.md) when the user requests a literal large improvement; preserve the full-path target through repeated experiments.
 - [Provenance](references/provenance.md) for original methods.
 
-Use behavioral-equivalence for structural rewrites and delivery-engineering for queue-to-release timing. Continue within the authorized budget; seek a decision before changing durability, authority or scope.
+Use behavioral-equivalence for structural rewrites and delivery-engineering for queue-to-release timing. Continue within the user's budget and actual resource limits; do not invent a timebox to replace the goal. Seek a decision only when a proposed change needs new durability, authority or scope decisions.

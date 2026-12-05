@@ -1,4 +1,4 @@
 interface:
   display_name: "Invariants And Concurrency"
-  short_description: "Apply invariants and concurrency with evidence"
-  default_prompt: "Use $invariants-and-concurrency to state and check safety, liveness, consistency and concurrent behavior."
+  short_description: "Find invariants, prove claims and expose counterexamples"
+  default_prompt: "Use $invariants-and-concurrency to discover the system properties, execute suitable proofs or checks, and report counterexamples, assumptions and limits."

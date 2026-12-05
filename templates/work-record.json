@@ -2,8 +2,16 @@
   "schema_version": 1,
   "work_id": "local-example",
   "state": "captured",
+  "previous_state": null,
+  "request_mode": "advice",
   "requested_outcome": "",
   "requested_stopping_point": "decision",
+  "accountable_owner": null,
+  "delivery_boundary": {
+    "destination": null,
+    "required_states": [],
+    "completion_evidence": []
+  },
   "repositories": [],
   "source_refs": [],
   "decision_refs": [],
@@ -22,8 +30,46 @@
   "delivery_refs": [],
   "claim_refs": [],
   "external_operations": [],
+  "attempt_refs": [],
+  "intervention_refs": [],
+  "live_validation": {
+    "status": "not-applicable",
+    "implementation_ref": null,
+    "runtime_version": null,
+    "eligibility": null,
+    "window_start": null,
+    "acceptance": null,
+    "episode_refs": [],
+    "controlled_failure_refs": [],
+    "prior_window_refs": []
+  },
   "blockers": [],
   "next_action": "Recover the source observation and existing decisions.",
+  "continuation": {
+    "owner": null,
+    "durable_state_ref": null,
+    "last_progress_at": null,
+    "wake_up": {
+      "mechanism": null,
+      "reference": null,
+      "verified_at": null
+    },
+    "retry_policy": {
+      "condition": null,
+      "reason_it_can_help": null,
+      "attempts": 0,
+      "max_attempts": null,
+      "deadline": null,
+      "next_attempt_at": null,
+      "on_exhaustion": null
+    },
+    "terminal": {
+      "status": null,
+      "reason": null,
+      "evidence_ref": null,
+      "visible_at": null
+    }
+  },
   "outcome": null,
   "updated_at": null
 }

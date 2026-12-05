@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rows": 40000,
+  "queries": 1200,
+  "samples_per_arm": 3,
+  "seconds": {
+    "reference": [
+      0.9841962680002325,
+      0.9389968970003792,
+      0.9812517350001144
+    ],
+    "candidate": [
+      0.006932030999905692,
+      0.002951126999960252,
+      0.0033424619996367255
+    ]
+  },
+  "median_speedup": 293.5715454975289,
+  "scope": "Complete lookup_many call, including any index construction; synthetic fixture."
+}

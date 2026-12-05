@@ -5,11 +5,11 @@ description: "Preserve observable behavior through a rewrite, port, refactor, mi
 
 # Behavioral equivalence
 
-Pin the old behavior and compare both implementations on the same inputs. Agreement can conceal a shared fault.
+Pin the reference and compare both implementations on the same inputs against the intended contract. The reference can contain the defect; agreement can conceal a shared fault.
 
 ## Protect the reference
 
-Read the target repository's supported contracts and resolve its checks from current instructions or an adapter. Record the reference revision and independently specified intended changes. Preserve acceptance fixtures during implementation; a contract change needs its own explicit reason and expected result.
+Read the target repository's supported contracts and resolve its checks from current instructions or an adapter. Record the reference revision and independently specified intended changes. Distinguish required behavior, observed reference behavior and approved repairs before comparing. Preserve acceptance fixtures during implementation; a contract change needs its own explicit reason and expected result.
 
 Inventory outputs, exit codes, errors, refusals, side effects, persistence, identity and compatibility. Classify supported edge cases before deciding which workload is representative.
 
@@ -24,6 +24,7 @@ Inventory outputs, exit codes, errors, refusals, side effects, persistence, iden
 7. Generate inputs or schedules where the state space warrants it. Keep minimized counterexamples and inspect relevant surviving mutations. Match effort to the supported contract and risk.
 8. Build and execute affected native targets on the final candidate. Core correctness does not imply adapter compilation or lifecycle correctness.
 9. Keep candidates disposable. Reject or revise a candidate that misses the fixed acceptance boundary. Record supported divergences that cannot be resolved within budget rather than redefining success.
+10. When replacement is authorized, exercise migrated consumers on the combined candidate and retire the old path within scope. If only an experiment is requested, report the tested slice and remaining migration obligations; do not call a prototype a completed replacement.
 
 ## Evidence
 

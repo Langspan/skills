@@ -1,0 +1,38 @@
+{
+  "from": "0.1.0",
+  "to": "0.2.0",
+  "installed": 26,
+  "updated": [
+    "architectural-simplification",
+    "backlog-refinement",
+    "behavioral-equivalence",
+    "context-engineering",
+    "defect-diagnosis",
+    "delivery-engineering",
+    "engineering-brain",
+    "engineering-review",
+    "environment-improvement",
+    "invariants-and-concurrency",
+    "marketing-experiments",
+    "multi-agent-scaling",
+    "performance-engineering",
+    "product-discovery",
+    "product-storytelling",
+    "regression-elimination",
+    "rust-engineering",
+    "skill-evaluation",
+    "software-architecture",
+    "terminal-design",
+    "test-integrity",
+    "usability-research",
+    "web-design-engineering",
+    "workflow-orchestration"
+  ],
+  "unchanged": [
+    "product-strategy",
+    "product-value-research"
+  ],
+  "second_update_changed": [],
+  "all_files_match": true,
+  "local_references_self_contained": true
+}

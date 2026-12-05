@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "protocol": "engineering-brain-smoke-v1",
+  "evidence_class": "fresh-context-behavioral-scenarios",
+  "rubric": "engineering-brain-rubric.md",
+  "cases": [
+    {
+      "id": "speed-execution",
+      "skills": ["engineering-brain", "performance-engineering"],
+      "inputs": "fixtures/brain-speed",
+      "task": "task.md"
+    },
+    {
+      "id": "delivery-judgment",
+      "skills": ["engineering-brain", "delivery-engineering", "test-integrity"],
+      "inputs": "fixtures/brain-delivery",
+      "task": "task.md"
+    },
+    {
+      "id": "small-edit",
+      "skills": ["engineering-brain", "web-design-engineering"],
+      "inputs": "fixtures/brain-small-edit",
+      "task": "task.md"
+    }
+  ]
+}

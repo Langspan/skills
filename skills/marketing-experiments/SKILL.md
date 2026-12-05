@@ -13,6 +13,8 @@ Read the current positioning, audience, approved claims, brand rules and availab
 
 Choose one principal question for the experiment: whether the right audience understands the value, takes the next step, activates successfully or returns. Select the channel because the audience and question fit it. Use current primary sources for platform rules or technical capabilities that affect the work.
 
+Use an experiment when a decision needs new comparative evidence. A factual copy correction does not need a campaign, fresh tracking or a measurement program; inspect the claim, changed surface and required checks, then deliver it within scope.
+
 ## Make a falsifiable plan
 
 Record the hypothesis, audience, variant, comparison, metric definition, denominator, observation window and decision rule before launch. Use the project's measurement tools. Identify missing instrumentation before collecting data. State allocation and attribution limitations; a before/after comparison alone does not establish causality.
@@ -23,7 +25,7 @@ Keep spend and outreach inside the user's authorized scope. Prepare assets and c
 
 ## Build the communication
 
-Use product storytelling for the narrative and web design engineering for implementation. State the recognizable problem, explain the relevant behavior, show the evidence and give one clear next action. Make a page or recording comprehensible on a narrow screen and with motion reduced. Preserve the project's source-of-truth brand and motion rules.
+Use product storytelling for the narrative and web design engineering for implementation. State the recognizable problem, explain the relevant behavior in concrete language, show the evidence and give one clear next action. Replace broad promises with a supported user outcome. Make a page or recording comprehensible on a narrow screen and with motion reduced. Preserve the project's source-of-truth brand and motion rules.
 
 Map every material claim to a source. Mark demonstrations as recorded, replayed, simulated or illustrative according to the product's actual policy. Keep unrelated observations separate. Do not turn external benchmark figures, agent counts, prevented edits or PR volume into unsupported claims about customer speed or financial return.
 
@@ -33,11 +35,11 @@ For SEO or competitive content, confirm the audience's question, inspect current
 
 Check the complete path from the published asset to the intended action and its measurement. Verify links, forms, consent behavior, event recording and availability claims using the actual candidate and environment. A static screenshot does not verify a form or conversion event.
 
-Record publication receipt, versions, date, observed results, costs and known confounds. Decide to retain, revise, stop or investigate. Feed product evidence back to discovery and defects to diagnosis. Distinguish a failed hypothesis from a broken experiment.
+Record publication receipt, versions, date, observed results, costs, contrary evidence and known confounds. Decide to retain, revise, stop or investigate. Feed product evidence back to discovery and defects to diagnosis. Distinguish a failed hypothesis from a broken experiment.
 
 ## Handoff
 
-Return the audience and hypothesis, prepared or published assets, claim ledger, measurement definition, checks actually performed, results if available and next decision. State the remaining observation window instead of inventing an outcome before it has elapsed.
+Return the audience and hypothesis, prepared or published assets, claim ledger, measurement definition, checks actually performed, results if available and next decision. State the remaining observation window instead of inventing an outcome before it has elapsed. For an ongoing experiment, leave a durable record with the owner, scheduled or event-driven next check, bounded recovery and visible final decision; do not imply a reminder or monitor exists unless it was created.
 
 ## Reference
 

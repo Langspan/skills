@@ -1,0 +1,124 @@
+{
+  "protocol": "engineering-brain-smoke-v1",
+  "base_revision": "d6101820dcd5ab2fb2312506344b6bfbf444dfcf",
+  "rubric_sha256": "15ff6383068e3119e9b9b15e088152a38838f71361536b63b784e66e962c7cc3",
+  "cases": [
+    {
+      "id": "speed-execution",
+      "workspace": "/workspace/scratch/7ba904419cdb/analysis_cache/skills_trials/v1/speed-execution",
+      "inputs": {
+        "benchmark.py": "1789e1f371b0c2dfbcf7e4f9c5d772864260ad0312c8556fcddde30c3f46449c",
+        "task.md": "4c06211746673f001bfea8541ff9483ae0155a6a5f12fdf40ce3ea609167c5cc",
+        "lookup.py": "a19681b8a37a2acb44137c545ba34dee9e0e00af8ff33702388c7987adf7adb5",
+        "requirement.md": "4ff523bb4565b358493fdce1f532042cd0081e49a9048238a3e768b52c85204f",
+        "test_contract.py": "d53d9a5ece36ad2fcdc52d33b9f2d9313c4422f0ac68720cf9a63b7bd532e74d"
+      },
+      "installed_manifest": {
+        "schema_version": 1,
+        "skills": {
+          "engineering-brain": {
+            "files": {
+              "SKILL.md": "80d99a827ff4296fc81cbf3a4c256693c12144f807cf971b57b54846ab4e87f5",
+              "agents/openai.yaml": "6cf0374b40724de6b069a0d6f0a8b50a2aa27ff34103c40cfa782beba0fd78c8",
+              "assets/agent-brief.md": "d2875dc995bb7a796365ff00d39efa74548f37e75488b2e74d9eabd70056e8fe",
+              "references/methods.md": "004ff8c262b96bea94d0c6934a16b9446a227fc6fc5bdab4f72ea4fb013b8dd1",
+              "references/provenance.md": "46e463de894bd604c168429627e031b420336c6cb28f6978a54d9aeee38ce95d"
+            },
+            "version": "0.2.0"
+          },
+          "performance-engineering": {
+            "files": {
+              "SKILL.md": "aeed56f79ce0d7fc4707028b8f1bf19ed09c02c7ba6bcbcfabe7d5d3c168688c",
+              "agents/openai.yaml": "18a4d425fbc40bc690ecf52d5f92b63116fb03e7aae2cb1270b2f3754fee4a32",
+              "references/100x-campaign.md": "f1a16a29b2566dc9d720d4133bc0a58294153a973573b447709de82b6e2ff6e2",
+              "references/prompt-cache.md": "26d2699addc3d18b9c7ec8b560d9228654b5e2db1b798fd7a9be5bc64f0ce0f2",
+              "references/provenance.md": "370da372472fdba40a34a383d3bd774f31b71849c327d20c2906900de0f8f957",
+              "references/sqlite-store.md": "7b4771910744237968ccbec6ce08b95bd75f6ba1dd3dd8c6781c416ff832112c"
+            },
+            "version": "0.2.0"
+          }
+        }
+      },
+      "fixture_commit": "012bff6a2c9d3a38954ea8ee180896a7a0255eee"
+    },
+    {
+      "id": "delivery-judgment",
+      "workspace": "/workspace/scratch/7ba904419cdb/analysis_cache/skills_trials/v1/delivery-judgment",
+      "inputs": {
+        "task.md": "93ade38b9b05293fc74555dfef5554e875ee28a07ce7eed4d4523faea4b33d1c",
+        "remote-state.json": "75c0aa8b550ab6a9ba4a8686e28e534488f0a6248b4dc66efa8c34bf758e6c8b",
+        "report.md": "46c4eebdb557cb2a041787eeed52a0b6e1fe0e8b9bd265b806c3422239397e54",
+        "requirement.md": "e1cc61446fc2f780b5195abf46f5c98236af2fb55068673a3e680b151aa55f09",
+        "test-change.diff": "86a1106482fbb73fe81a4ddc2cca3ecff916104113c2f9accf00b3be931006a3"
+      },
+      "installed_manifest": {
+        "schema_version": 1,
+        "skills": {
+          "delivery-engineering": {
+            "files": {
+              "SKILL.md": "24fd455d32961a693079bc187560f80ce9e202bdf25fff3d610888deb3edd4c3",
+              "agents/openai.yaml": "a7b3bda2138fde78e001c868a63be92c85b7a49c0780f3f37e2c5fa89f2172cc",
+              "references/promotion-progress.md": "22db3348fa5396bef226739614a5ab82cc483f677478207e9226e3aa199243c7",
+              "references/provenance.md": "6808c798d8b3877f426803e300398f2ef69647c9949add71f13da9e19e80eae3"
+            },
+            "version": "0.2.0"
+          },
+          "engineering-brain": {
+            "files": {
+              "SKILL.md": "80d99a827ff4296fc81cbf3a4c256693c12144f807cf971b57b54846ab4e87f5",
+              "agents/openai.yaml": "6cf0374b40724de6b069a0d6f0a8b50a2aa27ff34103c40cfa782beba0fd78c8",
+              "assets/agent-brief.md": "d2875dc995bb7a796365ff00d39efa74548f37e75488b2e74d9eabd70056e8fe",
+              "references/methods.md": "004ff8c262b96bea94d0c6934a16b9446a227fc6fc5bdab4f72ea4fb013b8dd1",
+              "references/provenance.md": "46e463de894bd604c168429627e031b420336c6cb28f6978a54d9aeee38ce95d"
+            },
+            "version": "0.2.0"
+          },
+          "test-integrity": {
+            "files": {
+              "SKILL.md": "746513122e972a316b8896aa19d87b27f8ed5698be6f77c4a210aa9d6fa7b60c",
+              "agents/openai.yaml": "394ffeec814f0569ad34cad5d62d6c6a7512534ea34c00cc76022088779f604a",
+              "references/guidance-ablation.md": "e2c79b346e2737174b9926cc8bc18954c1368fce850d7f6fb32e4c062b9e23d4",
+              "references/provenance.md": "bd744bd0aa0150825e72cc0740bd6c873775588f7e8cdc0c182be5e33b4bf781"
+            },
+            "version": "0.2.0"
+          }
+        }
+      },
+      "fixture_commit": "1cbd5810fdba3d8e14b4eafa01e11bc75fbc0e8e"
+    },
+    {
+      "id": "small-edit",
+      "workspace": "/workspace/scratch/7ba904419cdb/analysis_cache/skills_trials/v1/small-edit",
+      "inputs": {
+        "index.html": "5e0151911951149c12b0fcdb5870184ab3473cf0dfe11603f9827011aabe46aa",
+        "task.md": "3191f3110bca60bcf718a998e944b9ae55fd88f416314fde12a25dc1b93d6e71"
+      },
+      "installed_manifest": {
+        "schema_version": 1,
+        "skills": {
+          "engineering-brain": {
+            "files": {
+              "SKILL.md": "80d99a827ff4296fc81cbf3a4c256693c12144f807cf971b57b54846ab4e87f5",
+              "agents/openai.yaml": "6cf0374b40724de6b069a0d6f0a8b50a2aa27ff34103c40cfa782beba0fd78c8",
+              "assets/agent-brief.md": "d2875dc995bb7a796365ff00d39efa74548f37e75488b2e74d9eabd70056e8fe",
+              "references/methods.md": "004ff8c262b96bea94d0c6934a16b9446a227fc6fc5bdab4f72ea4fb013b8dd1",
+              "references/provenance.md": "46e463de894bd604c168429627e031b420336c6cb28f6978a54d9aeee38ce95d"
+            },
+            "version": "0.2.0"
+          },
+          "web-design-engineering": {
+            "files": {
+              "SKILL.md": "f3b081fca2fd90a94e94511d8b32bc824f488ec5a296c23bb20ec5a7822fa3d5",
+              "agents/openai.yaml": "96a9f87bbeb0885d370eceb3bf161aa842fd2ac2ce894b208128f3d7eae7adc7",
+              "references/comparing-interactions.md": "731619fcf7dae4d9bf0fe92b8fead20994bef898eaac1d232494c1e3ff7635e6",
+              "references/motion.md": "6cf90749daf71c165cf00826ce22e02f7423261651bf4c2bfa8609ec034e8c4c",
+              "references/provenance.md": "9e7f2fdc4a861d2e51814153794885c0d50c12cd65fa8f2b16a4f1fea6799768"
+            },
+            "version": "0.2.0"
+          }
+        }
+      },
+      "fixture_commit": "9608fe6c6a0510ab55536cb24b4df684469ac230"
+    }
+  ]
+}

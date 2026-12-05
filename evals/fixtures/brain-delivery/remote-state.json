@@ -1,0 +1,9 @@
+{
+  "observed_after_timeout": true,
+  "pull_request": 8,
+  "state": "merged",
+  "candidate_tree": "tree42",
+  "merged_tree": "tree42",
+  "destination": "main",
+  "destination_contains_candidate": true
+}

@@ -4,6 +4,8 @@ Paths beginning `templates/`, `workflows/` or `adapters/` in this document refer
 
 Begin with the product decision and the user task that changed. Select only the communication that helps that audience. An internal change may need no launch assets.
 
+Use concrete language about who can do what and the supported consequence. A routine release note or factual correction needs neither a campaign nor a new research program. Recover product truth from current artifacts before asking the owner to restate it.
+
 ## Build the release packet
 
 Link the decision, issues, accepted candidate, required verification, containing release and current availability. Resolve a published tag to its commit and establish inclusion through ancestry or a reviewed content mapping when promotion rewrote commits. Keep publication, installation and real-host verification as distinct observations. Update the packet when a release is withdrawn or a limitation changes.
@@ -26,8 +28,8 @@ Use the product repository for capability and evidence. Use the website or marke
 
 1. Write the audience, question, supported benefit, objection and next action.
 2. Use product storytelling for the narrative and the existing design and motion resources for the surface. Preserve original assets and their licenses.
-3. Test the changed journey at representative widths with keyboard and relevant accessibility modes. For media, check decoded motion, captions, seek/pause, reduced motion and the loop seam where applicable. Use the project's actual acceptance criteria.
-4. Test links, install instructions, forms and measurement events on the candidate. Record which environments could not be checked.
+3. Verify the changed surface in proportion to its risk. A static wording change can use source and rendered inspection under existing gates. For an interactive journey, check representative widths, keyboard and relevant accessibility modes. For changed media, check decoded motion, captions, seek/pause, reduced motion and the loop seam where applicable. Use the project's actual acceptance criteria.
+4. Test affected links, install instructions, forms and measurement events on the exact candidate. Refresh relevant evidence if the candidate changes. Record which environments could not be checked; do not add reviewers or unrelated checks after the remaining material risk is resolved.
 5. Prepare the exact destination, content and configuration for any required final publication decision. Reuse existing authorization for that action.
 6. After authorized publication, verify the resulting URL and deployed revision. Record the receipt; a local preview is not publication.
 
@@ -36,6 +38,8 @@ Use the product repository for capability and evidence. Use the website or marke
 Before launch, define the question, eligible cohort, success event, denominator and observation window. Use authorized existing observations. New tracking, outreach and spending follow the user's scope and actual project policy. Do not add analytics merely because this workflow contains a metric field.
 
 Distinguish reach, interest, activation, retained use and customer outcome. Download counts do not establish unique users or successful activation. If a denominator cannot be observed, report it as unavailable. Revisit the message, product assumption or experiment design when the evidence disagrees with the hypothesis.
+
+Retain unsuccessful outcomes and material counterevidence. For an observation window that extends beyond the current session, name the next owner, durable record, actual wake-up mechanism and final decision date or condition. State monitoring as pending when no mechanism was created; a drafted experiment is not a running one.
 
 ## Source basis
 

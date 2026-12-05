@@ -1,4 +1,4 @@
 interface:
   display_name: "Backlog Refinement"
-  short_description: "Apply backlog refinement with evidence"
-  default_prompt: "Use $backlog-refinement to translate a product decision into deduplicated, independently acceptable work and GitHub issue drafts."
+  short_description: "Define independent outcomes and delivery briefs"
+  default_prompt: "Use $backlog-refinement to turn this approved outcome into deduplicated work with independent acceptance and a clear delivery boundary."

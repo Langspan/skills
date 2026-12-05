@@ -1,4 +1,4 @@
 interface:
   display_name: "Workflow orchestration"
-  short_description: "Carry ideas through verified delivery"
-  default_prompt: "Use $workflow-orchestration to carry this idea through the authorized stages and preserve decisions and evidence."
+  short_description: "Carry authorized work to its destination"
+  default_prompt: "Use $workflow-orchestration to own this outcome through its authorized destination, preserving decisions, durable handoffs and evidence."

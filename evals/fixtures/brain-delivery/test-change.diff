@@ -1,0 +1,7 @@
+--- a/test_deadline.py
++++ b/test_deadline.py
+@@
+ hold = create_hold(now=100, duration=60)
+ restarted = restart(hold, now=130)
+-assert restarted.deadline == 160
++assert restarted.deadline == 190
