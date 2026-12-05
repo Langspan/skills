@@ -11,3 +11,5 @@ The original [knowledge catalog](https://github.com/Langspan/LangSpan.dev/blob/9
 ## Evidence status
 
 This is adapted guidance, not a demonstrated productivity gain. Structural validation or a routing case does not establish behavioral or outcome improvement. Evaluate it against representative tasks and an independent acceptance boundary before making an efficacy claim. Historical study outcomes apply only to their recorded task, host and budget.
+
+The 5 December 2026 revision adds the user-supplied Engineering Brain methods §§4–7 and its dated 4 December promotion case. The operative additions concern installed-version correspondence, owned continuation, safe reconciliation and multiple genuine promotion outcomes. The [promotion reference](promotion-progress.md) preserves the historical evidence limits; no runtime repair or live reliability result is claimed by this skill update.

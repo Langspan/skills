@@ -4,13 +4,15 @@ Clone this private repository with an account that has access. Read a pack's ski
 
 Run `python3 scripts/skills.py list --pack product` to inspect a pack. Use `install --pack product --target /absolute/project/.agents/skills --dry-run` to see the plan. Remove `--dry-run` to copy it. Multiple `--pack` and `--skill` options compose without duplicates.
 
-The full `factory` pack installs 25 folders; hosts should still load only relevant bodies and resources. Start smaller when the project already has good skills. Existing LangSpan product skills have the same names, so the installer deliberately refuses to overwrite them. Compare and integrate those changes in a normal reviewed PR rather than creating a second copy of policy.
+The `brain` pack installs nine skills for engineering decisions and execution; `engineering` adds the full set of specialist engineering methods. The full `factory` pack installs 26 folders. Hosts should still load only relevant bodies and resources. Start smaller when the project already has good skills. Existing LangSpan product skills have the same names, so the installer deliberately refuses to overwrite them. Compare and integrate those changes in a normal reviewed PR rather than creating a second copy of policy.
 
 ## Host discovery
 
 The [Agent Skills specification](https://agentskills.io/specification) defines skill content. The [integration guide](https://agentskills.io/integrate-skills) describes discovery conventions, including project `.agents/skills` and client-specific directories. Those conventions do not prove a particular installed host supports each path.
 
 Choose the target directory from the host's current documentation or inspect its skill list. Ask it to identify the selected skill's name and applicable task before a material run. If it cannot discover copied skills, explicitly reference the `SKILL.md` in the clone. Keep discovery verification separate from whether the skill changes behavior.
+
+After an update, try one normal request such as “Review this agent update and tell me what remains” and one small edit. Observe which skill was loaded and whether the agent acts at the requested depth. Metadata enables selection; this repository does not configure the host's discovery, install a scheduler, or update another repository's copies automatically.
 
 ## Managed updates
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Skill Evaluation"
-  short_description: "Measure whether a skill improves accepted outcomes"
-  default_prompt: "Use $skill-evaluation to test whether this guidance improves accepted outcomes at a reasonable cost."
+  short_description: "Separate skill validity, behavior and measured value"
+  default_prompt: "Use $skill-evaluation to evaluate this guidance at the evidence level the decision requires, using independent acceptance and realistic tasks."

@@ -1,0 +1,132 @@
+[
+  {
+    "skill": "architectural-simplification",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "backlog-refinement",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "behavioral-equivalence",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "context-engineering",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "defect-diagnosis",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "delivery-engineering",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "engineering-brain",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "engineering-review",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "environment-improvement",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "invariants-and-concurrency",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "marketing-experiments",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "multi-agent-scaling",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "performance-engineering",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "product-discovery",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "product-storytelling",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "product-strategy",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "product-value-research",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "regression-elimination",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "rust-engineering",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "skill-evaluation",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "software-architecture",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "terminal-design",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "test-integrity",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "usability-research",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "web-design-engineering",
+    "exit": 0,
+    "result": "Skill is valid!"
+  },
+  {
+    "skill": "workflow-orchestration",
+    "exit": 0,
+    "result": "Skill is valid!"
+  }
+]

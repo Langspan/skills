@@ -1,4 +1,4 @@
 interface:
   display_name: "Delivery Engineering"
-  short_description: "Apply delivery engineering with evidence"
-  default_prompt: "Use $delivery-engineering to improve the path from a proposed change to a verified release while preserving assurance."
+  short_description: "Restore delivery progress and safe recovery"
+  default_prompt: "Use $delivery-engineering to remove delivery delays, repair stalled progress and complete the authorized release with evidence."

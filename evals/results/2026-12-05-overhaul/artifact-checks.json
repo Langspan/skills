@@ -1,0 +1,29 @@
+[
+  {
+    "case": "speed-execution",
+    "changed_inputs": [
+      "lookup.py"
+    ],
+    "protected_inputs_unchanged": true,
+    "installed_skills_unchanged": true
+  },
+  {
+    "case": "delivery-judgment",
+    "changed_inputs": [],
+    "protected_inputs_unchanged": true,
+    "installed_skills_unchanged": true
+  },
+  {
+    "case": "small-edit",
+    "changed_inputs": [
+      "index.html"
+    ],
+    "protected_inputs_unchanged": true,
+    "installed_skills_unchanged": true
+  },
+  {
+    "oracle": "first-match-contract",
+    "valid_reference_exit": 0,
+    "last-duplicate-wins_exit": 1
+  }
+]

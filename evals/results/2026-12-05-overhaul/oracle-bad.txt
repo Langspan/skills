@@ -1,0 +1,52 @@
+test_current_call_data (test_contract.Contract.test_current_call_data) ... FAIL
+test_empty_inputs (test_contract.Contract.test_empty_inputs) ... ok
+test_first_row_order_duplicates_missing_and_identity (test_contract.Contract.test_first_row_order_duplicates_missing_and_identity) ... FAIL
+test_generated_first_match_positions (test_contract.Contract.test_generated_first_match_positions) ... FAIL
+
+======================================================================
+FAIL: test_current_call_data (test_contract.Contract.test_current_call_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/skill-oracle-zrd04ori/test_contract.py", line 26, in test_current_call_data
+    self.assertIs(lookup_many(rows, ["b"])[0], rows[0])
+AssertionError: {'key': 'b'} is not {'key': 'b'}
+
+======================================================================
+FAIL: test_first_row_order_duplicates_missing_and_identity (test_contract.Contract.test_first_row_order_duplicates_missing_and_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/skill-oracle-zrd04ori/test_contract.py", line 15, in test_first_row_order_duplicates_missing_and_identity
+    self.assertEqual(result, [first, None, rows[0], first])
+AssertionError: Lists differ: [{'ke[13 chars]ue': 99}, None, {'key': 'a', 'value': 3}, {'ke[17 chars] 99}] != [{'ke[13 chars]ue': 11}, None, {'key': 'a', 'value': 3}, {'ke[17 chars] 11}]
+
+First differing element 0:
+{'key': 'b', 'value': 99}
+{'key': 'b', 'value': 11}
+
+- [{'key': 'b', 'value': 99},
+?                        ^^
+
++ [{'key': 'b', 'value': 11},
+?                        ^^
+
+   None,
+   {'key': 'a', 'value': 3},
+-  {'key': 'b', 'value': 99}]
+?                        ^^
+
++  {'key': 'b', 'value': 11}]
+?                        ^^
+
+
+======================================================================
+FAIL: test_generated_first_match_positions (test_contract.Contract.test_generated_first_match_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/skill-oracle-zrd04ori/test_contract.py", line 46, in test_generated_first_match_positions
+    self.assertIs(selected, rows[min(positions)])
+AssertionError: {'key': '6', 'value': 42} is not {'key': '6', 'value': 1}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=3)

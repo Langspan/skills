@@ -11,6 +11,14 @@
 
 No result in an earlier row establishes a later one. This edition's skills are candidates for use and evaluation. Their presence in a catalog is not evidence of increased throughput or correctness.
 
+## Engineering Brain behavioral checks
+
+[The case manifest](../evals/engineering-brain-cases.json) names the selected skills and input directories. [The rubric](../evals/engineering-brain-rubric.md) is held separately from solver inputs. Prepare an isolated copy of one case and install only its selected skills there. Give a fresh agent the task and those skills, not the expected findings, another agent's answer or the parent conversation.
+
+The cases cover actual 100x execution on a synthetic algorithmic fixture, a delivery assessment with raw state and a changed test, and a small static edit. Preserve the prospective rubric, input and skill hashes, every response and actual implementation artifacts. Independently check protected inputs and the resulting behavior. A benchmark speedup in the fixture is a result of that implementation task, not a speedup caused by the skill or a claim about LangSpan.
+
+These are behavioral smoke checks. They do not cover every skill, demonstrate automatic discovery by Claude Code or Codex, or replace a representative consuming-project trial. A cancelled pilot is recorded separately and does not count as a completed scenario.
+
 ## Evaluate a skill
 
 Use `skills/skill-evaluation/SKILL.md`. Freeze a task, protected acceptance contract and current repo. Qualify the oracle on known good, bad and boundary examples. Confirm required native environments and complete accounting. Measure A/A variation, then randomize matched with/without runs using fresh contexts and identical budgets.

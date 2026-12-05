@@ -11,3 +11,5 @@ The original [knowledge catalog](https://github.com/Langspan/LangSpan.dev/blob/9
 ## Evidence status
 
 This is adapted guidance, not a demonstrated productivity gain. Structural validation or a routing case does not establish behavioral or outcome improvement. Evaluate it against representative tasks and an independent acceptance boundary before making an efficacy claim. Historical study outcomes apply only to their recorded task, host and budget.
+
+The 5 December 2026 revision incorporates the user-supplied Engineering Brain methods §§4 and 7, emphasizing shared bottlenecks, exact integrated candidates, actual continuation ownership and destination-based throughput. It asserts no universal worker count, host configuration or measured speedup.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Multi Agent Scaling"
-  short_description: "Apply multi agent scaling with evidence"
-  default_prompt: "Use $multi-agent-scaling to choose useful parallelism, divide checkable work and coordinate agents within a budget."
+  display_name: "Multi-agent Scaling"
+  short_description: "Scale independently ready work through delivery"
+  default_prompt: "Use $multi-agent-scaling to assign independent work, remove shared blockers and integrate the exact candidate through its authorized destination."

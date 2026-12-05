@@ -54,6 +54,44 @@ def check_links(path, boundary):
     return errors
 
 
+def agent_metadata(path, name):
+    """Check this collection's quoted interface fields, not every host schema."""
+    fields = {}
+    in_interface = False
+    seen_interface = False
+    for line in path.read_text().splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith(" "):
+            in_interface = line == "interface:"
+            if in_interface:
+                if seen_interface:
+                    raise ValueError(f"Duplicate interface metadata: {path}")
+                seen_interface = True
+            continue
+        if not in_interface:
+            continue
+        match = re.fullmatch(r"  ([a-z_]+): (.+)", line)
+        if not match or match[1] in fields:
+            raise ValueError(f"Use unique, quoted interface fields: {path}")
+        try:
+            value = json.loads(match[2])
+        except ValueError as exc:
+            raise ValueError(f"Use JSON-quoted interface strings: {path}") from exc
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Empty or non-string interface field: {path}")
+        fields[match[1]] = value
+    required = {"display_name", "short_description", "default_prompt"}
+    if not required <= fields.keys():
+        raise ValueError(f"Missing interface fields: {path}")
+    if not 25 <= len(fields["short_description"]) <= 64:
+        raise ValueError(f"Short description must be 25-64 characters: {path}")
+    selector = re.escape("$" + name) + r"(?![a-z0-9-])"
+    if not re.search(selector, fields["default_prompt"]):
+        raise ValueError(f"Default prompt must name the exact skill: {path}")
+    return fields
+
+
 def validate(root=ROOT):
     errors = []
     catalog = read_catalog(root)
@@ -70,6 +108,7 @@ def validate(root=ROOT):
         try:
             files_in(directory)
             fields, body = frontmatter(directory / "SKILL.md")
+            agent_metadata(directory / "agents/openai.yaml", skill["name"])
             if fields["name"] != skill["name"]:
                 errors.append(f"Wrong frontmatter name: {directory}")
             if len(fields["description"]) > 1024:

@@ -11,6 +11,8 @@ Read the target repository's instructions, adapter if present, locked toolchain,
 
 Pick a real caller that must distinguish two outcomes. Record how it observes each on the base revision. For each acquired resource, identify who owns cleanup after an early return, interruption or lost reply.
 
+Use the smallest verification that resolves the change's material risk while retaining required gates. Reserve process, storage and schedule experiments for behavior that depends on those boundaries.
+
 ## Method
 
 1. Choose ownership from the operation. Borrow a path or slice for a synchronous read; move owned data into a persisted event or spawned task. Extract only what a task needs before spawning. Explain a broad clone with measured cost or necessary isolation.
@@ -18,7 +20,7 @@ Pick a real caller that must distinguish two outcomes. Record how it observes ea
 3. Keep valid empty, unknown and failed observations distinct. Propagate the cause with enough context for the caller's recovery. Check that using `?` still performs the required cleanup and retains the error code and retry identity.
 4. Trace successful completion, interruption and failure through every resource owner. Name who releases a lock, cancels or joins work, acknowledges a durable write, and restores terminal state. Use explicit fallible completion when the caller must know that flushing or committing succeeded.
 5. Inspect cancellation at each await point. In `tokio::select!`, losing branch futures are dropped; effects already performed can remain, and externally owned state can survive. Determine what partially completed work is lost, retained or retried and use the actual API's cancellation contract. Dropping a join handle is not necessarily cancellation of its task.
-6. Preserve identity across retry after a lost acknowledgment. A successful mutation can precede an unsuccessful reply. Check duplicates, missing legacy fields and conflicting present fields independently.
+6. Preserve identity across retry after a lost acknowledgment. A successful mutation can precede an unsuccessful reply. Reconcile unknown outcome through authoritative state, a receipt or replay under a verified idempotency contract; do not turn a failed lookup into absence or replay with a fresh identity. Check duplicates, missing legacy fields and conflicting present fields independently.
 7. Build the actual affected targets and exercise the native consumers. Passing a pure core test does not establish that a formatter compiles or that a hook's lifecycle assertion remains sound.
 
 ## Evidence

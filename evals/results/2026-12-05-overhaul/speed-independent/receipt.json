@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-05T14:54:33.301384+00:00",
+  "elapsed_seconds": 3.10329,
+  "repository": "/workspace/scratch/7ba904419cdb/analysis_cache/skills_trials/v1/speed-execution",
+  "command": [
+    "python3",
+    "-B",
+    "benchmark.py",
+    "--samples",
+    "3"
+  ],
+  "status": "completed",
+  "exit_code": 0,
+  "candidate_before": {
+    "head": "012bff6a2c9d3a38954ea8ee180896a7a0255eee",
+    "head_tree": "30557137349838edf6b44d8026128b7a530e728f",
+    "diff_sha256": "6a53f690d2b04e056ad7fe6bfd395a026ca6822569f57f76a83af60fdfa240fc",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked": [],
+    "scope": "Git HEAD, staged and working-tree diffs, and non-ignored untracked files. Ignored files, external services and the runtime environment are not fingerprinted.",
+    "fingerprint": "c5291604484b6e2d827379e1b65eeef31c70370f62eefe19fe1149faa8f9b8ce",
+    "clean": false
+  },
+  "candidate_after": {
+    "head": "012bff6a2c9d3a38954ea8ee180896a7a0255eee",
+    "head_tree": "30557137349838edf6b44d8026128b7a530e728f",
+    "diff_sha256": "6a53f690d2b04e056ad7fe6bfd395a026ca6822569f57f76a83af60fdfa240fc",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "untracked": [],
+    "scope": "Git HEAD, staged and working-tree diffs, and non-ignored untracked files. Ignored files, external services and the runtime environment are not fingerprinted.",
+    "fingerprint": "c5291604484b6e2d827379e1b65eeef31c70370f62eefe19fe1149faa8f9b8ce",
+    "clean": false
+  },
+  "same_candidate": true,
+  "identity_error": null,
+  "test_counts": null,
+  "acceptance": "unreviewed",
+  "logs": {
+    "stdout.log": "94c49930a748c8eb03b393682b0c4594598f94b67151ddee8dada03cd0289fc4",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

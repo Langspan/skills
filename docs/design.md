@@ -1,5 +1,13 @@
 # Design principles
 
+## Engineering judgment at the entry point
+
+Engineering Brain supplies a compact decision policy: recover the intended outcome, inspect raw evidence, choose the method that resolves the uncertainty, and carry authorized work to its actual destination. It does not replace the specialists or become a mandatory process for every edit.
+
+Separate advice, status and execution. A CTO update needs consequences and the remaining decision. A handoff needs an independently acceptable outcome and a next owner. An execution request needs work performed, not another prompt. Preserve current authorization and retrieve available facts before asking questions.
+
+Keep literal ambitious targets. A failed experiment is a reason to revise the hypothesis or architecture, not quietly lower the goal. Bound individual experiments and retries using actual constraints; report the best validated result and gap when the target remains unmet.
+
 ## Build trust in the environment
 
 The order drawn from Lauren Tan's supplied talk is code and API design, mechanical constraints, verification, then prose for judgment. Use these as investment priorities, not a rule that all tasks must traverse every layer.

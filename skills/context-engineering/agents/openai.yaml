@@ -1,4 +1,4 @@
 interface:
   display_name: "Context Engineering"
-  short_description: "Load the right repository and tool context on demand"
-  default_prompt: "Use $context-engineering to identify the repository, consumer and tool context this task needs."
+  short_description: "Recover task context, authority and runtime facts"
+  default_prompt: "Use $context-engineering to recover this task's relevant sources, settled decisions, authority and actual repository/runtime capabilities."

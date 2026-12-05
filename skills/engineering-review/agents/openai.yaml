@@ -1,4 +1,4 @@
 interface:
   display_name: "Engineering Review"
-  short_description: "Apply engineering review with evidence"
-  default_prompt: "Use $engineering-review to review a diff, pull request, branch or release candidate with depth matched to risk. Use to find correctness, contract, security or verification gaps, assess merge readiness, and review follow-up changes against unresolved findings."
+  short_description: "Review affected contracts and remaining risk"
+  default_prompt: "Use $engineering-review to assess this candidate against its requirements and report the remaining material findings."

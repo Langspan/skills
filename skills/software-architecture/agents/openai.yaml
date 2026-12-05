@@ -1,4 +1,4 @@
 interface:
   display_name: "Software Architecture"
-  short_description: "Apply software architecture with evidence"
-  default_prompt: "Use $software-architecture to design ownership, interfaces and separation of concerns before implementation."
+  short_description: "Test and migrate ownership, interfaces and architecture"
+  default_prompt: "Use $software-architecture to compare the current design with targeted replacement and a rebuild, test the decisive claim, and complete the authorized migration."

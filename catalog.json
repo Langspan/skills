@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": [
+    {
+      "name": "engineering-brain",
+      "category": "engineering",
+      "purpose": "Turn messy engineering goals into concrete decisions and completed authorized work, with evidence proportionate to the risk.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
     {
       "name": "workflow-orchestration",
       "category": "factory",
@@ -47,7 +54,7 @@
     {
       "name": "software-architecture",
       "category": "engineering",
-      "purpose": "Choose cohesive owners, interfaces and dependency direction before implementation.",
+      "purpose": "Compare existing design, targeted replacement and rebuilding through representative implementation evidence.",
       "origin": "adapted-langspan-core",
       "evidence_status": "not-yet-causally-evaluated"
     },
@@ -68,14 +75,14 @@
     {
       "name": "performance-engineering",
       "category": "engineering",
-      "purpose": "Profile, run comparable experiments and improve measured performance without losing contracts.",
+      "purpose": "Pursue measured performance goals, including literal 100x campaigns, on the same workload and preserved contracts.",
       "origin": "adapted-langspan-core",
       "evidence_status": "not-yet-causally-evaluated"
     },
     {
       "name": "architectural-simplification",
       "category": "engineering",
-      "purpose": "Remove complexity while preserving independently checked supported behavior.",
+      "purpose": "Remove unnecessary concepts and code, including a literal half-code target, through complete verified migrations.",
       "origin": "adapted-langspan-core",
       "evidence_status": "not-yet-causally-evaluated"
     },
@@ -89,14 +96,14 @@
     {
       "name": "regression-elimination",
       "category": "engineering",
-      "purpose": "Turn historical defects into discriminating regression and property checks.",
+      "purpose": "Account for historical defects and turn their failure mechanisms into independently sensitive regressions and properties.",
       "origin": "adapted-langspan-core",
       "evidence_status": "not-yet-causally-evaluated"
     },
     {
       "name": "invariants-and-concurrency",
       "category": "engineering",
-      "purpose": "State safety and progress properties, then seek counterexamples or bounded proofs.",
+      "purpose": "Discover implicit safety and progress rules, seek counterexamples, and distinguish sampled, bounded and proved results.",
       "origin": "adapted-langspan-core",
       "evidence_status": "not-yet-causally-evaluated"
     },
@@ -180,6 +187,7 @@
   ],
   "packs": {
     "starter": [
+      "engineering-brain",
       "workflow-orchestration",
       "product-discovery",
       "backlog-refinement",
@@ -194,6 +202,7 @@
       "product-value-research"
     ],
     "engineering": [
+      "engineering-brain",
       "software-architecture",
       "rust-engineering",
       "defect-diagnosis",
@@ -226,6 +235,7 @@
       "multi-agent-scaling"
     ],
     "factory": [
+      "engineering-brain",
       "workflow-orchestration",
       "product-discovery",
       "product-strategy",
@@ -251,6 +261,17 @@
       "environment-improvement",
       "skill-evaluation",
       "context-engineering"
+    ],
+    "brain": [
+      "engineering-brain",
+      "workflow-orchestration",
+      "context-engineering",
+      "defect-diagnosis",
+      "software-architecture",
+      "performance-engineering",
+      "delivery-engineering",
+      "test-integrity",
+      "multi-agent-scaling"
     ]
   },
   "principle_inventory": {

@@ -1,4 +1,4 @@
 interface:
   display_name: "Defect Diagnosis"
-  short_description: "Apply defect diagnosis with evidence"
-  default_prompt: "Use $defect-diagnosis to find a defect's cause through a reproducible symptom and discriminating probes."
+  short_description: "Separate causes and complete authorized repairs"
+  default_prompt: "Use $defect-diagnosis to distinguish the causes of this failure, repair its mechanism when authorized and verify the requested outcome."
