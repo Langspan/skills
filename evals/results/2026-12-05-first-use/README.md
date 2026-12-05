@@ -28,3 +28,11 @@ The collection base was `8466abea8e83f57da1ef20309bfc67d52aebacdf`; the changed 
 The real Vercel Skills CLI 1.10.1 installed the final three selected packages from the local working tree into two fresh project directories, one for Claude Code and one for Codex. [The source manifest](installation/source-before.json) identifies all 19 files. [Independent verification](installation/verification.json) found exact file hashes and exactly the selected, project-scoped installer inventory in both destinations. The source did not change during installation.
 
 Raw command receipts are retained for [Codex installation](installation/codex-install.json), [Codex inventory](installation/codex-inventory.json), [Claude installation](installation/claude-install.json) and [Claude inventory](installation/claude-inventory.json). They establish copying and installer tracking, not native discovery or public GitHub access. The separate fresh delegated-agent repair above establishes explicit skill use in that host only.
+
+## Anonymous public installation
+
+After public visibility was verified, CLI 1.10.1 installed the selected packages into a fresh Codex project from `Langspan/skills@e95712080237a8b9fc64197db9a812e376c51817`. Git credential helpers and global/system Git configuration were disabled for that invocation, token variables were absent, and SSH and interactive authentication were disabled. No host authentication state was changed.
+
+The command exited 0. All 19 files matched the final selected local skill bodies, the inventory contained exactly the three selected project-scoped packages, and every lock entry recorded the pinned GitHub revision as both ref and commit. This establishes anonymous public retrieval for that revision. Native agent discovery and use remain separate.
+
+Retained artifacts: [expected files](public-installation/expected-source.json), [command result](public-installation/anonymous-install.json), [inventory](public-installation/inventory.json), [lock](public-installation/skills-lock.json), and [verification](public-installation/verification.json).

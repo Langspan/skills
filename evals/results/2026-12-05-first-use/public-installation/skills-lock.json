@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "engineering-brain": {
+      "commit": "e95712080237a8b9fc64197db9a812e376c51817",
+      "computedHash": "2149f9780d46ecaa077148b5dcf5367da9e2180721647d282bc08993ad94711d",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "skillPath": "skills/engineering-brain/SKILL.md",
+      "source": "Langspan/skills",
+      "sourceType": "github"
+    },
+    "multi-agent-readiness": {
+      "commit": "e95712080237a8b9fc64197db9a812e376c51817",
+      "computedHash": "d0177c0c6dd46922dadb56156715a0a70892b8fb32febf9715ad3f1c0ef18067",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "skillPath": "skills/multi-agent-readiness/SKILL.md",
+      "source": "Langspan/skills",
+      "sourceType": "github"
+    },
+    "technical-documentation": {
+      "commit": "e95712080237a8b9fc64197db9a812e376c51817",
+      "computedHash": "6e4e14002a4ad9d1c8bbee3c5b173905bd30e8f074ac6ec753d5eccc1ead1ad5",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "skillPath": "skills/technical-documentation/SKILL.md",
+      "source": "Langspan/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
