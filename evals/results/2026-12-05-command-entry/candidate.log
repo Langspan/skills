@@ -1,0 +1,9 @@
+test_default_view_keeps_order_and_contents (test_taskboard.TaskBoardContract.test_default_view_keeps_order_and_contents) ... ok
+test_empty_list_in_each_view (test_taskboard.TaskBoardContract.test_empty_list_in_each_view) ... ok
+test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) ... ok
+test_unknown_view_is_rejected_without_change (test_taskboard.TaskBoardContract.test_unknown_view_is_rejected_without_change) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

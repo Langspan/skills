@@ -1,38 +1,70 @@
-# Ask your working agent to adopt the skills
+# Use LangSpan Skills
 
-Use this when an agent already works in your project and you want it to install the collection, confirm discovery, and help with real work. The brief below is ready to paste. It has not been sent to or executed by your working agent merely because it appears here.
+After [installing the entry skill](install.md), type its name **inside your coding agent**:
 
-For a PR preview, provide the published full commit SHA with the brief. Otherwise, the source is the repository's default branch. See [installation and updates](install.md) for prerequisites, collisions, exact commands, and qualification limits.
+| Host | Start here | Another way to select it |
+| --- | --- | --- |
+| Claude Code | `/langspan-skills` | Find `langspan-skills` in the `/` skill menu. |
+| Codex CLI or IDE extension | `$langspan-skills` | Open `/skills` and select `langspan-skills`. |
 
-## Adoption brief
+The first run reads your project and recommends a useful first improvement, with evidence and a plain-language explanation. It does not edit files or require a full readiness audit. The entry works on its own; you do not have to choose from the specialist skills first.
 
-> Install and use LangSpan Skills in this project. Start with `engineering-brain`, `multi-agent-readiness`, and `technical-documentation` from `Langspan/skills`. If I supplied a review SHA, use `Langspan/skills@FULL_COMMIT_SHA` with that exact published 40-character SHA.
->
-> Read the project's existing instructions and inspect its skill directories and installation records first. Preserve canonical project policy and local changes. If these skill names already exist, compare them and keep their current installer; do not overwrite them or silently switch ownership. Use the repository's managed installer for existing `.langspan-skills.json` copies. Resolve a routine compatible update within this authorization; ask only if there is a consequential unresolved policy conflict.
->
-> For a fresh target, run the matching command from the project root:
->
-> **Claude Code:** `npx skills@1.10.1 add Langspan/skills --skill engineering-brain multi-agent-readiness technical-documentation --agent claude-code`
->
-> **Codex:** `npx skills@1.10.1 add Langspan/skills --skill engineering-brain multi-agent-readiness technical-documentation --agent codex`
->
-> Substitute the pinned source when a review SHA was supplied. Use only the current host's command. Keep the installation project-scoped and preserve existing host permissions.
->
-> Verify the installed files and installer inventory. Then confirm native skill discovery using this host's actual skill list or session context. Report the discovered names and paths. If discovery requires a new session, preserve the task state and tell me the exact next step; do not claim a restarted session or successful discovery that you did not observe. Reading a `SKILL.md` explicitly is a useful fallback, but label it as explicit use.
->
-> Use the relevant skill on the work already authorized in this project. Do not replace an active implementation task with a full readiness audit. If there is no active task, assess the next feature or reliability problem supported by the repository: explain the most consequential constraint, recommend a small first improvement, and say what evidence supports it. Use plain language and retrieve available facts before asking me to recall them.
->
-> Keep the response proportional. Do not create report files, change project policy, add specialist skills, run a full test suite, or install LangSpan unless the actual task calls for it and the action is authorized. Preserve required gates. Complete existing authorized work through its stated destination; an assessment alone does not authorize unrelated repairs.
->
-> Finish with the source revision, installation result, discovery result, work actually completed, checks actually run, and any concrete blocker. Keep “installed,” “discovered,” and “used” separate. Do not claim better delivery or readiness from installation alone.
+## Choose the work
 
-## A useful first request
+Add a mode and, when useful, the problem you want to address:
 
-Choose the request that matches your current problem; you do not need to name a skill:
+| Mode | What it does | Changes files? |
+| --- | --- | --- |
+| No mode, or `start` | Reads the project and recommends the first useful improvement it can support with evidence. | No |
+| `audit` | Assesses the repository for the work and agent usage you describe; explains constraints and unknowns. | No |
+| `fix` | Completes the bounded repair you request and checks the affected behavior. | Yes, within the authorized task |
+| `docs` | Writes or updates the documentation you request against the actual product. | Yes, within the authorized task |
+| `help` | Explains the entry and its modes. | No; does not start an audit |
 
-- **Something broke:** “Adding this feature broke an existing flow. Find the cause and recommend the smallest fix, with evidence.”
-- **Changes are hard:** “This part of the app takes too long to change. Show me where the coupling is and the smallest useful boundary to improve.”
-- **Considering more agents:** “Would two agents help with this backlog? Identify independent work and the bottleneck they would still share.”
-- **Documentation is stale:** “Update this README against what users can actually install. Verify the quickstart and distinguish released behavior from development work.”
+For example, in **Claude Code**:
 
-A useful first result resolves the requested uncertainty or completes the authorized work. Additional workers, a larger skill pack, or a broader assessment should follow an observed need.
+```text
+/langspan-skills start I want to add features without breaking existing flows.
+```
+
+```text
+/langspan-skills fix Completed tasks disappear when I switch filters.
+```
+
+In **Codex**:
+
+```text
+$langspan-skills audit Would two agents help with the next items in this backlog?
+```
+
+```text
+$langspan-skills docs Update the README quickstart against the released version.
+```
+
+Use `/langspan-skills help` in Claude Code or `$langspan-skills help` in Codex to see the choices. These are messages to your coding agent, not shell commands.
+
+The entry preserves the project's rules and your existing authorization. A requested repair should stay within its scope, keep required checks, and reach the delivery boundary you authorized. An assessment does not authorize unrelated edits, a blanket rewrite, a deployment, or installing LangSpan. More agents are useful only when the work and environment support them.
+
+## If the command does not appear
+
+Check that the installer lists the entry for your host:
+
+```sh
+npx skills@1.10.1 list --agent claude-code
+```
+
+Use `--agent codex` for Codex. Then check the host's native skill menu or session context. The installed directory should be `.claude/skills/langspan-skills` for Claude Code or `.agents/skills/langspan-skills` for Codex, relative to the project root. Refresh discovery or start a fresh session if needed. Preserve any active task before restarting.
+
+An installer listing proves the files are installed; a native listing proves the host discovered them. A useful response to a real request establishes that the entry was used. Keep those results separate. If native discovery remains unavailable, explicitly asking the agent to read the installed `SKILL.md` is a fallback, not proof that the command works.
+
+These invocation forms follow the official [Claude Code skill documentation](https://code.claude.com/docs/en/skills) and [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills). Claude Code accepts trailing request text as skill arguments. Codex supports explicit `$` mentions and its `/skills` selector; this collection does not register `/langspan-skills` as a Codex command. See [qualification evidence and limits](install.md#what-has-been-tested).
+
+## Ask an existing agent to install it
+
+If your agent is already working in the project, this short request is enough:
+
+> Install the `langspan-skills` entry from `Langspan/skills` for this host using its installation guide. Preserve existing skill copies, project rules, and permissions. Confirm native discovery, then use the mode that matches the work I already authorized; if there is no active task, run `start` and recommend the first useful improvement.
+
+For a PR preview, include its published full commit SHA and use the [pinned-source form](install.md#use-a-reviewed-revision-or-preview-a-pr). If installation needs a fresh session, the agent should say exactly what remains. This request has not been sent to your working agent simply because it is documented here.
+
+The name `langspan-skills` keeps this entry separate from the LangSpan tool's existing `langspan` coordination skill. Preserve that tool guidance; see [existing installations and collisions](install.md#existing-installations-and-collisions).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LangSpan Skills"
+  short_description: "Find useful improvements and help your agent make them"
+  default_prompt: "Use $langspan-skills to get started with this project."
