@@ -1,0 +1,2747 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-05",
+  "catalog": "transcripts.json",
+  "practitioner_guide": "practitioners.md",
+  "source_count": 73,
+  "derivative_clip_count": 21,
+  "scope": [
+    "Attribution review of all 73 catalog entries, using the source catalog and named passages of the supplied transcripts. The earlier full-transcript synthesis is preserved separately.",
+    "Selected original practitioners, team sources and relevant product or benchmark subjects are identified. This is not an exhaustive roster of every passing proper noun.",
+    "The catalog contains secondary reports. An accessible original source improves the attribution without changing the evidence class of the video.",
+    "method_synthesis is our interpretation of a useful method, not a quotation or a claim that every named subject invented it.",
+    "Derivative clips and repeated examples are not independent studies. A mention is not authorship, contribution to LangSpan or endorsement.",
+    "Primary access status describes the linked page and stated scope only. It does not verify every claim in the secondary source.",
+    "Numerical outcomes remain attributable to their original authors and workloads. They are not measures of this collection.",
+    "Lauren Tan's separately supplied talk and direct open-source adaptation records are covered in practitioners.md and the existing provenance files."
+  ],
+  "entries": [
+    {
+      "source_id": "TK-7715101474224606482",
+      "derivative_parent": null,
+      "attribution_role": "reported_evaluation",
+      "method_synthesis": "Evaluate the model and harness together on representative work, including compaction and error visibility.",
+      "people_and_teams": [
+        {
+          "name": "Warp",
+          "entity_type": "team_or_project",
+          "attribution_role": "vendor_benchmark",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "harness_engineering_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "IBM",
+          "entity_type": "team_or_project",
+          "attribution_role": "research_report",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Artificial Analysis",
+          "entity_type": "team_or_project",
+          "attribution_role": "benchmark_publisher",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Vendor-run, small task samples and detailed defaults are dated claims; inspect installed versions and logs before changing settings."
+    },
+    {
+      "source_id": "TK-7714734133590641927",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_cases",
+      "method_synthesis": "Cap concurrency by independent, verifiable pieces of work and clear shared blockers before fan-out.",
+      "related_evidence_sources": [
+        "TK-7713281586984209672"
+      ],
+      "people_and_teams": [
+        {
+          "name": "Lance Martin",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+              "access_status": "primary_retrieved",
+              "scope_note": "The original article is by Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl and Lance Martin. It describes a bounded formalization experiment, not general software delivery throughput."
+            }
+          ]
+        },
+        {
+          "name": "Nicholas Carlini",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.anthropic.com/research/building-c-compiler",
+              "access_status": "primary_retrieved",
+              "scope_note": "The author describes task verifiers, useful feedback, a GCC comparison that separates shared blockers, and the resulting compiler limitations."
+            }
+          ]
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "research_report",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Cursor",
+          "entity_type": "team_or_project",
+          "attribution_role": "scaling_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Jarred Sumner",
+          "entity_type": "person",
+          "attribution_role": "reused_method_practitioner_example",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "The same Bun compiler example is retold in TK-7713281586984209672; this is not independent corroboration.",
+          "original_sources": [
+            {
+              "url": "https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code",
+              "access_status": "organizer_page_retrieved",
+              "scope_note": "Independent tests, differential execution, fuzzing and scorecards; compiler project distinct from Bun port."
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=TvsF67C2F54",
+              "access_status": "original_video_identified",
+              "scope_note": "Original talk; direct video extraction was unavailable to child."
+            },
+            {
+              "url": "https://bun.com/blog/bun-in-rust",
+              "access_status": "primary_retrieved",
+              "scope_note": "Separate Bun Zig-to-Rust migration; do not imply no regressions."
+            }
+          ]
+        },
+        {
+          "name": "Bun",
+          "entity_type": "team_or_project",
+          "attribution_role": "reused_compiler_project",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Compiler case, not the separate Zig-to-Rust migration."
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "benchmark_subject",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Reported single-agent versus team benchmark; no benchmark statistics verified in this attribution audit."
+        },
+        {
+          "name": "Toby Ord",
+          "entity_type": "person",
+          "attribution_role": "benchmark_commentator",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Reported analysis of team time/compute tradeoffs, not the producer of the benchmark."
+        }
+      ],
+      "limits": "Primary accounts were retrieved for the compiler and formalization examples. They remain bounded experiments with documented limitations; their team sizes and performance figures are not prescriptions or results for LangSpan. The Bun example is repeated evidence, and tests cover only their assertions."
+    },
+    {
+      "source_id": "TK-7714479584435096840",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_methods",
+      "method_synthesis": "Have a fresh reviewer answer narrow evidence questions, then expose scope, blast radius, proof, reversibility and detection in a risk summary.",
+      "people_and_teams": [
+        {
+          "name": "Brian Kennedy",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://ai.engineer/code/2026/talks/brian-kennedy",
+              "access_status": "organizer_page_retrieved",
+              "scope_note": "Your Judge Is Hallucinating Too; bounded evidence questions and shadow evaluation."
+            }
+          ]
+        },
+        {
+          "name": "Ben Holmes",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.warp.dev/merge-risk",
+              "access_status": "primary_vendor_page_retrieved",
+              "scope_note": "The five review dimensions are confirmed; personal attribution comes from the supplied retelling."
+            },
+            {
+              "url": "https://github.com/warpdotdev/common-skills/blob/main/.agents/skills/merge-risk/SKILL.md",
+              "access_status": "primary_implementation_retrieved",
+              "scope_note": "Current implementation credits Matt Pocock's PR skill; retain upstream attribution if adapting."
+            }
+          ]
+        },
+        {
+          "name": "Warp",
+          "entity_type": "team_or_project",
+          "attribution_role": "method_implementation",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Dex Horthy",
+          "entity_type": "person",
+          "attribution_role": "supporting_tool_author",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/da16ab73624cd48ace04d0d0474b2957d8e7c741/wsff.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Later essay revises earlier RPI/lights-off stance; preserve the revision."
+            },
+            {
+              "url": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Change explanation through diagrams."
+            },
+            {
+              "url": "https://www.humanlayer.dev/blog/humanlayer-resources",
+              "access_status": "primary_retrieved",
+              "scope_note": "Official collection of the RPI to QRSPI revisions."
+            }
+          ]
+        },
+        {
+          "name": "Rasmus Andersson",
+          "entity_type": "person",
+          "attribution_role": "counterevidence_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "A risk card is another agent claim until artifacts are opened; reversible code can trigger irreversible external effects."
+    },
+    {
+      "source_id": "TK-7713989535641783559",
+      "derivative_parent": null,
+      "attribution_role": "reported_investigations",
+      "method_synthesis": "Diagnose deadline exhaustion, refusal handling and invented constraints before attributing poor output to model intent.",
+      "people_and_teams": [
+        {
+          "name": "Astropulse",
+          "entity_type": "person",
+          "attribution_role": "experiment_author",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Xinya Du",
+          "entity_type": "person",
+          "attribution_role": "experiment_author",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Edwin Arbus",
+          "entity_type": "person",
+          "attribution_role": "investigation_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Sholto Douglas",
+          "entity_type": "person",
+          "attribution_role": "investigation_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "rerun_report",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Jarred Sumner",
+          "entity_type": "person",
+          "attribution_role": "reported_case_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code",
+              "access_status": "organizer_page_retrieved",
+              "scope_note": "Independent tests, differential execution, fuzzing and scorecards; compiler project distinct from Bun port."
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=TvsF67C2F54",
+              "access_status": "original_video_identified",
+              "scope_note": "Original talk; direct video extraction was unavailable to child."
+            },
+            {
+              "url": "https://bun.com/blog/bun-in-rust",
+              "access_status": "primary_retrieved",
+              "scope_note": "Separate Bun Zig-to-Rust migration; do not imply no regressions."
+            }
+          ]
+        }
+      ],
+      "limits": "Motivation cannot be established from logs; vendor reruns differ from original workloads and lack some raw evidence."
+    },
+    {
+      "source_id": "TK-7713729989119675655",
+      "derivative_parent": null,
+      "attribution_role": "reported_method_examples",
+      "method_synthesis": "Pair an ambitious outcome with a measurable evaluator so the agent can iterate beyond local edits.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "research_example",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Aspirational multipliers are goals rather than promises; include behavior constraints and a stopping budget."
+    },
+    {
+      "source_id": "TK-7713702805193936135",
+      "derivative_parent": null,
+      "attribution_role": "project_case_study",
+      "method_synthesis": "Separate source adapters from transformations, enforce a shared data contract, preserve missing values and retain provenance.",
+      "people_and_teams": [
+        {
+          "name": "Andrej Karpathy",
+          "entity_type": "person",
+          "attribution_role": "project_creator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Schema success does not establish semantic correctness; geographic or meaning errors can pass type checks."
+    },
+    {
+      "source_id": "TK-7713281586984209672",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_methods",
+      "method_synthesis": "Choose an independent behavioral oracle before a rewrite, protect it, and prove that it detects seeded regressions.",
+      "people_and_teams": [
+        {
+          "name": "Jarred Sumner",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code",
+              "access_status": "organizer_page_retrieved",
+              "scope_note": "Independent tests, differential execution, fuzzing and scorecards; compiler project distinct from Bun port."
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=TvsF67C2F54",
+              "access_status": "original_video_identified",
+              "scope_note": "Original talk; direct video extraction was unavailable to child."
+            },
+            {
+              "url": "https://bun.com/blog/bun-in-rust",
+              "access_status": "primary_retrieved",
+              "scope_note": "Separate Bun Zig-to-Rust migration; do not imply no regressions."
+            }
+          ]
+        },
+        {
+          "name": "Armin Ronacher",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://lucumr.pocoo.org/2026/1/14/minijinja-go-port/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Test-Driven Porting and Where I Had to Push Back: independent reference snapshots and correction of semantic drift. This is a firsthand application, not proof of the exact secondary quotation."
+            }
+          ]
+        },
+        {
+          "name": "Bun",
+          "entity_type": "team_or_project",
+          "attribution_role": "engineering_case",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Differential oracles can share bugs and preserve old mistakes; broad test-edit bans obstruct legitimate spec changes."
+    },
+    {
+      "source_id": "TK-7712711486535191826",
+      "derivative_parent": null,
+      "attribution_role": "reported_evaluation",
+      "method_synthesis": "Ablate skills and instruction lines against representative prompts in clean runs and keep only demonstrated value or essential boundaries.",
+      "people_and_teams": [
+        {
+          "name": "Uber Engineering",
+          "entity_type": "team_or_project",
+          "attribution_role": "method_team_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Less Is Sometimes More: Ablation supports clean on/off trials, blind comparison and identical-condition noise bands. Live A/B canaries are future work in What's Next?."
+            }
+          ]
+        },
+        {
+          "name": "Andrew Mager",
+          "entity_type": "person",
+          "attribution_role": "primary_article_author",
+          "name_status": "named_in_verified_primary_article",
+          "original_sources": [
+            {
+              "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+              "access_status": "author_identified_from_primary",
+              "scope_note": "Named author on the original article, not named in the supplied clip."
+            }
+          ]
+        },
+        {
+          "name": "Jason Varbedain",
+          "entity_type": "person",
+          "attribution_role": "primary_article_author",
+          "name_status": "named_in_verified_primary_article",
+          "original_sources": [
+            {
+              "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+              "access_status": "author_identified_from_primary",
+              "scope_note": "Named author on the original article, not named in the supplied clip."
+            }
+          ]
+        },
+        {
+          "name": "Uday Kiran Medisetty",
+          "entity_type": "person",
+          "attribution_role": "primary_article_author",
+          "name_status": "named_in_verified_primary_article",
+          "original_sources": [
+            {
+              "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+              "access_status": "author_identified_from_primary",
+              "scope_note": "Named author on the original article, not named in the supplied clip."
+            }
+          ]
+        },
+        {
+          "name": "Lydia Hallie",
+          "entity_type": "person",
+          "attribution_role": "instruction_practice_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Philipp Schmid",
+          "entity_type": "person",
+          "attribution_role": "instruction_practice_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Thariq Shihipar",
+          "entity_type": "person",
+          "attribution_role": "instruction_practice_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "supporting_method_practitioner",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "Vercel",
+          "entity_type": "team_or_project",
+          "attribution_role": "skill_activation_study",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "AY Automate",
+          "entity_type": "team_or_project",
+          "attribution_role": "small_experiment_author",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Reported outcomes are workload-specific; irreversible controls should be enforced technically, not removed because a benchmark shows no effect."
+    },
+    {
+      "source_id": "TK-7712302157122669842",
+      "derivative_parent": null,
+      "attribution_role": "reported_tooling_methods",
+      "method_synthesis": "Select tool interfaces by capability, authentication, discoverability and filtered result cost; keep long outputs outside the main context.",
+      "people_and_teams": [
+        {
+          "name": "Simon Willison",
+          "entity_type": "person",
+          "attribution_role": "method_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://simonwillison.net/2025/Oct/5/parallel-coding-agents/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Review capacity constrains useful concurrency; one significant landing at a time is a personal workflow, not universal law."
+            }
+          ]
+        },
+        {
+          "name": "Armin Ronacher",
+          "entity_type": "person",
+          "attribution_role": "method_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://lucumr.pocoo.org/2026/1/14/minijinja-go-port/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Test-Driven Porting and Where I Had to Push Back: independent reference snapshots and correction of semantic drift. This is a firsthand application, not proof of the exact secondary quotation."
+            }
+          ]
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Dex Horthy",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/da16ab73624cd48ace04d0d0474b2957d8e7c741/wsff.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Later essay revises earlier RPI/lights-off stance; preserve the revision."
+            },
+            {
+              "url": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Change explanation through diagrams."
+            },
+            {
+              "url": "https://www.humanlayer.dev/blog/humanlayer-resources",
+              "access_status": "primary_retrieved",
+              "scope_note": "Official collection of the RPI to QRSPI revisions."
+            }
+          ]
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "product_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Tobi Lütke",
+          "entity_type": "person",
+          "attribution_role": "framing_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenRouter",
+          "entity_type": "team_or_project",
+          "attribution_role": "vendor_benchmark",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "tool_vendor",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Specific tool-search defaults, beta support and pricing need current verification; remotely supplied skills remain untrusted inputs."
+    },
+    {
+      "source_id": "TK-7711986813694512391",
+      "derivative_parent": null,
+      "attribution_role": "product_workflow_report",
+      "method_synthesis": "Separate finding problems, repairing the PR and approving the result; keep required CI and path rules explicit.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_workflow_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Lydia Hallie",
+          "entity_type": "person",
+          "attribution_role": "product_workflow_explainer",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Explicitly explains /code-review, /ship and the ongoing PR watch in the transcript."
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "observe_mode_advice_and_product_commentator",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Explicitly recommends observe mode before trusting automated approvals; detailed /ship versus /review explanation is attributed to Lydia Hallie."
+        },
+        {
+          "name": "Theo Browne",
+          "entity_type": "person",
+          "attribution_role": "passing_comparison",
+          "name_status": "named_as_Theo_in_supplied_source",
+          "scope_note": "Identified as Theo / @theo / T3 in the supplied source; full name confirmed by related primary tstack authorship.",
+          "original_sources": [
+            {
+              "url": "https://github.com/t3dotgg/tstack",
+              "access_status": "primary_retrieved",
+              "scope_note": "Full-send/full-stop and PR stewardship; policy is not automatically inherited by adopters."
+            }
+          ]
+        },
+        {
+          "name": "G. Ann Campbell",
+          "entity_type": "person",
+          "attribution_role": "public_fork_case_owner",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Owner of the narrated public-fork evidence including an unmet runner dependency; no attribution of the general workflow design."
+        },
+        {
+          "name": "Gergely Orosz",
+          "entity_type": "person",
+          "attribution_role": "delivery_bottleneck_commentator",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Quoted on CI replacing review as the bottleneck; no new performance claim verified here."
+        }
+      ],
+      "limits": "Product commands and seat semantics are dated; a policy file only works when its enforcement and identity rules are verified."
+    },
+    {
+      "source_id": "TK-7711426140732214536",
+      "derivative_parent": null,
+      "attribution_role": "product_comparison",
+      "method_synthesis": "Reduce human coordination across agents while preserving the execution harness and explicit task ownership.",
+      "people_and_teams": [
+        {
+          "name": "Theo Browne",
+          "entity_type": "person",
+          "attribution_role": "product_creator",
+          "name_status": "named_as_Theo_in_supplied_source",
+          "scope_note": "Identified as Theo / @theo / T3 in the supplied source; full name confirmed by related primary tstack authorship.",
+          "original_sources": [
+            {
+              "url": "https://github.com/t3dotgg/tstack",
+              "access_status": "primary_retrieved",
+              "scope_note": "Full-send/full-stop and PR stewardship; policy is not automatically inherited by adopters."
+            }
+          ]
+        },
+        {
+          "name": "T3",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_team",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Patrick Toulme",
+          "entity_type": "person",
+          "attribution_role": "integration_terms_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "John Lindquist",
+          "entity_type": "person",
+          "attribution_role": "terms_of_service_commentator",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Asks for written terms to match a public assurance; the source does not establish that he contributed to T3 Code."
+        },
+        {
+          "name": "Google",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_vendor",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Subscription terms, integration completeness and feature claims require current primary checks; one window is not proof of coordination correctness."
+    },
+    {
+      "source_id": "TK-7711032721488825618",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_methods",
+      "method_synthesis": "Split large changes into independently reviewable steps, isolate consequential data/external changes, and ratchet recurring bad patterns.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Mitchell Hashimoto",
+          "entity_type": "person",
+          "attribution_role": "review_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+              "access_status": "primary_retrieved",
+              "scope_note": "Step 5: Engineer the Harness; recurrence prevention and fast, high-quality verification tools."
+            }
+          ]
+        },
+        {
+          "name": "Guillermo Rauch",
+          "entity_type": "person",
+          "attribution_role": "review_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Kent C. Dodds",
+          "entity_type": "person",
+          "attribution_role": "review_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Jeff Bezos",
+          "entity_type": "person",
+          "attribution_role": "decision_metaphor_attribution",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Additive migrations and flags can still carry risk; line counts and reversible labels do not prove safety."
+    },
+    {
+      "source_id": "TK-7710798394154929416",
+      "derivative_parent": null,
+      "attribution_role": "reported_verification_methods",
+      "method_synthesis": "Express costly invariants, select a suitable checker, validate it on a known violation, and track what the model leaves out.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "Victor Taelin",
+          "entity_type": "person",
+          "attribution_role": "formal_language_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "formal_verification_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "supporting_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "passing_throughput_mention",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Unverified major-proof claims must not be repeated as fact; bounded checking, proof, fuzzing and runtime testing give different guarantees."
+    },
+    {
+      "source_id": "TK-7710662824221068562",
+      "derivative_parent": null,
+      "attribution_role": "reported_coordination_cases",
+      "method_synthesis": "Keep task state outside chats, claim work atomically with expiring ownership, and require an independent attempt to falsify diagnoses.",
+      "people_and_teams": [
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "performance_factory_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Vercel",
+          "entity_type": "team_or_project",
+          "attribution_role": "board_product_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Malte Ubl",
+          "entity_type": "person",
+          "attribution_role": "product_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Guillermo Rauch",
+          "entity_type": "person",
+          "attribution_role": "product_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Steve Yegge",
+          "entity_type": "person",
+          "attribution_role": "skeptical_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "skeptical_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        }
+      ],
+      "limits": "A task lease does not isolate files or prove effects occurred once; cloud listeners and hosting must be real."
+    },
+    {
+      "source_id": "TK-7710021463583067399",
+      "derivative_parent": null,
+      "attribution_role": "product_architecture_report",
+      "method_synthesis": "Specify steering, state persistence, approvals and retry-safe side effects around the model/tool loop.",
+      "people_and_teams": [
+        {
+          "name": "Vercel",
+          "entity_type": "team_or_project",
+          "attribution_role": "eve_product_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Guillermo Rauch",
+          "entity_type": "person",
+          "attribution_role": "product_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Framework claims are dated; durable replay does not automatically make external actions exactly once."
+    },
+    {
+      "source_id": "TK-7709748506675645704",
+      "derivative_parent": null,
+      "attribution_role": "vendor_product_and_benchmark",
+      "method_synthesis": "Choose browser execution by task environment, user session, repeatability and scale; prefer deterministic replay for stable tests.",
+      "people_and_teams": [
+        {
+          "name": "Browser Use",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_vendor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Magnus Miller",
+          "entity_type": "person",
+          "attribution_role": "vendor_commentator_name_as_transcribed",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Gregor Zunic",
+          "entity_type": "person",
+          "attribution_role": "vendor_commentator_name_as_transcribed",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "browser_policy_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Vendor bot-bypass claims are not authority to evade access controls; authorization, service policy and supported APIs still govern execution."
+    },
+    {
+      "source_id": "TK-7709533096781040903",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_methods",
+      "method_synthesis": "Convert recurring corrections into structural constraints, actionable checks and removal of misleading existing examples.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "Mitchell Hashimoto",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+              "access_status": "primary_retrieved",
+              "scope_note": "Step 5: Engineer the Harness; recurrence prevention and fast, high-quality verification tools."
+            }
+          ]
+        },
+        {
+          "name": "Cindy Sridharan",
+          "entity_type": "person",
+          "attribution_role": "verification_allocation_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Blanket bans on effects, timers or comments are contextual design choices, not universal laws; revert rate is not total defect rate."
+    },
+    {
+      "source_id": "TK-7709014272319294728",
+      "derivative_parent": null,
+      "attribution_role": "reported_tooling_and_experiments",
+      "method_synthesis": "Reduce irrelevant tool output, retain full logs for recovery, and measure usage per completed task.",
+      "people_and_teams": [
+        {
+          "name": "Julius Brussee",
+          "entity_type": "person",
+          "attribution_role": "tool_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Max Taylor",
+          "entity_type": "person",
+          "attribution_role": "comparison_author",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "PointFive",
+          "entity_type": "team_or_project",
+          "attribution_role": "research_report",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "tool_vendor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Cloudflare",
+          "entity_type": "team_or_project",
+          "attribution_role": "related_code_mode_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Joel Spolsky",
+          "entity_type": "person",
+          "attribution_role": "historical_analogy",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Aggressive compression can increase retries and total cost; API billing does not directly establish subscription usage."
+    },
+    {
+      "source_id": "TK-7708456287020911924",
+      "derivative_parent": null,
+      "attribution_role": "reported_repository_topology_methods",
+      "method_synthesis": "Make repository boundaries, cross-repo dependencies and instruction-loading behavior explicit before choosing a repo topology.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Matt Carey",
+          "entity_type": "person",
+          "attribution_role": "contrasting_method_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "The Primeagen",
+          "entity_type": "person",
+          "attribution_role": "commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Basis",
+          "entity_type": "team_or_project",
+          "attribution_role": "architecture_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "instruction_discovery_docs",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "instruction_discovery_docs",
+          "name_status": "vendor_identified_from_named_product",
+          "scope_note": "Vendor association is through the named Codex product; not a personal method attribution."
+        }
+      ],
+      "limits": "Detailed loading rules are version-dependent; file access does not mean instructions were loaded."
+    },
+    {
+      "source_id": "TK-7708430932679642375",
+      "derivative_parent": null,
+      "attribution_role": "product_and_design_methods",
+      "method_synthesis": "Compose complex UI from reliable behavior primitives and test the complete interaction, not only its appearance.",
+      "people_and_teams": [
+        {
+          "name": "Devon Govett",
+          "entity_type": "person",
+          "attribution_role": "interaction_library_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Guillermo Rauch",
+          "entity_type": "person",
+          "attribution_role": "product_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Adam Argyle",
+          "entity_type": "person",
+          "attribution_role": "product_contributor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Shu Ding",
+          "entity_type": "person",
+          "attribution_role": "product_contributor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Vercel",
+          "entity_type": "team_or_project",
+          "attribution_role": "ui_sdk_product_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "React Aria",
+          "entity_type": "team_or_project",
+          "attribution_role": "interaction_library_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Library claims and benchmark speedups are small, dated samples; headless UI and accessibility are not new discoveries."
+    },
+    {
+      "source_id": "TK-7707672460430167304",
+      "derivative_parent": null,
+      "attribution_role": "reported_interaction_methods",
+      "method_synthesis": "Separate direct finger tracking from post-release animation, preserve velocity and interruptibility, and test on real touch hardware.",
+      "people_and_teams": [
+        {
+          "name": "Emil Kowalski",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/emilkowalski/skills",
+              "access_status": "primary_retrieved",
+              "scope_note": "Interaction, gesture and animation methods; numerical defaults remain contextual."
+            }
+          ]
+        }
+      ],
+      "limits": "Numerical motion values are contextual defaults; library maintenance status and APIs must be checked."
+    },
+    {
+      "source_id": "TK-7707134047784422663",
+      "derivative_parent": null,
+      "attribution_role": "product_launch_and_demonstration",
+      "method_synthesis": "Design an app tool's structured data, textual fallback and optional interactive UI as one contract.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "mcp_apps_product_docs",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Preview capability, client compatibility and authentication must be checked in the actual account; the reported demo is not universal availability."
+    },
+    {
+      "source_id": "TK-7706410041011637522",
+      "derivative_parent": null,
+      "attribution_role": "reported_product_engineering_history",
+      "method_synthesis": "Build the smallest useful harness and reevaluate it as models improve; distinguish model changes from harness regressions.",
+      "people_and_teams": [
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "harness_engineering_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Peter Steinberger",
+          "entity_type": "person",
+          "attribution_role": "product_criticism_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Thariq Shihipar",
+          "entity_type": "person",
+          "attribution_role": "passing_personnel_context",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Corporate figures, IPO/legal claims, staffing and chronology are secondary unverified reports; avoid inferring causality from them."
+    },
+    {
+      "source_id": "TK-7705619977205845255",
+      "derivative_parent": null,
+      "attribution_role": "reported_verification_problem",
+      "method_synthesis": "Write a concrete expected edge outcome before reviewing the agent's result, then ask what the checks did not establish.",
+      "people_and_teams": [
+        {
+          "name": "Addy Osmani",
+          "entity_type": "person",
+          "attribution_role": "independent_verification_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Related primary verification article, by Addy Osmani; do not wholesale attribute its institutional specifics to Boris Cherny."
+            }
+          ]
+        }
+      ],
+      "limits": "These habits are recommendations rather than experimentally proven universal interventions; proportionality still matters."
+    },
+    {
+      "source_id": "TK-7705445870950419719",
+      "derivative_parent": null,
+      "attribution_role": "reported_security_verification",
+      "method_synthesis": "State authorization rules, reproduce suspected access failures in an isolated environment, and prove both denial and legitimate access.",
+      "people_and_teams": [
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "security_research_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Linus Torvalds",
+          "entity_type": "person",
+          "attribution_role": "passing_context",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Large Linux findings and economics are unverified; static suspicions are not confirmed exploits and no permission extends beyond owned scope."
+    },
+    {
+      "source_id": "TK-7705087504239627528",
+      "derivative_parent": null,
+      "attribution_role": "memory_product_comparison",
+      "method_synthesis": "Evaluate memory by who writes it, when it is retrieved, whether it is current and whether it changes real outcomes.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "personal_wiki_practice",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Harrison Chase",
+          "entity_type": "person",
+          "attribution_role": "memory_maintenance_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Dhravya Shah",
+          "entity_type": "person",
+          "attribution_role": "memory_product_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "memory_product_docs",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Saved notes are not guaranteed retrieval; automatic memories can be wrong or stale, and vendor benchmarks do not prove local value."
+    },
+    {
+      "source_id": "TK-7704730774133656840",
+      "derivative_parent": null,
+      "attribution_role": "reported_delivery_bottlenecks",
+      "method_synthesis": "Measure elapsed time separately for checkout, push, queue, checks, review, merge and release, then fix the largest avoidable wait.",
+      "people_and_teams": [
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "git_scaling_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "git_scaling_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "GitHub",
+          "entity_type": "team_or_project",
+          "attribution_role": "platform_documentation",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Lab-scale version control anecdotes do not justify replacing Git; platform limits/prices need verification."
+    },
+    {
+      "source_id": "TK-7704338800524135698",
+      "derivative_parent": null,
+      "attribution_role": "reported_coordination_experiment",
+      "method_synthesis": "Keep the conversational coordinator responsive by dispatching background work, routing events and retrieving concise evidence-linked reports.",
+      "people_and_teams": [
+        {
+          "name": "DeepSeek",
+          "entity_type": "team_or_project",
+          "attribution_role": "coordination_prototype_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Maxime Nony",
+          "entity_type": "person",
+          "attribution_role": "experiment_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Simon Willison",
+          "entity_type": "person",
+          "attribution_role": "review_capacity_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://simonwillison.net/2025/Oct/5/parallel-coding-agents/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Review capacity constrains useful concurrency; one significant landing at a time is a personal workflow, not universal law."
+            }
+          ]
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "passing_concurrency_example",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Theo Browne",
+          "entity_type": "person",
+          "attribution_role": "passing_concurrency_example",
+          "name_status": "named_as_Theo_in_supplied_source",
+          "scope_note": "Identified as Theo / @theo / T3 in the supplied source; full name confirmed by related primary tstack authorship.",
+          "original_sources": [
+            {
+              "url": "https://github.com/t3dotgg/tstack",
+              "access_status": "primary_retrieved",
+              "scope_note": "Full-send/full-stop and PR stewardship; policy is not automatically inherited by adopters."
+            }
+          ]
+        },
+        {
+          "name": "Factory",
+          "entity_type": "team_or_project",
+          "attribution_role": "workflow_case",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Prototype timing uses dummy tools and tiny trials; delegation speed is not implementation quality."
+    },
+    {
+      "source_id": "TK-7703794012917927186",
+      "derivative_parent": null,
+      "attribution_role": "reported_behavioral_porting",
+      "method_synthesis": "For behavior-preserving ports, retain an independent old-system oracle, replay representative inputs safely, classify every difference and roll out gradually.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "api_port_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Jarred Sumner",
+          "entity_type": "person",
+          "attribution_role": "bun_port_practitioner",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code",
+              "access_status": "organizer_page_retrieved",
+              "scope_note": "Independent tests, differential execution, fuzzing and scorecards; compiler project distinct from Bun port."
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=TvsF67C2F54",
+              "access_status": "original_video_identified",
+              "scope_note": "Original talk; direct video extraction was unavailable to child."
+            },
+            {
+              "url": "https://bun.com/blog/bun-in-rust",
+              "access_status": "primary_retrieved",
+              "scope_note": "Separate Bun Zig-to-Rust migration; do not imply no regressions."
+            }
+          ]
+        },
+        {
+          "name": "Bun",
+          "entity_type": "team_or_project",
+          "attribution_role": "port_case",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Theo Browne",
+          "entity_type": "person",
+          "attribution_role": "passing_port_comparison",
+          "name_status": "named_as_Theo_in_supplied_source",
+          "scope_note": "Identified as Theo / @theo / T3 in the supplied source; full name confirmed by related primary tstack authorship.",
+          "original_sources": [
+            {
+              "url": "https://github.com/t3dotgg/tstack",
+              "access_status": "primary_retrieved",
+              "scope_note": "Full-send/full-stop and PR stewardship; policy is not automatically inherited by adopters."
+            }
+          ]
+        }
+      ],
+      "limits": "Output parity preserves old defects and only covers sampled behavior; shadow traffic must not duplicate side effects or leak data."
+    },
+    {
+      "source_id": "TK-7703598276142157064",
+      "derivative_parent": null,
+      "attribution_role": "narrated_voice_model_experiment",
+      "method_synthesis": "Test the actual conversational failure mode end-to-end and distinguish perception from action policy.",
+      "people_and_teams": [
+        {
+          "name": "Artificial Analysis",
+          "entity_type": "team_or_project",
+          "attribution_role": "benchmark_publisher",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "ElevenLabs",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Block",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Simon Willison",
+          "entity_type": "person",
+          "attribution_role": "passing_voice_example",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://simonwillison.net/2025/Oct/5/parallel-coding-agents/",
+              "access_status": "primary_retrieved",
+              "scope_note": "Review capacity constrains useful concurrency; one significant landing at a time is a personal workflow, not universal law."
+            }
+          ]
+        }
+      ],
+      "limits": "Small synthetic-voice test does not generalize to all callers, accents or emotions; speech transcription is not universally solved."
+    },
+    {
+      "source_id": "TK-7702125042263543061",
+      "derivative_parent": null,
+      "attribution_role": "benchmark_interpretation",
+      "method_synthesis": "Use leaderboard results to shortlist, then compare model, harness and effort on local tasks by accepted quality, latency and total cost.",
+      "people_and_teams": [
+        {
+          "name": "Artificial Analysis",
+          "entity_type": "team_or_project",
+          "attribution_role": "benchmark_publisher",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Max Bittker",
+          "entity_type": "person",
+          "attribution_role": "benchmark_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Ethan Mollick",
+          "entity_type": "person",
+          "attribution_role": "benchmark_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Pawel Huryn",
+          "entity_type": "person",
+          "attribution_role": "benchmark_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Aggregate ranks depend on test weighting; claimed model rankings/prices are dated and unverified."
+    },
+    {
+      "source_id": "TK-7701767606948072705",
+      "derivative_parent": null,
+      "attribution_role": "reported_delivery_method",
+      "method_synthesis": "Define a complete landing contract with observed behavior, required checks, resolved findings and current integration state before automating merge.",
+      "people_and_teams": [
+        {
+          "name": "Theo Browne",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/t3dotgg/tstack",
+              "access_status": "primary_retrieved",
+              "scope_note": "Full-send/full-stop and PR stewardship; policy is not automatically inherited by adopters."
+            }
+          ]
+        },
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "acknowledged_inspiration",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "David Fowler",
+          "entity_type": "person",
+          "attribution_role": "counterargument_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Anecdotal successful merges do not establish reliability; zero required checks is not a meaningful gate."
+    },
+    {
+      "source_id": "TK-7700671762446437652",
+      "derivative_parent": null,
+      "attribution_role": "narrated_document_extraction_experiment",
+      "method_synthesis": "Choose extraction by document class, validate against independent ground truth and route difficult cases by their error cost.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "vendor_identified_from_named_product",
+          "scope_note": "Vendor association is through the named Claude product; not authorship of the narrator's experiment."
+        },
+        {
+          "name": "Google",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "IBM",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "The reported 39-page, single-run benchmark is small; exact model/cost claims need verification."
+    },
+    {
+      "source_id": "TK-7700095936692849940",
+      "derivative_parent": null,
+      "attribution_role": "narrated_design_skill_experiment",
+      "method_synthesis": "Compare design skills on complete task flows, actual visual output and preserved product behavior across clean repeated builds.",
+      "people_and_teams": [
+        {
+          "name": "Leon Lin",
+          "entity_type": "person",
+          "attribution_role": "evaluated_skill_creator_named_in_related_source",
+          "name_status": "author_named_in_related_source",
+          "scope_note": "This video evaluates Taste; Leon Lin is credited in TK-7698763830704360725, not named in this video.",
+          "attribution_basis_source": "TK-7698763830704360725",
+          "original_sources": [
+            {
+              "url": "https://github.com/Leonxlnx/taste-skill",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Evaluated skill creator; benchmark outcomes belong to the narrated experiment."
+            }
+          ]
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "vendor_identified_from_named_product",
+          "scope_note": "Vendor association is through the named Claude product; not authorship of the narrator's experiment."
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "model_vendor_subject",
+          "name_status": "vendor_identified_from_named_product",
+          "scope_note": "Vendor association is through the named Codex product; not a personal method attribution."
+        },
+        {
+          "name": "UI UX Pro Max",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_skill",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Impeccable",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_skill",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Hallmark",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_skill",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Blind visual preference is subjective; a skill may not fire, may be ignored or may only repaint an existing layout."
+    },
+    {
+      "source_id": "TK-7699899339740564756",
+      "derivative_parent": null,
+      "attribution_role": "incident_roundup_and_narrated_scan_experiment",
+      "method_synthesis": "Distinguish dependency compromise, secret exposure and application flaws; inspect false negatives introduced by finding filters.",
+      "people_and_teams": [
+        {
+          "name": "Scott Helme",
+          "entity_type": "person",
+          "attribution_role": "security_incident_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Daniel Stenberg",
+          "entity_type": "person",
+          "attribution_role": "security_tooling_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "tool_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "tool_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Semgrep",
+          "entity_type": "team_or_project",
+          "attribution_role": "tool_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Named incidents, versions and rotation advice are dated unverified claims; use current advisories before operational action."
+    },
+    {
+      "source_id": "TK-7699538524307049729",
+      "derivative_parent": null,
+      "attribution_role": "synthetic_cache_workflow_experiment",
+      "method_synthesis": "Measure cache behavior and stable context prefixes before changing session strategy to save cost.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "cache_documentation_source",
+          "name_status": "vendor_identified_from_named_product",
+          "scope_note": "Vendor association is through the named Claude product; not authorship of the narrator's experiment."
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "cache_documentation_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "limits_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Ashley Hindle",
+          "entity_type": "person",
+          "attribution_role": "tooling_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Provider cache behavior and subscription accounting change; reported API costs cannot establish plan-limit savings."
+    },
+    {
+      "source_id": "TK-7699141192407174421",
+      "derivative_parent": null,
+      "attribution_role": "narrated_retrieval_experiment",
+      "method_synthesis": "Verify changing facts from current primary pages and evaluate retrieval plus extraction plus task completion as one pipeline.",
+      "people_and_teams": [
+        {
+          "name": "DeepSeek",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Exa",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Parallel",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "TinyFish",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Firecrawl",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_vendor_subject",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Search-provider rankings are from small constrained tests; an authoritative hostname does not make each hosted page authoritative."
+    },
+    {
+      "source_id": "TK-7698763830704360725",
+      "derivative_parent": null,
+      "attribution_role": "narrated_design_skill_experiment",
+      "method_synthesis": "Define the screen's user decision, current situation and distinctive visual idea before styling; verify realistic data and failure states.",
+      "people_and_teams": [
+        {
+          "name": "Leon Lin",
+          "entity_type": "person",
+          "attribution_role": "evaluated_skill_creator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/Leonxlnx/taste-skill",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Evaluated skill creator; benchmark outcomes belong to the narrated experiment."
+            }
+          ]
+        },
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_skill_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Adam Wathan",
+          "entity_type": "person",
+          "attribution_role": "design_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "A checker rewarding its own style rules is not independent quality evidence; taste requires judgment."
+    },
+    {
+      "source_id": "TK-7698240990963911957",
+      "derivative_parent": null,
+      "attribution_role": "reported_context_and_planning_methods",
+      "method_synthesis": "Resolve consequential ambiguity in a short design discussion, then choose the shortest workflow and effort level that can verify the task.",
+      "people_and_teams": [
+        {
+          "name": "Dex Horthy",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/da16ab73624cd48ace04d0d0474b2957d8e7c741/wsff.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Later essay revises earlier RPI/lights-off stance; preserve the revision."
+            },
+            {
+              "url": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Change explanation through diagrams."
+            },
+            {
+              "url": "https://www.humanlayer.dev/blog/humanlayer-resources",
+              "access_status": "primary_retrieved",
+              "scope_note": "Official collection of the RPI to QRSPI revisions."
+            }
+          ]
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Kent Beck",
+          "entity_type": "person",
+          "attribution_role": "counterargument_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "HumanLayer",
+          "entity_type": "team_or_project",
+          "attribution_role": "method_team",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Fixed token/instruction thresholds are unverified heuristics and model-dependent; extra effort can help difficult constrained reasoning."
+    },
+    {
+      "source_id": "TK-7697876027216776469",
+      "derivative_parent": null,
+      "attribution_role": "reported_review_workflow",
+      "method_synthesis": "Allocate review by concrete risk, cap cycles, inspect new deltas and convert escaped failures into reviewer evaluations.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "review_method_team",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Boris Cherny",
+          "entity_type": "person",
+          "attribution_role": "passing_attribution_context",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Classifier and reviewer judgments can share blind spots; rollback rate alone omits undetected/user-visible defects."
+    },
+    {
+      "source_id": "TK-7697499063817604373",
+      "derivative_parent": null,
+      "attribution_role": "reported_interaction_methods_and_demonstration",
+      "method_synthesis": "Translate interaction taste into observable reasons, test variants and check frequency, input method and reduced-motion behavior.",
+      "people_and_teams": [
+        {
+          "name": "Emil Kowalski",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/emilkowalski/skills",
+              "access_status": "primary_retrieved",
+              "scope_note": "Interaction, gesture and animation methods; numerical defaults remain contextual."
+            }
+          ]
+        }
+      ],
+      "limits": "Exact timing rules are defaults with documented exceptions; human preference and accessibility needs govern the result."
+    },
+    {
+      "source_id": "TK-7697443608453991701",
+      "derivative_parent": "TK-7697281140033473812",
+      "attribution_role": "derivative_benchmark_clip",
+      "method_synthesis": "Include simple deterministic baselines when evaluating an AI decision system.",
+      "people_and_teams": [
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the same Catan tournament; no independent replication or general model ranking."
+    },
+    {
+      "source_id": "TK-7697316023745154324",
+      "derivative_parent": "TK-7697281140033473812",
+      "attribution_role": "derivative_benchmark_clip",
+      "method_synthesis": "Define tie-breaking and success metrics before viewing results.",
+      "people_and_teams": [
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the same Catan tournament; no independent evidence."
+    },
+    {
+      "source_id": "TK-7697285490793401620",
+      "derivative_parent": "TK-7697281140033473812",
+      "attribution_role": "derivative_benchmark_clip",
+      "method_synthesis": "Inspect action traces and resource behavior rather than reducing performance to a final score.",
+      "people_and_teams": [
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the same Catan tournament; anthropomorphic character labels do not explain model internals."
+    },
+    {
+      "source_id": "TK-7697284810162638100",
+      "derivative_parent": "TK-7697281140033473812",
+      "attribution_role": "derivative_benchmark_clip",
+      "method_synthesis": "Evaluate success under predeclared rules with cost and behavior traces retained.",
+      "people_and_teams": [
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the same Catan tournament; small stochastic contests do not rank general intelligence."
+    },
+    {
+      "source_id": "TK-7697284094991797524",
+      "derivative_parent": "TK-7697281140033473812",
+      "attribution_role": "derivative_benchmark_clip",
+      "method_synthesis": "Use weak/random controls and known winning choices to expose basic failures.",
+      "people_and_teams": [
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the same Catan tournament; turn caps and scoring rules influence outcomes."
+    },
+    {
+      "source_id": "TK-7697281140033473812",
+      "derivative_parent": null,
+      "attribution_role": "narrated_decision_model_experiment",
+      "method_synthesis": "Run a representative benchmark with fixed rules, traceable decisions and non-AI baselines before choosing a model.",
+      "people_and_teams": [
+        {
+          "name": "Diogo Almeida",
+          "entity_type": "person",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "TypeSafe",
+          "entity_type": "team_or_project",
+          "attribution_role": "evaluated_model_team",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Jared Palmer",
+          "entity_type": "person",
+          "attribution_role": "evaluated_model_creator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "catanatron maintainers",
+          "entity_type": "team_or_project",
+          "attribution_role": "game_engine_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/bcollazo/catanatron",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Game engine source; GPL-3.0 notice in caption. Not the author of the narrated model tournament."
+            }
+          ]
+        }
+      ],
+      "limits": "One small game tournament is exploratory; confidence scores are preferences, not calibrated probabilities of success."
+    },
+    {
+      "source_id": "TK-7696704843720789268",
+      "derivative_parent": "TK-7696226523887652116",
+      "attribution_role": "derivative_product_clip",
+      "method_synthesis": "Identify the required information and action access before promising a completed agent outcome.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "muse_product_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the Muse episode; connector and approval capabilities are unverified and dated."
+    },
+    {
+      "source_id": "TK-7696703381376683284",
+      "derivative_parent": "TK-7696424152659397909",
+      "attribution_role": "derivative_architecture_clip",
+      "method_synthesis": "Keep invariant prompt prefixes stable and load tool detail when needed; measure wake-up cost.",
+      "people_and_teams": [
+        {
+          "name": "Lee Robinson",
+          "entity_type": "person",
+          "attribution_role": "parent_talk_practitioner",
+          "name_status": "inherited_from_recorded_derivative_parent",
+          "scope_note": "The catalog identifies this as a derivative clip of Lee's longer lecture retelling; not an independent source.",
+          "attribution_basis_source": "TK-7696424152659397909",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+              "access_status": "original_video_identified_full_text_unavailable",
+              "scope_note": "Stanford CS146S: How always-on agents work. Technical method remains secondary-supported in this audit."
+            }
+          ]
+        },
+        {
+          "name": "Peter Steinberger",
+          "entity_type": "person",
+          "attribution_role": "cache_case_commentator",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the durable-agent lecture episode; exact savings and cache behavior are not verified."
+    },
+    {
+      "source_id": "TK-7696522049069731092",
+      "derivative_parent": "TK-7696424152659397909",
+      "attribution_role": "derivative_architecture_clip",
+      "method_synthesis": "Persist workflow progress and design external effects to tolerate retries.",
+      "people_and_teams": [
+        {
+          "name": "Lee Robinson",
+          "entity_type": "person",
+          "attribution_role": "parent_talk_practitioner",
+          "name_status": "inherited_from_recorded_derivative_parent",
+          "scope_note": "The catalog identifies this as a derivative clip of Lee's longer lecture retelling; not an independent source.",
+          "attribution_basis_source": "TK-7696424152659397909",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+              "access_status": "original_video_identified_full_text_unavailable",
+              "scope_note": "Stanford CS146S: How always-on agents work. Technical method remains secondary-supported in this audit."
+            }
+          ]
+        },
+        {
+          "name": "Temporal",
+          "entity_type": "team_or_project",
+          "attribution_role": "durable_workflow_technology",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the durable-agent lecture; checking before paying is insufficient without concurrency-safe provider/idempotency semantics."
+    },
+    {
+      "source_id": "TK-7696519076272704769",
+      "derivative_parent": "TK-7696424152659397909",
+      "attribution_role": "derivative_architecture_clip",
+      "method_synthesis": "Use external events and persisted state instead of an always-thinking model for waiting work.",
+      "people_and_teams": [
+        {
+          "name": "Lee Robinson",
+          "entity_type": "person",
+          "attribution_role": "parent_talk_practitioner",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+              "access_status": "original_video_identified_full_text_unavailable",
+              "scope_note": "Stanford CS146S: How always-on agents work. Technical method remains secondary-supported in this audit."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the durable-agent lecture; event delivery and actual execution availability must be verified."
+    },
+    {
+      "source_id": "TK-7696424152659397909",
+      "derivative_parent": null,
+      "attribution_role": "reported_durable_agent_architecture",
+      "method_synthesis": "Separate turn state, computer lifetime, event routing and effects; preserve durable intent and use bounded retrieval on resumption.",
+      "people_and_teams": [
+        {
+          "name": "Lee Robinson",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+              "access_status": "original_video_identified_full_text_unavailable",
+              "scope_note": "Stanford CS146S: How always-on agents work. Technical method remains secondary-supported in this audit."
+            }
+          ]
+        },
+        {
+          "name": "Peter Steinberger",
+          "entity_type": "person",
+          "attribution_role": "cache_case_commentator",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Temporal",
+          "entity_type": "team_or_project",
+          "attribution_role": "durable_workflow_technology",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Architecture and provider details are secondary reports; summaries and model reviewers cannot replace enforcement boundaries."
+    },
+    {
+      "source_id": "TK-7696278037519813908",
+      "derivative_parent": "TK-7695621904270511381",
+      "attribution_role": "derivative_product_clip",
+      "method_synthesis": "Meet users in their existing channel and present the exact consequential action for authorization.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "muse_product_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the personal-agent comparison; named payment, connector and distribution claims are not verified."
+    },
+    {
+      "source_id": "TK-7696250804323274004",
+      "derivative_parent": "TK-7696226523887652116",
+      "attribution_role": "derivative_product_anecdote",
+      "method_synthesis": "Bind user authorization to the exact consequential action and keep sensitive credentials outside model-visible context.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "muse_product_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the Muse episode; guardrail model and settings claims are unverified."
+    },
+    {
+      "source_id": "TK-7696250135063612673",
+      "derivative_parent": "TK-7695621904270511381",
+      "attribution_role": "derivative_protocol_clip",
+      "method_synthesis": "Use structured identity, scoped authorization, versioned offers and idempotent effects for agent-to-agent transactions.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "poppy_protocol_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the personal-agent comparison; proposed protocol maturity/interoperability requires primary verification."
+    },
+    {
+      "source_id": "TK-7696247128238099732",
+      "derivative_parent": "TK-7696226523887652116",
+      "attribution_role": "derivative_user_outcome_anecdotes",
+      "method_synthesis": "Evaluate an assistant by verified completed outcomes and avoided user work.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "muse_product_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Todd Saunders",
+          "entity_type": "person",
+          "attribution_role": "user_anecdote",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Joe Devoy",
+          "entity_type": "person",
+          "attribution_role": "user_anecdote",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "@cryptopunk7213",
+          "entity_type": "handle",
+          "attribution_role": "user_anecdote",
+          "name_status": "handle_named_in_supplied_caption"
+        },
+        {
+          "name": "@anandragn",
+          "entity_type": "handle",
+          "attribution_role": "user_anecdote",
+          "name_status": "handle_named_in_supplied_caption"
+        }
+      ],
+      "limits": "Excerpt of the Muse episode; social success stories lack a denominator and can be selection-biased."
+    },
+    {
+      "source_id": "TK-7696226523887652116",
+      "derivative_parent": null,
+      "attribution_role": "product_launch_and_user_anecdotes",
+      "method_synthesis": "Design the full loop from account context through execution, memory and concrete authorization.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "muse_product_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Reported user stories, prices, availability and privacy settings are unverified; no engineering benchmark follows from anecdotes."
+    },
+    {
+      "source_id": "TK-7695621904270511381",
+      "derivative_parent": null,
+      "attribution_role": "product_comparison",
+      "method_synthesis": "Compare assistants by actual access, persistence, channel fit and authorized execution rather than model rank alone.",
+      "people_and_teams": [
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_vendor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "OpenAI",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_vendor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "SpaceX",
+          "entity_type": "team_or_project",
+          "attribution_role": "product_vendor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "product_user_anecdote",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        }
+      ],
+      "limits": "Product comparisons, pricing and geographic access are dated secondary claims; validate current tools before relying on them."
+    },
+    {
+      "source_id": "TK-7694763688884030741",
+      "derivative_parent": null,
+      "attribution_role": "reported_agent_audit_experiment",
+      "method_synthesis": "Partition broad audits into fresh contexts and separate finding from falsification, with explicit coverage and budget.",
+      "people_and_teams": [
+        {
+          "name": "Anthropic",
+          "entity_type": "team_or_project",
+          "attribution_role": "dynamic_workflows_team",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Michael Cohen",
+          "entity_type": "person",
+          "attribution_role": "reported_method_contributor",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Rohan Seth",
+          "entity_type": "person",
+          "attribution_role": "reported_method_contributor",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Reported hidden-bug experiment is unverified and narrow; fresh reviewers still share potential blind spots."
+    },
+    {
+      "source_id": "TK-7694709001858190613",
+      "derivative_parent": "TK-7694702701220793620",
+      "attribution_role": "derivative_method_clip",
+      "method_synthesis": "Review session friction and convert recurring failures into measurable environmental improvements.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the Matt workflow episode; automatic fixes can chase false positives."
+    },
+    {
+      "source_id": "TK-7694704108204281109",
+      "derivative_parent": "TK-7694702701220793620",
+      "attribution_role": "derivative_method_clip",
+      "method_synthesis": "Explore unresolved product decisions in dependency order, with a recommendation and concrete consequence for each.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the Matt workflow episode; exhaustive grilling is unnecessary for low-impact obvious tasks."
+    },
+    {
+      "source_id": "TK-7694702701220793620",
+      "derivative_parent": null,
+      "attribution_role": "reported_product_to_delivery_method",
+      "method_synthesis": "Resolve business decisions, stabilize vocabulary, prototype uncertainty, build vertical slices and verify against the agreed behavior.",
+      "people_and_teams": [
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        },
+        {
+          "name": "Dex Horthy",
+          "entity_type": "person",
+          "attribution_role": "acknowledged_context_method_source",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/da16ab73624cd48ace04d0d0474b2957d8e7c741/wsff.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Later essay revises earlier RPI/lights-off stance; preserve the revision."
+            },
+            {
+              "url": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md",
+              "access_status": "primary_retrieved",
+              "scope_note": "Change explanation through diagrams."
+            },
+            {
+              "url": "https://www.humanlayer.dev/blog/humanlayer-resources",
+              "access_status": "primary_retrieved",
+              "scope_note": "Official collection of the RPI to QRSPI revisions."
+            }
+          ]
+        }
+      ],
+      "limits": "Fixed token thresholds and skill commands are dated; this transcript itself contradicts the packed-bag story in one review example."
+    },
+    {
+      "source_id": "TK-7694370772948880661",
+      "derivative_parent": null,
+      "attribution_role": "product_launch",
+      "method_synthesis": "Unify retrieval only when the interface preserves source provenance, expected schema and provider limits.",
+      "people_and_teams": [
+        {
+          "name": "Firecrawl",
+          "entity_type": "team_or_project",
+          "attribution_role": "retrieval_product_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "@ericciarla",
+          "entity_type": "handle",
+          "attribution_role": "product_commentator",
+          "name_status": "handle_named_in_supplied_caption",
+          "scope_note": "The supplied caption credits this account; full identity not separately verified in this audit.",
+          "original_sources": [
+            {
+              "url": "https://x.com/ericciarla",
+              "access_status": "profile_link_not_method_evidence",
+              "scope_note": "Identity pointer only, not the exact original launch post."
+            }
+          ]
+        }
+      ],
+      "limits": "Named provider support/pricing is unverified; authenticated or restricted content still requires proper access."
+    },
+    {
+      "source_id": "TK-7693995539494538516",
+      "derivative_parent": null,
+      "attribution_role": "protocol_product_report",
+      "method_synthesis": "Give agent callers distinct identity, scoped delegation and auditable action receipts.",
+      "people_and_teams": [
+        {
+          "name": "AgentMail",
+          "entity_type": "team_or_project",
+          "attribution_role": "agent_identity_protocol_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "@haakamaujla",
+          "entity_type": "handle",
+          "attribution_role": "product_source_handle",
+          "name_status": "handle_named_in_supplied_caption",
+          "original_sources": [
+            {
+              "url": "https://x.com/haakamaujla",
+              "access_status": "profile_link_not_method_evidence",
+              "scope_note": "Handle retained; full name not expanded without verification."
+            }
+          ]
+        },
+        {
+          "name": "Decagon",
+          "entity_type": "team_or_project",
+          "attribution_role": "delegation_protocol_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "@gramliu",
+          "entity_type": "handle",
+          "attribution_role": "product_source_handle",
+          "name_status": "handle_named_in_supplied_caption",
+          "original_sources": [
+            {
+              "url": "https://x.com/gramliu",
+              "access_status": "profile_link_not_method_evidence",
+              "scope_note": "Handle retained; full name not expanded without verification."
+            }
+          ]
+        },
+        {
+          "name": "Meta",
+          "entity_type": "team_or_project",
+          "attribution_role": "poppy_protocol_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Sierra",
+          "entity_type": "team_or_project",
+          "attribution_role": "personal_agent_protocol_source",
+          "name_status": "named_in_supplied_source",
+          "scope_note": "Named alongside Meta. The passage describes HTTP 402 payment but does not identify Coinbase as its source."
+        }
+      ],
+      "limits": "Proposed protocols do not automatically interoperate; payments and identity claims need current primary verification."
+    },
+    {
+      "source_id": "TK-7693191280486092052",
+      "derivative_parent": "TK-7692962800867478805",
+      "attribution_role": "derivative_method_clip",
+      "method_synthesis": "Turn repeated real corrections into structural or executable constraints and validate each on the historical failure.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the pstack episode; two occurrences is a useful signal, not a universal statistical threshold."
+    },
+    {
+      "source_id": "TK-7692968162555432212",
+      "derivative_parent": "TK-7692962800867478805",
+      "attribution_role": "derivative_method_clip",
+      "method_synthesis": "Use independent evidence review before landing and sample delivered behavior afterward to improve the system.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the pstack episode; adding more models does not guarantee independence or justify unlimited spending."
+    },
+    {
+      "source_id": "TK-7692966813214199060",
+      "derivative_parent": "TK-7692962800867478805",
+      "attribution_role": "derivative_method_clip",
+      "method_synthesis": "Trace symptoms to the shared cause and remove workaround examples agents would copy.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        }
+      ],
+      "limits": "Excerpt of the pstack episode; not every temporary mitigation is illegitimate during incidents."
+    },
+    {
+      "source_id": "TK-7692962800867478805",
+      "derivative_parent": null,
+      "attribution_role": "reported_engineering_system",
+      "method_synthesis": "Reproduce the problem, test causes, fix the data/API structure when possible, verify behavior and encode recurrence prevention.",
+      "people_and_teams": [
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "method_practitioner_reported",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "passing_endorsement",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        }
+      ],
+      "limits": "The complete vendor skill stack is not required; blanket comment bans and many-model review can be excessive outside its setting."
+    },
+    {
+      "source_id": "TK-7692476087699393813",
+      "derivative_parent": null,
+      "attribution_role": "vendor_product_roundup",
+      "method_synthesis": "Prefer coherent observability and a small operational surface, while validating workload fit and exit costs.",
+      "people_and_teams": [
+        {
+          "name": "Cloudflare",
+          "entity_type": "team_or_project",
+          "attribution_role": "platform_product_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Platform coverage, launch claims and pricing are dated; concentration may trade convenience for portability and coupled failures."
+    },
+    {
+      "source_id": "TK-7692155168875367701",
+      "derivative_parent": "TK-7692147983915240725",
+      "attribution_role": "derivative_tool_clip",
+      "method_synthesis": "Keep verification portable across execution environments and model providers when practical.",
+      "people_and_teams": [
+        {
+          "name": "TesterArmy",
+          "entity_type": "team_or_project",
+          "attribution_role": "e2e_tool_source",
+          "name_status": "inherited_from_recorded_derivative_parent",
+          "scope_note": "The clip names e2e; the catalog identifies it as a derivative of the longer TesterArmy demonstration.",
+          "attribution_basis_source": "TK-7692147983915240725"
+        }
+      ],
+      "limits": "Excerpt of the e2e episode; supported subscriptions, platforms and adapters need current verification."
+    },
+    {
+      "source_id": "TK-7692153897833581844",
+      "derivative_parent": "TK-7692147983915240725",
+      "attribution_role": "derivative_tool_clip",
+      "method_synthesis": "Give agents a reproducible execution-and-evidence loop when human manual checking becomes the bottleneck.",
+      "people_and_teams": [
+        {
+          "name": "TesterArmy",
+          "entity_type": "team_or_project",
+          "attribution_role": "e2e_tool_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the e2e episode; speed and PR volume do not imply quality or need for more agents."
+    },
+    {
+      "source_id": "TK-7692152845772082453",
+      "derivative_parent": "TK-7692147983915240725",
+      "attribution_role": "derivative_tool_clip",
+      "method_synthesis": "Replay stable verified interactions deterministically and use agent recovery only when the interaction changes.",
+      "people_and_teams": [
+        {
+          "name": "TesterArmy",
+          "entity_type": "team_or_project",
+          "attribution_role": "e2e_tool_source",
+          "name_status": "named_in_supplied_source"
+        }
+      ],
+      "limits": "Excerpt of the e2e episode; self-healing must not silently weaken the expected result."
+    },
+    {
+      "source_id": "TK-7692147983915240725",
+      "derivative_parent": null,
+      "attribution_role": "tool_and_verification_demonstration",
+      "method_synthesis": "Combine deterministic assertions and reproducible runtime execution with bounded agent exploration where it adds value.",
+      "people_and_teams": [
+        {
+          "name": "TesterArmy",
+          "entity_type": "team_or_project",
+          "attribution_role": "e2e_tool_source",
+          "name_status": "named_in_supplied_source"
+        },
+        {
+          "name": "Lauren Tan",
+          "entity_type": "person",
+          "attribution_role": "supporting_verification_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+              "access_status": "supplied_primary_transcript_and_organizer_page",
+              "scope_note": "All Code Is Slop (Except Mine); timestamps retained in LAUREN-001."
+            },
+            {
+              "url": "https://github.com/cursor/plugins/tree/main/pstack",
+              "access_status": "identified_in_source_not_retrieved",
+              "scope_note": "Public method implementation linked by the archive captions; do not infer efficacy from existence."
+            }
+          ]
+        },
+        {
+          "name": "Matt Pocock",
+          "entity_type": "person",
+          "attribution_role": "supporting_verification_commentator",
+          "name_status": "named_in_supplied_source",
+          "original_sources": [
+            {
+              "url": "https://github.com/mattpocock/skills",
+              "access_status": "pinned_adaptation_record_checked",
+              "scope_note": "Original skill repository; preserve existing MIT adaptation notices and pins."
+            }
+          ]
+        }
+      ],
+      "limits": "Framework claims are unverified; a different model judge is not fully independent ground truth and may share mistakes."
+    }
+  ]
+}

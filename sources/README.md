@@ -2,11 +2,16 @@
 
 This is a curated working collection. Source coverage, an implemented check, observed behavior and a measured skill benefit are different forms of evidence.
 
+Start with [People and practices](practitioners.md) for the original practitioners behind the methods, primary reading, and the distinction between inspiration and direct adaptation. The video catalog records how a source entered the collection; it does not transfer credit for the underlying work to its narrator.
+
+The [attribution index](source-attributions.json) covers all 73 catalog entries. It distinguishes method practitioners, commentators, product creators and benchmark subjects, with source relationships and access limits for each.
+
 ## Foundations for this edition
 
 | Source | Role | Treatment |
 | --- | --- | --- |
 | Lauren Tan, All Code Is Slop (Except Mine) | Organizing direction: improve APIs and architecture, add mechanical constraints and verification, then judgment guidance | Original [timestamped synthesis](lauren-tan.md) from the user-supplied transcript. Product names and numerical claims remain reported |
+| Original practitioners, authors and maintainers | Architecture, independent verification, delivery, context, evaluation and interface design | [Named credits and source map](practitioners.md), checked against accessible primary talks, articles and repositories on 5 December 2026; access limits retained |
 | @thehypekevin archive | 73 supplied transcripts spanning agent engineering, review, design, product and tools | [Machine-readable catalog](transcripts.json), original [consolidated lessons](transcript-lessons.md), exact file hashes and 21 parent-linked derivative clips |
 | LangSpan Engineering Knowledge System v0.2 | Original principles, examples and playbooks supplied by the owner | Preserved [working-draft snapshot](../knowledge/original-engineering-system-v0.2.md), exported from the owner's working Page; the committed snapshot is the accessible source for this edition |
 | Langspan/LangSpan.dev at 9927ef9d7926189b4247cee6b4305367f3e82cea | Current 19 skills, 84 principles, factory workflows and native-trial learning | Portable adaptations with per-skill provenance, retained notices and [source manifest](upstream-manifest.json) |

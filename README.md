@@ -54,11 +54,28 @@ The same entry works for a feature that breaks something else, code that is hard
 
 ## Built from shared practice and our own work
 
-While building [LangSpan](https://github.com/Langspan/LangSpan.dev), we kept asking how to turn more agent activity into useful changes with less supervision. This collection combines established engineering practice, methods shared by original practitioners, and lessons from applying them in our repository. We are sharing it so others can use it, improve it, and tell us where it falls short.
+While building [LangSpan](https://github.com/Langspan/LangSpan.dev), we kept asking how to turn more agent activity into useful changes with less supervision. We learned from engineers sharing their work in public, tried those practices in our own repository, and turned the useful parts into methods other people can try. This collection brings that work together with established software engineering.
 
-- **[Lauren Tan](https://www.youtube.com/watch?v=O_zcc6Xl12g):** clear code boundaries, safer APIs, enforceable checks and real verification before expanding automation. [Source synthesis](sources/lauren-tan.md).
-- **[Matt Pocock](https://github.com/mattpocock/skills):** selected methods for diagnosis, review, planning and writing for agents. [Adaptations and pinned sources](knowledge/upstream-sources.md).
-- **[Google's developer documentation guidance](https://developers.google.com/style):** reader-focused technical writing and complete, accurate instructions. [Documentation provenance](skills/technical-documentation/references/provenance.md).
+People whose work informs the collection include:
+
+| Practitioner | Practice we draw on |
+| --- | --- |
+| [Lauren Tan](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | Make mistakes harder to write through clear boundaries, safer APIs and enforceable checks. |
+| [Jarred Sumner](https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code), creator of Bun | Check large changes against independent tests and the existing system; keep measuring as agents iterate. |
+| [Nicholas Carlini](https://www.anthropic.com/research/building-c-compiler) | Give parallel agents independent work, strong tests and useful feedback; investigate where the approach breaks down. |
+| [Matt Pocock](https://github.com/mattpocock/skills) | Resolve product decisions, break work into useful slices, diagnose failures and learn from review. |
+| [Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) | Improve the agent's tools and feedback so the same mistakes need less repeated supervision. |
+| [Armin Ronacher](https://lucumr.pocoo.org/2026/1/14/minijinja-go-port/) | Preserve behavior during ports with shared reference tests and explicit checks for divergence. |
+| [Dex Horthy](https://www.humanlayer.dev/blog/humanlayer-resources) | Keep context focused, planning proportionate and consequential design decisions under human ownership. |
+| [Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) | Choose independent work for parallel agents while respecting the capacity to review and land it. |
+| [Theo Browne](https://github.com/t3dotgg/tstack) | Carry a change through checks, review and conflicts, with an explicit boundary for who merges it. |
+| [Andrej Karpathy](https://github.com/karpathy/autoresearch) | Run bounded experiments, measure the result, and keep or discard each change. |
+| [Addy Osmani](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) and the Claude Code team | Verify the running product and evaluate checks against real failures and stable changes. |
+| [Emil Kowalski](https://github.com/emilkowalski/skills) | Turn interface quality into concrete interaction, motion and usability checks. |
+
+The [people and practices behind the skills](sources/practitioners.md) also credits Boris Cherny, Lydia Hallie, Lance Martin and his coauthors, Lee Robinson, Delba de Oliveira, Ben Holmes, Brian Kennedy, the authors of Uber's skill evaluations, and the maintainers of the open-source methods we adapted. It traces the video collection to original sources, separates inspiration from licensed adaptations, and records where a claim is still supported only by a secondary account. These are acknowledgments of influence, not endorsements of LangSpan.
+
+We are sharing the collection so others can use it, improve it, and tell us where it falls short.
 
 In an eight-day study of LangSpan, the median time from merging a PR to publishing a tag containing it fell from **159 to 30 minutes** as our delivery workflow changed. CI failures became more frequent, and several workflow changes prevent us from isolating the cause of the shorter wait. The study predates this portable collection; it does not measure these skills' effect. [Our results and their limits](docs/our-results.md) records the evidence.
 

@@ -4,6 +4,8 @@ Reviewed: 2026-12-04. Scope: all 73 supplied `@thehypekevin` transcript bodies, 
 
 The accompanying `transcripts.json` records the exact title, source URL, date, duration, archive filename, file SHA-256, body SHA-256, original summary, candidate skills, reusable principles, derivative parent and claim-verification status for every video. It contains no raw transcript text.
 
+The later [practitioner attribution review](practitioners.md) traces these accounts to named people and accessible primary sources. It supplements this historical audit; it does not retroactively mark every claim in the video catalog as verified.
+
 ## Main conclusion
 
 This material supports a small set of connected workflows with strong evidence contracts. It does not support one skill per video, a prescribed model roster, universal numeric thresholds, or autonomous merge authority by default. Most of the enduring value is in how work is decomposed, checked and handed off—not in the named product of the week.
