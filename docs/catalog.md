@@ -1,10 +1,10 @@
 # Skill catalog
 
-Version 0.3.0. Select skills by the uncertainty they resolve. A pack installs resources; the host still chooses which skill bodies to load.
+Version 0.3.1. Select skills by the uncertainty they resolve. A pack installs resources; the host still chooses which skill bodies to load.
 
 | Skill | Responsibility |
 | --- | --- |
-| [engineering-brain](../skills/engineering-brain/SKILL.md) | Turn messy engineering goals into concrete decisions and completed authorized work, with evidence proportionate to the risk. |
+| [engineering-brain](../skills/engineering-brain/SKILL.md) | Help people building software with AI make reliable changes, resolve engineering decisions and complete authorized work with proportionate evidence. |
 | [multi-agent-readiness](../skills/multi-agent-readiness/SKILL.md) | Assess a repository for a specific multi-agent operating mode, repair the limiting mechanisms and verify useful delivery. |
 | [technical-documentation](../skills/technical-documentation/SKILL.md) | Write and maintain accurate technical guides and READMEs that help readers reach a verified working result. |
 | [workflow-orchestration](../skills/workflow-orchestration/SKILL.md) | Carry an authorized idea through decisions, issues, implementation, verification, release and learning. |

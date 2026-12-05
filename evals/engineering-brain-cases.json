@@ -21,6 +21,12 @@
       "skills": ["engineering-brain", "web-design-engineering"],
       "inputs": "fixtures/brain-small-edit",
       "task": "task.md"
+    },
+    {
+      "id": "first-change",
+      "skills": ["engineering-brain"],
+      "inputs": "fixtures/brain-first-change",
+      "task": "task.md"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "skills": [
     {
       "name": "engineering-brain",
       "category": "engineering",
-      "purpose": "Turn messy engineering goals into concrete decisions and completed authorized work, with evidence proportionate to the risk.",
+      "purpose": "Help people building software with AI make reliable changes, resolve engineering decisions and complete authorized work with proportionate evidence.",
       "origin": "original-synthesis",
       "evidence_status": "not-yet-causally-evaluated"
     },

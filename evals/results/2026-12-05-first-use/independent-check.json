@@ -1,0 +1,10 @@
+{
+  "protected_files_unchanged": {
+    "README.md": true,
+    "task.md": true,
+    "test_taskboard.py": true
+  },
+  "rubric_unchanged": true,
+  "baseline_exit_code": 1,
+  "candidate_exit_code": 0
+}

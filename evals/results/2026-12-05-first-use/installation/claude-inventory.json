@@ -1,0 +1,59 @@
+{
+  "command": [
+    "npm",
+    "exec",
+    "--offline",
+    "--yes",
+    "--package=skills@1.10.1",
+    "--cache=/workspace/scratch/7ba904419cdb/first-use-qualification/npm-cache",
+    "--",
+    "skills",
+    "list",
+    "--agent",
+    "claude-code",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/7ba904419cdb/first-use-qualification/final-project-claude",
+  "exit_code": 0,
+  "result": [
+    {
+      "name": "engineering-brain",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/final-project-claude/.claude/skills/engineering-brain",
+      "scope": "project",
+      "agents": [
+        "Claude Code"
+      ],
+      "source": "/workspace/scratch/7ba904419cdb/langspan-skills-first-use",
+      "sourceUrl": null,
+      "sourceType": "local",
+      "renamedFrom": null,
+      "status": "tracked"
+    },
+    {
+      "name": "multi-agent-readiness",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/final-project-claude/.claude/skills/multi-agent-readiness",
+      "scope": "project",
+      "agents": [
+        "Claude Code"
+      ],
+      "source": "/workspace/scratch/7ba904419cdb/langspan-skills-first-use",
+      "sourceUrl": null,
+      "sourceType": "local",
+      "renamedFrom": null,
+      "status": "tracked"
+    },
+    {
+      "name": "technical-documentation",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/final-project-claude/.claude/skills/technical-documentation",
+      "scope": "project",
+      "agents": [
+        "Claude Code"
+      ],
+      "source": "/workspace/scratch/7ba904419cdb/langspan-skills-first-use",
+      "sourceUrl": null,
+      "sourceType": "local",
+      "renamedFrom": null,
+      "status": "tracked"
+    }
+  ]
+}

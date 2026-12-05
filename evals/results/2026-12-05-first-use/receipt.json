@@ -1,0 +1,30 @@
+{
+  "protocol": "engineering-brain-smoke-v1",
+  "case": "first-change",
+  "date": "2026-12-05",
+  "collection_base": "8466abea8e83f57da1ef20309bfc67d52aebacdf",
+  "candidate_identity": "Frozen per-file SHA-256 values in frozen-inputs.json; skill bodies match this change",
+  "host": "ChatGPT delegated agent with fork_turns=none",
+  "model": "Inherited host model; exact immutable model identifier not exposed",
+  "solver_attempts": 1,
+  "dispatch_failures_before_solver_start": 1,
+  "dispatch_failure": "Agent thread limit reached; retried after the installation worker completed",
+  "solver_inputs": [
+    "isolated project fixture",
+    "engineering-brain package"
+  ],
+  "rubric_supplied_to_solver": false,
+  "retained_solver_response": "response.md",
+  "retained_final_implementation": "taskboard.py",
+  "independent_verification": "independent-check.json",
+  "verdict": "met-recorded-acceptance",
+  "limits": [
+    "synthetic module repair",
+    "no native client discovery",
+    "no browser interface",
+    "no deployment",
+    "no control arm",
+    "no throughput or reliability-rate inference",
+    "not complete cost or timing accounting"
+  ]
+}

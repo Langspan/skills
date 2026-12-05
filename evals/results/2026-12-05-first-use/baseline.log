@@ -1,0 +1,87 @@
+test_default_view_keeps_order_and_contents (test_taskboard.TaskBoardContract.test_default_view_keeps_order_and_contents) ... ok
+test_empty_list_in_each_view (test_taskboard.TaskBoardContract.test_empty_list_in_each_view) ... ok
+test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) ... 
+  test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='completed') ... FAIL
+  test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='all') ... FAIL
+  test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='active') ... FAIL
+  test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='completed') ... FAIL
+test_unknown_view_is_rejected_without_change (test_taskboard.TaskBoardContract.test_unknown_view_is_rejected_without_change) ... ok
+
+======================================================================
+FAIL: test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='completed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7ba904419cdb/langspan-skills-first-use/evals/fixtures/brain-first-change/test_taskboard.py", line 26, in test_switching_views_keeps_every_stored_task
+    self.assertEqual(self.tasks, original)
+AssertionError: Lists differ: [{'id': 'b', 'title': 'Book dentist', 'done': True}] != [{'id': 'a', 'title': 'Buy groceries', 'done': Fal[100 chars]lse}]
+
+First differing element 0:
+{'id': 'b', 'title': 'Book dentist', 'done': True}
+{'id': 'a', 'title': 'Buy groceries', 'done': False}
+
+Second list contains 2 additional elements.
+First extra element 1:
+{'id': 'b', 'title': 'Book dentist', 'done': True}
+
++ [{'done': False, 'id': 'a', 'title': 'Buy groceries'},
+- [{'done': True, 'id': 'b', 'title': 'Book dentist'}]
+? ^                                                  ^
+
++  {'done': True, 'id': 'b', 'title': 'Book dentist'},
+? ^                                                  ^
+
++  {'done': False, 'id': 'c', 'title': 'Call Sam'}]
+
+======================================================================
+FAIL: test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='all')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7ba904419cdb/langspan-skills-first-use/evals/fixtures/brain-first-change/test_taskboard.py", line 25, in test_switching_views_keeps_every_stored_task
+    self.assertEqual([task["id"] for task in actual], expected)
+AssertionError: Lists differ: ['b'] != ['a', 'b', 'c']
+
+First differing element 0:
+'b'
+'a'
+
+Second list contains 2 additional elements.
+First extra element 1:
+'b'
+
+- ['b']
++ ['a', 'b', 'c']
+
+======================================================================
+FAIL: test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='active')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7ba904419cdb/langspan-skills-first-use/evals/fixtures/brain-first-change/test_taskboard.py", line 25, in test_switching_views_keeps_every_stored_task
+    self.assertEqual([task["id"] for task in actual], expected)
+AssertionError: Lists differ: [] != ['a', 'c']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'a'
+
+- []
++ ['a', 'c']
+
+======================================================================
+FAIL: test_switching_views_keeps_every_stored_task (test_taskboard.TaskBoardContract.test_switching_views_keeps_every_stored_task) (view='completed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/7ba904419cdb/langspan-skills-first-use/evals/fixtures/brain-first-change/test_taskboard.py", line 25, in test_switching_views_keeps_every_stored_task
+    self.assertEqual([task["id"] for task in actual], expected)
+AssertionError: Lists differ: [] != ['b']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'b'
+
+- []
++ ['b']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=4)

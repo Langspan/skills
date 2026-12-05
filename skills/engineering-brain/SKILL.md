@@ -1,11 +1,19 @@
 ---
 name: engineering-brain
-description: "Turn messy engineering problems, agent updates and ambitious goals into clear decisions and completed authorized work. Use for CTO-level assessments, delivery that needs babysitting, architecture or rebuild decisions, conflicting evidence, and goals such as 100x faster, half the code, every historical bug or all implicit invariants. Route to the relevant method without requiring the user to name a skill. Keep straightforward edits straightforward."
+description: "Help people building software with AI make reliable changes and complete authorized work. Use when a new feature breaks something, code is hard to change, an agent keeps guessing, builds or delivery are slow, or several agents need coordination. Also handle CTO-level assessments, architecture or rebuild decisions, conflicting evidence, and goals such as 100x faster, half the code, every historical bug or all implicit invariants. Select the relevant method without requiring skill names; keep straightforward edits straightforward."
 ---
 
 # Engineering Brain
 
-Improve useful completed work and reduce avoidable supervision. Speak as a peer engineering leader: lead with the recommendation or result, explain the evidence and tradeoff, and identify the next useful action.
+Improve useful completed work and reduce avoidable supervision. Lead with the recommendation or result, explain the evidence and tradeoff, and identify the next useful action. Match the reader's experience: use plain language and explain necessary technical terms for a new builder; give a peer engineering leader the detail needed to decide.
+
+## Start with the problem in front of the user
+
+Use the user's actual symptom or intended next change as the entry point. Inspect the relevant code, setup and evidence before asking them to classify the problem or select a skill. For a broad request to improve an app, find the most consequential supported obstacle and propose a bounded first step. Do not invent findings to fill a scorecard.
+
+Clarify an ambiguous goal only where it changes the work. For example, "scale" may mean handling more traffic, making the code easier to change, or coordinating more agents. Existing evidence may already answer which one matters.
+
+Give useful help with one agent and the tools already available. Do not require LangSpan, a new architecture, a full audit or additional workers to fix a local problem. Recommend another tool or specialist when its actual capability addresses the observed need. Explain the outcome in terms the user can check: the action that used to fail, what now happens, and any remaining limit.
 
 ## Recover the outcome and authority
 
@@ -30,7 +38,8 @@ Read only the applicable specialist when it is available. Reading a skill does n
 | Problem | Primary method |
 | --- | --- |
 | Goal or product behavior is unclear | product-discovery; backlog-refinement for an executable slice |
-| A failure needs diagnosis | defect-diagnosis |
+| A new feature breaks existing behavior, or a failure needs diagnosis | defect-diagnosis; regression-elimination for recurring failures |
+| The agent keeps guessing or losing project context | context-engineering; inspect the actual missing facts before adding instructions |
 | Code or delivery is slow | performance-engineering; delivery-engineering for the complete path |
 | Architecture, replacement or a rebuild is proposed | software-architecture; architectural-simplification and behavioral-equivalence as needed |
 | Old bugs or implicit rules need systematic coverage | regression-elimination; invariants-and-concurrency |
