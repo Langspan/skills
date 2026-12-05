@@ -1,0 +1,48 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/7ba904419cdb/first-use-qualification/npm-cache/_npx/c45971781c100145/node_modules/skills/bin/cli.mjs",
+    "add",
+    "Langspan/skills@28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+    "--skill",
+    "langspan-skills",
+    "--agent",
+    "codex",
+    "--yes",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex",
+  "cli_version": "1.10.1",
+  "expected_commit": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+  "authentication_controls": [
+    "GitHub token variables absent",
+    "GitHub CLI config isolated and empty",
+    "Git system/global configuration disabled for this invocation",
+    "Git credential helpers and HTTP extra headers cleared",
+    "Git terminal and askpass prompts disabled",
+    "SSH fallback disabled for this invocation",
+    "No implicit netrc file present; no credential content read",
+    "HOME and CODEX_HOME unchanged"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 16.093,
+  "result": [
+    {
+      "name": "langspan-skills",
+      "status": "installed",
+      "source": "Langspan/skills",
+      "ref": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+      "hash": "e584ac9873d9c8b0c1e1d0e67a5d9c04a2c1aefa6071a77e10905d30bc81dd48",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex/.agents/skills/langspan-skills",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "mode": "copy",
+      "security": null
+    }
+  ],
+  "stdout": "[\n  {\n    \"name\": \"langspan-skills\",\n    \"status\": \"installed\",\n    \"source\": \"Langspan/skills\",\n    \"ref\": \"28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a\",\n    \"hash\": \"e584ac9873d9c8b0c1e1d0e67a5d9c04a2c1aefa6071a77e10905d30bc81dd48\",\n    \"path\": \"/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex/.agents/skills/langspan-skills\",\n    \"scope\": \"project\",\n    \"agents\": [\n      \"Codex\"\n    ],\n    \"mode\": \"copy\",\n    \"security\": null\n  }\n]\n",
+  "stderr": "\n\u2502\n\u25cf   codex  Agent detected \u2014 installing non-interactively\n\u2502\n\u25cf  Selected 1 skill: langspan-skills\n\n\u2502\n\u25c7  Installation Summary \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                    \u2502\n\u2502  ./.agents/skills/langspan-skills  \u2502\n\u2502    universal: Codex                \u2502\n\u2502                                    \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n"
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/7ba904419cdb/first-use-qualification/npm-cache/_npx/c45971781c100145/node_modules/skills/bin/cli.mjs",
+    "list",
+    "--agent",
+    "codex",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex",
+  "exit_code": 0,
+  "result": [
+    {
+      "name": "langspan-skills",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex/.agents/skills/langspan-skills",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "source": "Langspan/skills",
+      "sourceUrl": null,
+      "sourceType": "github",
+      "renamedFrom": null,
+      "status": "tracked"
+    }
+  ],
+  "stdout": "[\n  {\n    \"name\": \"langspan-skills\",\n    \"path\": \"/workspace/scratch/7ba904419cdb/first-use-qualification/command-entry-public-project-codex/.agents/skills/langspan-skills\",\n    \"scope\": \"project\",\n    \"agents\": [\n      \"Codex\"\n    ],\n    \"source\": \"Langspan/skills\",\n    \"sourceUrl\": null,\n    \"sourceType\": \"github\",\n    \"renamedFrom\": null,\n    \"status\": \"tracked\"\n  }\n]\n",
+  "stderr": ""
+}

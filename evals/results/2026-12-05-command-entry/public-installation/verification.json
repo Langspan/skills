@@ -1,0 +1,36 @@
+{
+  "expected_commit": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+  "cli_version": "1.10.1",
+  "install_exit_code": 0,
+  "inventory_exit_code": 0,
+  "source_unchanged_during_check": true,
+  "file_count": 8,
+  "installed_files": {
+    "SKILL.md": "0ec6394b9f5edf9b19077a985d8934e24d125d54ff38e73f4795dc5673a09ead",
+    "agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc",
+    "references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+    "references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+    "references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+    "references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+    "references/provenance.md": "5f3f50000c89ae218b67536a27e1073f59aeac1e0956510947b7e1cf9b9fb278",
+    "references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7"
+  },
+  "file_hashes_match": true,
+  "inventory_exact_selection": true,
+  "inventory_project_tracked": true,
+  "only_requested_skill_installed": true,
+  "lock_exact_selection": true,
+  "lock_commit_matches": true,
+  "lock_ref_matches": true,
+  "source_type_github": true,
+  "lock_entry": {
+    "commit": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+    "computedHash": "e584ac9873d9c8b0c1e1d0e67a5d9c04a2c1aefa6071a77e10905d30bc81dd48",
+    "ref": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+    "skillPath": "skills/langspan-skills/SKILL.md",
+    "source": "Langspan/skills",
+    "sourceType": "github"
+  },
+  "native_discovery_and_invocation": "Not attempted; remain unverified in this executor",
+  "passed": true
+}

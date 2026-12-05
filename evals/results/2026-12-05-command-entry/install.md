@@ -66,13 +66,13 @@ Both project `skills-lock.json` files recorded exactly:
 }
 ```
 
-A local-source lock does not record a fetched GitHub commit. A later public-source test must retain its own source ref, resolved commit, and installed-file comparison.
+A local-source lock does not record a fetched GitHub commit. The subsequent [public-source check](public-installation/README.md) retains its own source ref, resolved commit, and installed-file comparison.
 
 ## Boundaries of this result
 
 - **Installed: verified.** The actual CLI selected one package, copied its complete resources to the intended host directories, and recorded it in inventory and lock files.
 - **Native discovery and invocation: unverified.** Claude Code was unavailable in this executor. The earlier Codex app-server attempt failed before initialization with a filesystem error, including with isolated state paths. Neither client was retried here. The documented `/langspan-skills` and `$langspan-skills` invocation forms were not executed.
 - **Behavior: separate evidence required.** An installation and hash match do not show that `start`, `audit`, `fix`, `docs`, or `help` produces the intended result in a native client.
-- **Public distribution: separate check pending for this entry.** The older three-package public installation result does not qualify this new package.
+- **Public distribution: verified separately for this entry.** One anonymous installation of published commit `28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a` into a fresh Codex project passed. All eight files matched, inventory contained only `langspan-skills`, and the GitHub lock's ref and commit matched the requested SHA. See the [public installation report and raw receipts](public-installation/README.md). Native invocation remains unverified.
 
 No client permissions, authentication settings, coordination guidance, or project policies were changed. See [installation and updates](../../../docs/install.md).

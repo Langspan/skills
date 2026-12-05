@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "langspan-skills": {
+      "commit": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+      "computedHash": "e584ac9873d9c8b0c1e1d0e67a5d9c04a2c1aefa6071a77e10905d30bc81dd48",
+      "ref": "28dc856e1c65ce7c69b94b663ad02a60bbdc9a5a",
+      "skillPath": "skills/langspan-skills/SKILL.md",
+      "source": "Langspan/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
