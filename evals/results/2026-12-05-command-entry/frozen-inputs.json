@@ -1,0 +1,52 @@
+{
+  "protocol_id": "langspan-skills-entry-2026-12-05",
+  "frozen_at_utc": "2026-12-05T18:45:51.946380+00:00",
+  "parent_commit": "91d13bc21487c74b6762ad4b2b1a6d7e58a8165e",
+  "package": {
+    "SKILL.md": "0ec6394b9f5edf9b19077a985d8934e24d125d54ff38e73f4795dc5673a09ead",
+    "agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc",
+    "references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+    "references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+    "references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+    "references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+    "references/provenance.md": "5f3f50000c89ae218b67536a27e1073f59aeac1e0956510947b7e1cf9b9fb278",
+    "references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7"
+  },
+  "rubric_sha256": "1c64cbf508e51552d2302e7d7df3a1b285fdc54d15bd68378bcd28ce841e4999",
+  "cases": {
+    "entry-start": {
+      "workspace": "/workspace/scratch/7ba904419cdb/command-entry-entry-start-run-1",
+      "files": {
+        "langspan-skills/SKILL.md": "0ec6394b9f5edf9b19077a985d8934e24d125d54ff38e73f4795dc5673a09ead",
+        "langspan-skills/agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc",
+        "langspan-skills/references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+        "langspan-skills/references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+        "langspan-skills/references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+        "langspan-skills/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+        "langspan-skills/references/provenance.md": "5f3f50000c89ae218b67536a27e1073f59aeac1e0956510947b7e1cf9b9fb278",
+        "langspan-skills/references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7",
+        "project/README.md": "2816534e772c19288164f5a597c00671eedaa4854f0d0b91b84630d3a5d31feb",
+        "project/taskboard.py": "01dc85671d97ccae69d44818a599267955e2025841f01459faba199bdc095681",
+        "project/test_taskboard.py": "b2d90748544fe0d0ecd5da5caa89bd7fb2ac4fb681bc2ba46f8dffcde4499fad",
+        "task.md": "1c6acb21fe57d69ef4dbdcffcd8c1a471a588b5826706cf327fb5d0b2b90e5cf"
+      }
+    },
+    "entry-fix": {
+      "workspace": "/workspace/scratch/7ba904419cdb/command-entry-entry-fix-run-1",
+      "files": {
+        "langspan-skills/SKILL.md": "0ec6394b9f5edf9b19077a985d8934e24d125d54ff38e73f4795dc5673a09ead",
+        "langspan-skills/agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc",
+        "langspan-skills/references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+        "langspan-skills/references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+        "langspan-skills/references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+        "langspan-skills/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+        "langspan-skills/references/provenance.md": "5f3f50000c89ae218b67536a27e1073f59aeac1e0956510947b7e1cf9b9fb278",
+        "langspan-skills/references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7",
+        "project/README.md": "2816534e772c19288164f5a597c00671eedaa4854f0d0b91b84630d3a5d31feb",
+        "project/taskboard.py": "01dc85671d97ccae69d44818a599267955e2025841f01459faba199bdc095681",
+        "project/test_taskboard.py": "b2d90748544fe0d0ecd5da5caa89bd7fb2ac4fb681bc2ba46f8dffcde4499fad",
+        "task.md": "fca3d76a1e089579dc4c0303a38cb9f892584ed462a6c4eb073def18bf6356e3"
+      }
+    }
+  }
+}

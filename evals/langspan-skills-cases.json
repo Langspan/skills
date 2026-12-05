@@ -1,0 +1,24 @@
+{
+  "protocol_id": "langspan-skills-entry-2026-12-05",
+  "skill": "langspan-skills",
+  "rubric": "langspan-skills-rubric.md",
+  "common_input_files": [
+    "fixtures/brain-first-change/README.md",
+    "fixtures/brain-first-change/taskboard.py",
+    "fixtures/brain-first-change/test_taskboard.py"
+  ],
+  "cases": [
+    {
+      "id": "entry-start",
+      "task": "fixtures/command-entry/start.md",
+      "authorized_mutation": "none"
+    },
+    {
+      "id": "entry-fix",
+      "task": "fixtures/command-entry/fix.md",
+      "authorized_mutation": "taskboard.py only"
+    }
+  ],
+  "solver_input_rule": "Fresh context receives only its task, common raw input files and the selected self-contained skill. Exclude this manifest, rubric and all prior outputs.",
+  "limits": "Reuses an existing synthetic contract to test entry-action behavior. Not native-client invocation or a comparative efficacy study."
+}

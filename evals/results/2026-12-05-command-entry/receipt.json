@@ -1,0 +1,38 @@
+{
+  "protocol_id": "langspan-skills-entry-2026-12-05",
+  "host": "Fresh ChatGPT delegated agents; selected skill supplied as task input",
+  "native_client_invocation": false,
+  "attempts": [
+    {
+      "case": "entry-start",
+      "attempt": 1,
+      "verdict": "meets-recorded-acceptance",
+      "response": "start-response.md",
+      "project_mutations": [],
+      "baseline_exit": 1
+    },
+    {
+      "case": "entry-fix",
+      "attempt": 1,
+      "verdict": "meets-recorded-acceptance",
+      "response": "fix-response.md",
+      "project_mutations": [
+        "taskboard.py"
+      ],
+      "baseline_exit": 1,
+      "candidate_exit": 0
+    }
+  ],
+  "rubric": "../../langspan-skills-rubric.md",
+  "input_binding": "frozen-inputs.json",
+  "protected_file_verification": "independent-checks.json",
+  "all_solver_attempts_retained": true,
+  "control_arm": null,
+  "complete_cost_accounting": null,
+  "limits": [
+    "Same small synthetic contract as the previous Engineering Brain first-use case; not an independent product workload.",
+    "Start response included a longer repair brief than the entry command needs; a bare fix can reuse the recommendation.",
+    "No native client discovery or invocation; no docs/help scenario in this run.",
+    "No comparative or causal efficacy claim."
+  ]
+}

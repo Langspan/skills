@@ -48,6 +48,18 @@
     ],
     "templates/feature-map.json": [
       "skills/engineering-review/assets/feature-map.json"
+    ],
+    "skills/engineering-brain/references/methods.md": [
+      "skills/langspan-skills/references/methods.md"
+    ],
+    "skills/multi-agent-readiness/references/rubric.md": [
+      "skills/langspan-skills/references/readiness.md"
+    ],
+    "skills/multi-agent-readiness/references/langspan.md": [
+      "skills/langspan-skills/references/langspan.md"
+    ],
+    "skills/technical-documentation/references/google-style.md": [
+      "skills/langspan-skills/references/google-style.md"
     ]
   }
 }

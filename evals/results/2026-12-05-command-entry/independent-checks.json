@@ -1,0 +1,16 @@
+{
+  "rubric_unchanged": true,
+  "package_unchanged": true,
+  "cases": {
+    "entry-start": {
+      "changed_files": [],
+      "unchanged_protected_inputs": true
+    },
+    "entry-fix": {
+      "changed_files": [
+        "project/taskboard.py"
+      ],
+      "unchanged_protected_inputs": true
+    }
+  }
+}
