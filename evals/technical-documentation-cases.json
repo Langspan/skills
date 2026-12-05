@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "protocol": "technical-documentation-smoke-v1",
+  "evidence_class": "fresh-context-behavioral-scenarios",
+  "rubric": "technical-documentation-rubric.md",
+  "cases": [
+    {
+      "id": "docs-readme",
+      "skills": ["technical-documentation"],
+      "inputs": "fixtures/docs-readme",
+      "task": "task.md"
+    }
+  ]
+}

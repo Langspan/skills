@@ -21,6 +21,18 @@ These are behavioral smoke checks. They do not cover every skill, demonstrate au
 
 ## Evaluate a skill
 
+### Multi-agent readiness scenarios
+
+[The readiness cases](../evals/multi-agent-readiness-cases.json) exercise a misleading green report, a small project that supports bounded supervised work without LangSpan, and an authorized repair to a coordination defect. Keep the [evaluator rubric](../evals/multi-agent-readiness-rubric.md) outside the solver's workspace. Freeze inputs and expectations before testing, retain unsuccessful attempts, and inspect actual changes and preserved acceptance in the repair case.
+
+These scenarios test scope, evidence interpretation, prioritization and execution. They do not certify a repository, establish a reliability rate, show automatic discovery in an external client, or demonstrate that installing this skill increases throughput. A representative consuming-project trial must measure delivered outcomes, interventions, elapsed time and full costs separately.
+
+### Technical documentation scenario
+
+[The documentation case](../evals/technical-documentation-cases.json) asks an isolated agent to repair a stale README against an independent release contract and a small executable CLI. The [rubric](../evals/technical-documentation-rubric.md) requires working commands, accurate availability, preserved benchmark counterevidence and unchanged protected inputs. The [recorded result](../evals/results/2026-12-05-documentation/README.md) contains the actual changed document and independent command checks. This is one behavioral observation, not a general writing-quality or efficacy claim.
+
+### Comparative evaluation
+
 Use `skills/skill-evaluation/SKILL.md`. Freeze a task, protected acceptance contract and current repo. Qualify the oracle on known good, bad and boundary examples. Confirm required native environments and complete accounting. Measure A/A variation, then randomize matched with/without runs using fresh contexts and identical budgets.
 
 Keep all attempts, including timeouts and infrastructure failures. Keep artifact acceptance, clean delivery and product outcomes separate. Version protocol changes prospectively. Do not pool tasks or protocols merely because their records share a schema.

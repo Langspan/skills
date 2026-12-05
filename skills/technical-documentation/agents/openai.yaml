@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Documentation"
+  short_description: "Write accurate guides and useful project READMEs"
+  default_prompt: "Use $technical-documentation to update this documentation against the actual product and help the reader reach a verified working result."

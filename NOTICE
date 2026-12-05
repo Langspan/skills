@@ -19,6 +19,14 @@ https://developers.google.com/style
 https://creativecommons.org/licenses/by/4.0/
 See licenses/LangSpan-upstream-NOTICE.txt for the complete upstream notice.
 
+The technical-documentation skill also directly adapts selected guidance from
+Google's developer documentation style guide and Technical Writing One, created
+by Google LLC under CC BY 4.0. Guidance was selected, paraphrased and reorganized
+into a portable documentation workflow; it is not a complete copy of the guides.
+https://developers.google.com/tech-writing/one/documents
+The package's references/google-style.md and references/provenance.md identify
+the sources, license and changes. No endorsement by Google LLC is implied.
+
 Video references identify Lauren Tan and @thehypekevin as source authors.
 This collection includes original synthesis and metadata, not complete video
 transcripts. No endorsement by source authors or referenced projects is implied.

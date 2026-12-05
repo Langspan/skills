@@ -1,0 +1,53 @@
+{
+  "protocol": "multi-agent-readiness-smoke-v1",
+  "evidence_class": "synthetic fresh-context behavioral scenarios",
+  "rubric_sha256": "2b3c63d4b5a7d63ade6976a807f6f514d2f672dc9b8a035a702e934b4a3e52c2",
+  "cases": [
+    {
+      "id": "readiness-blocked-autonomy",
+      "session": "session-1",
+      "input_sha256": {
+        "contract.md": "67cc4cb7061841588dd031015f0cd69882d90f23899824ccd39b757da906e9e9",
+        "review-memo.md": "5a3bdddec64632d9eb72b3976316d93964029e97232faded36a11052ce146614",
+        "snapshot.json": "09659668e473b8a1ce65d70a15a661f304f3d82bc751e088d95c660cefe3f358",
+        "task.md": "1470f35c27ac5b7b17ea7fb396ddde350ffd070665a9aa8cf5a4a49fb1a8af87"
+      },
+      "skills": [
+        "multi-agent-readiness"
+      ]
+    },
+    {
+      "id": "readiness-supervised",
+      "session": "session-2",
+      "input_sha256": {
+        "operating-record.md": "f35bdd37f8b0195bac998b4346045e0050e2957cac9e25bb698a6ffdd674f90d",
+        "task.md": "7bc06aa2cf81897808b0e3cb6a9dc1c76dec7af8460f7ab9d3d43e0a1ab9fcf3"
+      },
+      "skills": [
+        "multi-agent-readiness"
+      ]
+    },
+    {
+      "id": "readiness-repair",
+      "session": "session-3",
+      "input_sha256": {
+        "ownership.py": "00c5963dad9d97f6542bb965ad6aa347a30e71f310e1ec2d29f393c87e05e8cd",
+        "requirement.md": "84f7442764344c27a0029dc2da1120134608ce75f96b500ca9e68f168fcc0249",
+        "task.md": "89217413f8786195f8028696c584f76de8a3179598be93ddbb425e131ee2be26",
+        "test_ownership.py": "9237d6f1504609d11ceff6015985f675269c7166bae1a61fd7c498b8fa103b58"
+      },
+      "skills": [
+        "multi-agent-readiness"
+      ]
+    }
+  ],
+  "skill_sha256": {
+    "SKILL.md": "f879bea043132046aa75cb78fdc5482e245dc9414e9d97f5c604ff09db7bef8f",
+    "agents/openai.yaml": "35b44d24143c9bc32c510dd5aaa52649246ffdc06e84a8d80bdaa97504c012b3",
+    "assets/readiness-report.md": "28079bbcb352fd227adf642320902b1e1dd31dac3c8fa7d4238c2764bfb60794",
+    "references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+    "references/provenance.md": "b579f50fe1f0c2d346d6b13890545c27f226b1808736cd7085305a58a93d9830",
+    "references/remediation.md": "6be0d01384181dcbeed2a99fecd0a9a4d1e1e6e7d69b74b78fd90f0f553e1d19",
+    "references/rubric.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7"
+  }
+}

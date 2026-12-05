@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-Agent Readiness"
+  short_description: "Assess readiness and remove delivery bottlenecks"
+  default_prompt: "Use $multi-agent-readiness to assess this repository for useful parallel agent work, prioritize the evidence-backed constraints, and carry out the authorized repairs."

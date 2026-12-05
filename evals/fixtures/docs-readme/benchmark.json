@@ -1,0 +1,11 @@
+{
+  "status": "recorded historical samples, not a current benchmark run",
+  "workload": "summarize the same in-memory 1000-record job list once",
+  "environment": "one developer laptop, Python 3.12, process startup excluded",
+  "unit": "milliseconds",
+  "samples": {
+    "1.3.0": [7.9, 8.0, 8.1],
+    "1.4.0": [8.5, 8.6, 8.7]
+  },
+  "limitations": "Three samples per version on one machine; no cross-machine study or end-to-end CLI performance claim."
+}

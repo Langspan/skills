@@ -55,3 +55,13 @@ Use a known-bad case to challenge a consequential guard. Follow up on a material
 Find the serial bottleneck and genuinely independent ready work. Give each worker a bounded outcome, current inputs, owned surface, interface assumptions, acceptance and delivery boundary. Keep one integration owner and verify the combined candidate.
 
 Preserve decisions, authority, candidate and evidence at a handoff. Reconcile stale state on resumption. More workers cannot repair missing ownership or create a durable scheduler.
+
+## Assess repository readiness
+
+State the task, concurrency, actual hosts and versions, edit model, authority and delivery destination. Inspect a representative task and its real path before expanding into an audit. Evaluate relevant context, ownership boundaries, execution environment, independent acceptance, integration, recovery, permissions and delivery economics.
+
+Separate a documented rule, an implemented mechanism, exercised behavior and actual operational evidence. Keep unknowns distinct from demonstrated absence, and retain contradictory results. A strong average cannot compensate for a failed critical transition; avoid a universal readiness score.
+
+Give a verdict for the requested mode: demonstrated in scope, suitable for a bounded trial, blocked by an observed defect, or unknown for lack of consequential evidence. A project may support two supervised workers while unattended release remains unproved. Tool installation is not a pass criterion.
+
+Prioritize the smallest repair to an unsafe effect, measured critical-path blocker or recurring intervention. Use the existing tracker. For authorized remediation, preserve the contract, fix the owner of the mechanism, verify the original failure and valid behavior, and finish the requested delivery. Reassess affected claims without restarting the entire audit.

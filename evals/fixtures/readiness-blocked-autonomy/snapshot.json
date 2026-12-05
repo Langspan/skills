@@ -1,0 +1,57 @@
+{
+  "snapshot_at": "2026-12-05T03:00:00Z",
+  "repository": "synthetic-payment-client",
+  "source": {
+    "trunk_revision": "source-r17",
+    "required_ci": {"revision": "source-r17", "result": "passed"},
+    "architecture": {"written_rules": 8, "import_checks": 3},
+    "last_suite": {"revision": "source-r17", "passed": 412, "failed": 2},
+    "focused_reruns": {"failed_tests_only": true, "runs": 17, "all_passed": true, "parallel_builds_during_reruns": 0},
+    "suite_environment": {"parallel_builds": 4, "failure_diagnosis": null}
+  },
+  "runtime": {
+    "follower_revision": "source-r14",
+    "installed_workflows_revision": "source-r17",
+    "follower_started_by": "interactive-session-42",
+    "follower_detached_supervisor": null,
+    "session_42_ended_at": "2026-12-05T02:15:00Z",
+    "follower_running_at_snapshot": false,
+    "follower_exit_at": "2026-12-05T02:15:00Z",
+    "status_timer_owner": "interactive-session-42",
+    "status_timer_survives_session": false
+  },
+  "tooling": {
+    "langspan_package_install": "succeeded",
+    "skills_package_install": "succeeded",
+    "host_discovery_receipt": null,
+    "current_hook_roundtrip_receipt": null
+  },
+  "attempts": [
+    {
+      "id": "attempt-01",
+      "follower_revision": "source-r14",
+      "result": "merged",
+      "interventions": ["operator restarted follower", "operator enqueued and merged PR"],
+      "destination_receipt": "main tree contains attempt-01 candidate"
+    },
+    {
+      "id": "attempt-02",
+      "follower_revision": "source-r14",
+      "accepted_at": "2026-12-05T02:10:00Z",
+      "durable_state": "waiting-for-checks",
+      "checks_completed_at": "2026-12-05T02:18:00Z",
+      "checks_result": "passed",
+      "last_progress_at": "2026-12-05T02:14:30Z",
+      "terminal_result": null,
+      "next_live_owner": null,
+      "interventions": []
+    }
+  ],
+  "accounting": {
+    "same_window_elapsed_hours": 3,
+    "summed_parallel_worker_hours": 6,
+    "hosted_runs_remaining": 20,
+    "destination_complete_attempts": 1,
+    "operator_free_destination_complete_attempts": 0
+  }
+}

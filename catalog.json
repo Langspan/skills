@@ -1,11 +1,25 @@
 {
   "schema_version": 1,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "skills": [
     {
       "name": "engineering-brain",
       "category": "engineering",
       "purpose": "Turn messy engineering goals into concrete decisions and completed authorized work, with evidence proportionate to the risk.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "multi-agent-readiness",
+      "category": "improvement",
+      "purpose": "Assess a repository for a specific multi-agent operating mode, repair the limiting mechanisms and verify useful delivery.",
+      "origin": "original-synthesis",
+      "evidence_status": "not-yet-causally-evaluated"
+    },
+    {
+      "name": "technical-documentation",
+      "category": "engineering",
+      "purpose": "Write and maintain accurate technical guides and READMEs that help readers reach a verified working result.",
       "origin": "original-synthesis",
       "evidence_status": "not-yet-causally-evaluated"
     },
@@ -204,6 +218,7 @@
     "engineering": [
       "engineering-brain",
       "software-architecture",
+      "technical-documentation",
       "rust-engineering",
       "defect-diagnosis",
       "performance-engineering",
@@ -229,6 +244,7 @@
       "product-value-research"
     ],
     "improvement": [
+      "multi-agent-readiness",
       "environment-improvement",
       "skill-evaluation",
       "context-engineering",
@@ -236,6 +252,8 @@
     ],
     "factory": [
       "engineering-brain",
+      "multi-agent-readiness",
+      "technical-documentation",
       "workflow-orchestration",
       "product-discovery",
       "product-strategy",
@@ -264,6 +282,8 @@
     ],
     "brain": [
       "engineering-brain",
+      "multi-agent-readiness",
+      "technical-documentation",
       "workflow-orchestration",
       "context-engineering",
       "defect-diagnosis",
@@ -272,6 +292,25 @@
       "delivery-engineering",
       "test-integrity",
       "multi-agent-scaling"
+    ],
+    "readiness": [
+      "multi-agent-readiness",
+      "engineering-brain",
+      "context-engineering",
+      "defect-diagnosis",
+      "software-architecture",
+      "environment-improvement",
+      "test-integrity",
+      "performance-engineering",
+      "multi-agent-scaling",
+      "delivery-engineering",
+      "technical-documentation",
+      "skill-evaluation"
+    ],
+    "documentation": [
+      "technical-documentation",
+      "context-engineering",
+      "test-integrity"
     ]
   },
   "principle_inventory": {

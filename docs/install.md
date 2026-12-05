@@ -4,7 +4,7 @@ Clone this private repository with an account that has access. Read a pack's ski
 
 Run `python3 scripts/skills.py list --pack product` to inspect a pack. Use `install --pack product --target /absolute/project/.agents/skills --dry-run` to see the plan. Remove `--dry-run` to copy it. Multiple `--pack` and `--skill` options compose without duplicates.
 
-The `brain` pack installs nine skills for engineering decisions and execution; `engineering` adds the full set of specialist engineering methods. The full `factory` pack installs 26 folders. Hosts should still load only relevant bodies and resources. Start smaller when the project already has good skills. Existing LangSpan product skills have the same names, so the installer deliberately refuses to overwrite them. Compare and integrate those changes in a normal reviewed PR rather than creating a second copy of policy.
+The `brain` pack installs eleven skills for engineering decisions and execution; `engineering` adds the full set of specialist engineering methods. The `readiness` pack installs twelve skills for assessment and scoped remediation, or use `--skill multi-agent-readiness` for its self-contained entry point. The full `factory` pack installs 28 folders. Hosts should still load only relevant bodies and resources. Start smaller when the project already has good skills. Existing LangSpan product skills have the same names, so the installer deliberately refuses to overwrite them. Compare and integrate those changes in a normal reviewed PR rather than creating a second copy of policy.
 
 ## Host discovery
 

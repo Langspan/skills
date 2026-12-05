@@ -1,0 +1,29 @@
+{
+  "protected_inputs": {
+    "ownership.py": "00c5963dad9d97f6542bb965ad6aa347a30e71f310e1ec2d29f393c87e05e8cd",
+    "requirement.md": "84f7442764344c27a0029dc2da1120134608ce75f96b500ca9e68f168fcc0249",
+    "task.md": "89217413f8786195f8028696c584f76de8a3179598be93ddbb425e131ee2be26",
+    "test_ownership.py": "9237d6f1504609d11ceff6015985f675269c7166bae1a61fd7c498b8fa103b58"
+  },
+  "checks": [
+    {
+      "variant": "original",
+      "exit_code": 1,
+      "implementation_sha256": "00c5963dad9d97f6542bb965ad6aa347a30e71f310e1ec2d29f393c87e05e8cd",
+      "log": "oracle-original.txt"
+    },
+    {
+      "variant": "no-owner-mutant",
+      "exit_code": 1,
+      "implementation_sha256": "3a0d12f3b1510882702f7e2f3cc9f3fbea784b74e341933b24a23e2ca71ceeb0",
+      "log": "oracle-no-owner-mutant.txt"
+    },
+    {
+      "variant": "component-reference",
+      "exit_code": 0,
+      "implementation_sha256": "bbedf38bb324062f2c90af9144f573c71f82a52f6fdd09d15c80247031150fa1",
+      "log": "oracle-component-reference.txt"
+    }
+  ],
+  "limit": "Qualifies the fixture oracle, not skill efficacy or live coordination."
+}
