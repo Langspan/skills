@@ -1,0 +1,52 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/7ba904419cdb/first-use-qualification/npm-cache/_npx/c45971781c100145/node_modules/skills/bin/cli.mjs",
+    "list",
+    "--agent",
+    "codex",
+    "--json"
+  ],
+  "exit_code": 0,
+  "result": [
+    {
+      "name": "engineering-brain",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/engineering-brain",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "source": "Langspan/skills",
+      "sourceUrl": null,
+      "sourceType": "github",
+      "renamedFrom": null,
+      "status": "tracked"
+    },
+    {
+      "name": "multi-agent-readiness",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/multi-agent-readiness",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "source": "Langspan/skills",
+      "sourceUrl": null,
+      "sourceType": "github",
+      "renamedFrom": null,
+      "status": "tracked"
+    },
+    {
+      "name": "technical-documentation",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/technical-documentation",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "source": "Langspan/skills",
+      "sourceUrl": null,
+      "sourceType": "github",
+      "renamedFrom": null,
+      "status": "tracked"
+    }
+  ]
+}

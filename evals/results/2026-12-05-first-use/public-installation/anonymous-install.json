@@ -1,0 +1,76 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/7ba904419cdb/first-use-qualification/npm-cache/_npx/c45971781c100145/node_modules/skills/bin/cli.mjs",
+    "add",
+    "Langspan/skills@e95712080237a8b9fc64197db9a812e376c51817",
+    "--skill",
+    "engineering-brain",
+    "multi-agent-readiness",
+    "technical-documentation",
+    "--agent",
+    "codex",
+    "--yes",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex",
+  "expected_commit": "e95712080237a8b9fc64197db9a812e376c51817",
+  "authentication_controls": [
+    "GitHub token variables absent",
+    "GitHub CLI config isolated and empty",
+    "Git system/global configuration disabled for this invocation",
+    "Git credential helpers and HTTP extra headers cleared",
+    "Git terminal and askpass prompts disabled",
+    "SSH fallback disabled for this invocation",
+    "No implicit netrc file present; no credential content read",
+    "HOME and CODEX_HOME unchanged"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 15.663,
+  "result": [
+    {
+      "name": "engineering-brain",
+      "status": "installed",
+      "source": "Langspan/skills",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "hash": "2149f9780d46ecaa077148b5dcf5367da9e2180721647d282bc08993ad94711d",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/engineering-brain",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "mode": "copy",
+      "security": null
+    },
+    {
+      "name": "multi-agent-readiness",
+      "status": "installed",
+      "source": "Langspan/skills",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "hash": "d0177c0c6dd46922dadb56156715a0a70892b8fb32febf9715ad3f1c0ef18067",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/multi-agent-readiness",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "mode": "copy",
+      "security": null
+    },
+    {
+      "name": "technical-documentation",
+      "status": "installed",
+      "source": "Langspan/skills",
+      "ref": "e95712080237a8b9fc64197db9a812e376c51817",
+      "hash": "6e4e14002a4ad9d1c8bbee3c5b173905bd30e8f074ac6ec753d5eccc1ead1ad5",
+      "path": "/workspace/scratch/7ba904419cdb/first-use-qualification/public-project-codex/.agents/skills/technical-documentation",
+      "scope": "project",
+      "agents": [
+        "Codex"
+      ],
+      "mode": "copy",
+      "security": null
+    }
+  ],
+  "stderr": "\n\u2502\n\u25cf   codex  Agent detected \u2014 installing non-interactively\n\u2502\n\u25cf  Selected 3 skills: engineering-brain, multi-agent-readiness, technical-documentation\n\n\u2502\n\u25c7  Installation Summary \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                            \u2502\n\u2502  ./.agents/skills/engineering-brain        \u2502\n\u2502    universal: Codex                        \u2502\n\u2502                                            \u2502\n\u2502  ./.agents/skills/multi-agent-readiness    \u2502\n\u2502    universal: Codex                        \u2502\n\u2502                                            \u2502\n\u2502  ./.agents/skills/technical-documentation  \u2502\n\u2502    universal: Codex                        \u2502\n\u2502                                            \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n"
+}

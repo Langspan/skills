@@ -1,0 +1,31 @@
+{
+  "expected_commit": "e95712080237a8b9fc64197db9a812e376c51817",
+  "source_path": "/workspace/scratch/7ba904419cdb/langspan-skills-first-use",
+  "files": {
+    "engineering-brain": {
+      "SKILL.md": "7606ebe0bddb37c376dc9d0a6c649683a89f48e131a01e69c7618b8b41ed779e",
+      "agents/openai.yaml": "71fc01463b5de309b87c242e3709c9a6206569fa8dbb77f5979bca2baef31cff",
+      "assets/agent-brief.md": "d2875dc995bb7a796365ff00d39efa74548f37e75488b2e74d9eabd70056e8fe",
+      "references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+      "references/provenance.md": "46e463de894bd604c168429627e031b420336c6cb28f6978a54d9aeee38ce95d"
+    },
+    "multi-agent-readiness": {
+      "SKILL.md": "f879bea043132046aa75cb78fdc5482e245dc9414e9d97f5c604ff09db7bef8f",
+      "agents/openai.yaml": "35b44d24143c9bc32c510dd5aaa52649246ffdc06e84a8d80bdaa97504c012b3",
+      "assets/readiness-report.md": "28079bbcb352fd227adf642320902b1e1dd31dac3c8fa7d4238c2764bfb60794",
+      "references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+      "references/provenance.md": "b579f50fe1f0c2d346d6b13890545c27f226b1808736cd7085305a58a93d9830",
+      "references/remediation.md": "6be0d01384181dcbeed2a99fecd0a9a4d1e1e6e7d69b74b78fd90f0f553e1d19",
+      "references/rubric.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7"
+    },
+    "technical-documentation": {
+      "SKILL.md": "6fa95acd53a755c35d91b5ccce5d138d38fb5efe4a8d74e375c5c8a0b56d365b",
+      "agents/openai.yaml": "1710fc941ddbea5f5b069cb97f14d2649b6d1cfe3ffd76d6e26609a60b8118c9",
+      "assets/doc-brief.md": "31f0e15dad57dcd7cf488bfca7f12dd1fe6140097a3d73db0870721221f71b55",
+      "references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+      "references/provenance.md": "24386aeda3989fc5a476a1fc67b2b67b1094e1837bef18916cc11adcf2152a5d",
+      "references/readmes.md": "6c29c9a1962d70aa5ba878cdc3d1c914298ace7077f676d24b6ec010fe7d4734",
+      "references/verification.md": "36601ed622c5a2618333f0ff2fdd5ee3fa6c89e9be24dca093a1b042888c1615"
+    }
+  }
+}

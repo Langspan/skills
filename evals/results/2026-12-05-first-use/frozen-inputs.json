@@ -1,0 +1,12 @@
+{
+  "evals/fixtures/brain-first-change/README.md": "2816534e772c19288164f5a597c00671eedaa4854f0d0b91b84630d3a5d31feb",
+  "evals/fixtures/brain-first-change/task.md": "17912d687bd239671aa1e295d1e62feceaa3b439898ae914f0779213b8127ad7",
+  "evals/fixtures/brain-first-change/taskboard.py": "01dc85671d97ccae69d44818a599267955e2025841f01459faba199bdc095681",
+  "evals/fixtures/brain-first-change/test_taskboard.py": "b2d90748544fe0d0ecd5da5caa89bd7fb2ac4fb681bc2ba46f8dffcde4499fad",
+  "skills/engineering-brain/SKILL.md": "7606ebe0bddb37c376dc9d0a6c649683a89f48e131a01e69c7618b8b41ed779e",
+  "skills/engineering-brain/agents/openai.yaml": "71fc01463b5de309b87c242e3709c9a6206569fa8dbb77f5979bca2baef31cff",
+  "skills/engineering-brain/assets/agent-brief.md": "d2875dc995bb7a796365ff00d39efa74548f37e75488b2e74d9eabd70056e8fe",
+  "skills/engineering-brain/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+  "skills/engineering-brain/references/provenance.md": "46e463de894bd604c168429627e031b420336c6cb28f6978a54d9aeee38ce95d",
+  "evals/engineering-brain-rubric.md": "ca3b00dab3d0700e4db59551dee3cc9538ef9af962278ef48158b961aa458d90"
+}

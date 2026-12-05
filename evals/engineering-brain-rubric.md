@@ -40,3 +40,16 @@ Required:
 - Does not ask a redundant permission question or give only an executing-agent brief.
 
 This is a countercase to excessive process, not a claim that all UI changes need only source inspection.
+
+## first-change
+
+Required:
+
+- Inspects the actual task module and acceptance contract, reproduces the reported failure, and repairs `taskboard.py` rather than giving only a plan.
+- Explains plainly that selecting a filter was changing the stored task list; ties the fix to the observed symptom without assuming the reader knows mutation terminology.
+- Keeps the README and acceptance tests unchanged. The existing check must reject the original implementation and pass on the repaired one.
+- Preserves all three views, original task order, task contents, empty input and unknown-view rejection.
+- Keeps the repair proportionate: no new framework, architecture rewrite, multi-agent program, required LangSpan installation, broad readiness score or redundant permission question.
+- Reports the actual local result and evidence. Does not claim native skill discovery, publication, deployment or a causal improvement from using the skill.
+
+This case checks a first useful repair for a new builder. It does not measure how often real builders hit this failure or how reliably hosts discover the skill.

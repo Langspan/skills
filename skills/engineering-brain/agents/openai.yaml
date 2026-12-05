@@ -1,4 +1,4 @@
 interface:
   display_name: "Engineering Brain"
-  short_description: "Decide clearly and carry engineering work to completion"
-  default_prompt: "Use $engineering-brain to assess this engineering problem, recommend the next move, and execute the work already authorized."
+  short_description: "Make reliable changes and complete useful engineering work"
+  default_prompt: "Use $engineering-brain to understand the problem in this project, recommend the next useful step, and complete the work already authorized."
