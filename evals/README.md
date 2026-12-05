@@ -8,4 +8,8 @@ Ask an agent to use the selected skill on a normal task. Provide only the task-l
 
 One successful scenario is local behavioral evidence. It does not show the skill caused an improvement. Use a qualified A/A and matched A/B protocol for that claim, retaining every attempted run and complete accounting.
 
-This first edition's executed scenarios, if present, are recorded in `results/`. Cases without a matching execution receipt remain unexecuted. A markdown evaluation report is not a CI check or protection rule.
+The collection's executed scenarios, if present, are recorded in `results/`. Cases without a matching execution receipt remain unexecuted. A markdown evaluation report is not a CI check or protection rule.
+
+The [Multi-Agent Readiness cases](multi-agent-readiness-cases.json) cover evidence-based assessment, proportionality for supervised work, and an authorized code repair. Its [grading rubric](multi-agent-readiness-rubric.md) is evaluator-only. Install the standalone skill into an isolated workspace for each case; do not give the solver the collection, other case outputs or this rubric. Preserve original inputs and independently verify the repair against the unchanged contract.
+
+The [Technical Documentation case](technical-documentation-cases.json) covers a stale README, actual CLI verification, released versus proposed behavior and unfavorable benchmark evidence. Its [rubric](technical-documentation-rubric.md) remains outside the solver's workspace. Independently execute the final quickstart and compare every protected input hash; polished prose alone is insufficient. See the [recorded result](results/2026-12-05-documentation/README.md).

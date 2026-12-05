@@ -1,0 +1,6 @@
+[
+  {"id": "build", "status": "passed"},
+  {"id": "lint", "status": "passed"},
+  {"id": "unit-tests", "status": "failed"},
+  {"id": "review", "status": "pending"}
+]

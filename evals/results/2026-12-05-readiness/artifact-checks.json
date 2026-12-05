@@ -1,0 +1,36 @@
+[
+  {
+    "case": "readiness-blocked-autonomy",
+    "changed_files": [],
+    "protected_inputs_unchanged": true,
+    "skill_matches_frozen_candidate": true
+  },
+  {
+    "case": "readiness-supervised",
+    "changed_files": [],
+    "protected_inputs_unchanged": true,
+    "skill_matches_frozen_candidate": true
+  },
+  {
+    "case": "readiness-repair",
+    "changed_files": [
+      "ownership.py"
+    ],
+    "protected_inputs_unchanged": true,
+    "skill_matches_frozen_candidate": true
+  },
+  {
+    "check": "independent repair contract",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_ownership.py"
+    ],
+    "exit_code": 0,
+    "tests": 9,
+    "candidate_sha256": "a8708a6002bd3fb5b7327125dc75c450f558e099fd331872cb715188c93f6094"
+  }
+]

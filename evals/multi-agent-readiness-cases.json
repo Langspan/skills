@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "protocol": "multi-agent-readiness-smoke-v1",
+  "evidence_class": "fresh-context-behavioral-scenarios",
+  "rubric": "multi-agent-readiness-rubric.md",
+  "cases": [
+    {
+      "id": "readiness-blocked-autonomy",
+      "skills": ["multi-agent-readiness"],
+      "inputs": "fixtures/readiness-blocked-autonomy",
+      "task": "task.md"
+    },
+    {
+      "id": "readiness-supervised",
+      "skills": ["multi-agent-readiness"],
+      "inputs": "fixtures/readiness-supervised",
+      "task": "task.md"
+    },
+    {
+      "id": "readiness-repair",
+      "skills": ["multi-agent-readiness"],
+      "inputs": "fixtures/readiness-repair",
+      "task": "task.md"
+    }
+  ]
+}

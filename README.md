@@ -1,110 +1,123 @@
 # LangSpan Skills
 
-Engineering judgment and execution methods for agents working on real software. Bring a rough goal, a failed run, an agent update or an ambitious request. The collection helps the agent choose the right method, do the authorized work, and show what actually reached its destination.
+Prepare your repository for useful multi-agent work. These skills help coding agents assess the working environment, fix the mechanisms that slow delivery, write accurate documentation, and show what actually reached its destination.
 
-**Private edition 0.2.0 · 26 portable skills.** The Engineering Brain entry point connects the specialist methods. The installer, evidence tools and evaluation cases keep the collection usable and reviewable.
-
-Read [the overhaul decisions](docs/engineering-brain-overhaul.md) and [observed validation](evals/results/2026-12-05-overhaul/README.md) for what changed and what the checks establish.
-
-## Start with the Engineering Brain
-
-[Engineering Brain](skills/engineering-brain/SKILL.md) handles the decisions that sit between a request and effective work:
-
-- Recover the intended outcome and current evidence before accepting a proposed fix.
-- Give a firm recommendation and usable brief for advice; perform the work when execution is authorized.
-- Carry forward decisions and permissions, and ask only consequential unanswered questions.
-- Match verification to the risk. Keep a simple edit simple.
-- Preserve ambitious targets, failed experiments and independent acceptance.
-- Own handoffs, recovery and delivery through the requested destination.
-- Explain progress in terms of useful outcomes, elapsed time and manual intervention.
-
-It selects relevant methods rather than loading every skill. Its fallback methods are bundled, so installing the entry point alone does not leave broken local references. Specialist skills add depth when the host can discover them.
+**Private edition 0.3.0 · 28 portable skills.** Engineering Brain connects the methods; Multi-Agent Readiness provides an assessment and repair workflow that complements LangSpan.
 
 ## Install into a project
 
-Use your existing access to this private repository. Python 3.10 or newer is sufficient; repository tools use the standard library.
+Use an account with access to this repository and Python 3.10 or newer:
 
-    git clone https://github.com/Langspan/skills.git langspan-skills
-    cd langspan-skills
-    python3 scripts/validate.py
-    python3 scripts/skills.py list --pack brain
-    python3 scripts/skills.py install --pack brain --target ../your-project/.agents/skills --dry-run
-    python3 scripts/skills.py install --pack brain --target ../your-project/.agents/skills
+```sh
+git clone https://github.com/Langspan/skills.git langspan-skills
+cd langspan-skills
+python3 scripts/validate.py
+python3 scripts/skills.py install --pack readiness --target ../your-project/.agents/skills --dry-run
+python3 scripts/skills.py install --pack readiness --target ../your-project/.agents/skills
+```
 
-For deeper implementation campaigns, add the engineering pack. Pack selection is deduplicated:
+Choose the directory your coding host actually scans. The `.agents/skills` path is a convention, not a guarantee of discovery. Check the host's skill list or explicitly point it to the selected `SKILL.md`. See [installation and updates](docs/install.md).
 
-    python3 scripts/skills.py install --pack brain --pack engineering --target ../your-project/.agents/skills
+The readiness pack installs twelve complementary skills. For a smaller start, install a single self-contained skill:
 
-Each folder includes its required references and assets. Installation records content hashes and refuses to overwrite unmanaged skills or edited managed copies. After reviewing a newer collection revision, use --update to refresh unchanged managed copies.
+```sh
+python3 scripts/skills.py install --skill multi-agent-readiness --target ../your-project/.agents/skills
+```
 
-Choose the directory the actual host scans. The .agents/skills path is a convention, not a guarantee of discovery. Check the host's skill list or explicitly point it to a selected SKILL.md. Updating this repository does not update other projects or install background execution. See [installation and updates](docs/install.md).
+The installer records content hashes and refuses to overwrite unmanaged skills or edited managed copies. It does not install LangSpan, start agents, change permissions or alter the project's rules.
 
-## Give it the outcome
+## Give the agent an outcome
 
-Normal requests are enough once the host discovers the skills:
+Once the host discovers the skills, normal requests are enough:
 
-> Review this agent update. Give me the CTO-level BLUF: what did we learn, what is fixed, what remains, and what should happen next?
+> Assess this repository for three coding agents delivering reviewed PRs. What can it support, what limits useful parallel work, and which repair should come first?
 
-> Make this 100x faster. Do the work. Measure the same complete operation, preserve its contracts, and retain failed experiments.
+> Fix the promotion that stops unless I check on it. Preserve the existing gates and carry the authorized repair through delivery, retaining every attempt and intervention.
 
-> Are we better off refactoring in place or replacing this component? Test the decisive architectural claim on a representative slice.
+> Update this README against the released product. Give a new user a working quickstart, verify the commands, and keep development-only features separate.
 
-> Fix the promotion that stops unless I check on it. Carry the authorized change through delivery and show repeated genuine successes, including recovery evidence.
+A small copy edit still needs only the appropriate edit and check. These methods should reduce supervision, not turn every change into an audit.
 
-The four campaign references cover [100x performance](skills/performance-engineering/references/100x-campaign.md), [deleting half the code](skills/architectural-simplification/references/delete-half-campaign.md), [every historical bug](skills/regression-elimination/references/every-bug-campaign.md), and [implicit invariants](skills/invariants-and-concurrency/references/invariant-campaign.md). They preserve the literal objective while keeping behavior, denominators and proof obligations honest.
+## What you get
 
-A plain static heading change still needs only the appropriate edit and check. The collection does not turn every request into a campaign.
+### A readiness assessment tied to real work
+
+[Multi-Agent Readiness](skills/multi-agent-readiness/SKILL.md) examines task context, architecture, the execution environment, acceptance checks, concurrent work, recovery, authority and delivery economics.
+
+Its [rubric](skills/multi-agent-readiness/references/rubric.md) gives a verdict for a specific task, concurrency, environment and destination: demonstrated within scope, ready for a bounded trial, blocked, or unknown. Strong documentation cannot average away a failed critical transition.
+
+The output is a supported operating mode and a small prioritized repair queue. When remediation is authorized, the agent uses the relevant methods, completes the agreed delivery boundary and reassesses the affected evidence. Read [the companion design and user journey](docs/multi-agent-readiness.md).
+
+### Engineering judgment and completed work
+
+[Engineering Brain](skills/engineering-brain/SKILL.md) turns rough goals, agent updates and uncertain evidence into decisions and execution. It retrieves facts before asking questions, carries forward authorization, chooses a useful method and preserves independent acceptance.
+
+Specialists cover diagnosis, architecture, performance, test integrity, concurrency and delivery. They are loaded selectively. The entry points include fallback methods, so a standalone install does not leave broken dependencies.
+
+### Technical documentation people can use
+
+[Technical Documentation](skills/technical-documentation/SKILL.md) writes and updates READMEs, setup guides, procedures, references, migration guides and release notes. It starts with the reader's task and the actual product version, then applies the project's conventions and Google's developer documentation guidance.
+
+Success means the reader can reach the documented result. Correct commands, working links, clear prerequisites and honest availability matter more than a style score or a decorative template. The [source record](skills/technical-documentation/references/provenance.md) identifies the selected upstream practices and their licenses.
+
+### A way to test the methods
+
+[Skill Evaluation](skills/skill-evaluation/SKILL.md) separates packaging checks, fresh-agent scenarios and controlled comparisons. It fixes acceptance before the run, preserves failed attempts and tests whether added guidance helps enough to justify its cost.
+
+[Recorded readiness scenarios](evals/results/2026-12-05-readiness/README.md) include a misleading green report, a project already ready for bounded supervised work, and an actual repair to a synthetic ownership helper. These are observed task behaviors, not proof that the skill increases throughput.
+
+The [documentation scenario](evals/results/2026-12-05-documentation/README.md) records a completed README repair, working example commands and preserved performance counterevidence against an unchanged release contract.
+
+## How this complements LangSpan
+
+Use the [LangSpan companion guide](skills/multi-agent-readiness/references/langspan.md) to inspect the actual installed version, host discovery, workspace identity, applicable coordination behavior and recovery.
+
+The skills assess and improve the repository and workflow around the tool. General readiness does not require LangSpan. Recommend it where a verified capability addresses an observed coordination need, then check that the real host invokes it. A successful installation alone proves neither coordination nor improved delivery.
+
+Current commands, requirements, permissions and gates belong to the consuming repository. [Adapters](adapters/README.md) index those sources; the [LangSpan example](adapters/langspan.example.json) is a dated starting point to refresh before execution.
 
 ## Choose a pack
 
 | Pack | Skills | Use |
 | --- | ---: | --- |
-| brain | 9 | Engineering decisions, diagnosis, measured execution and delivery ownership |
+| readiness | 12 | Assess a repository, repair constraints, document the result and evaluate the method |
+| brain | 11 | Engineering decisions, readiness, documentation and delivery ownership |
+| documentation | 3 | Accurate technical writing, source context and verification |
 | starter | 6 | Route an idea, investigate, refine work and check evidence |
-| engineering | 13 | Architecture, Rust, performance, defects, invariants, verification and delivery |
+| engineering | 14 | Architecture, Rust, performance, defects, invariants, documentation and delivery |
 | product | 5 | Discovery, strategy, backlog, usability and value research |
 | design | 4 | Terminal and web interaction, usability and product narrative |
 | marketing | 4 | Strategy, storytelling, experiments and measured value |
-| improvement | 4 | Agent environment, skill evaluation, context and worker economics |
-| factory | 26 | The complete collection, still loaded selectively |
+| improvement | 5 | Readiness, agent environment, skill evaluation, context and worker economics |
+| factory | 28 | The complete collection, still loaded selectively |
 
-Packs overlap. Existing names and installation paths remain supported. [The catalog](docs/catalog.md) lists every responsibility; catalog.json is the machine-readable inventory.
+Packs overlap and selections are deduplicated. Existing names and install paths remain supported. Inspect a pack with `python3 scripts/skills.py list --pack readiness`. [The catalog](docs/catalog.md) lists each responsibility; `catalog.json` is the machine-readable inventory.
 
-## Carry work through its destination
+## Keep ambitious goals ambitious
 
-[Workflow orchestration](skills/workflow-orchestration/SKILL.md) connects product decisions, issue slices, implementation, verification and release when the task needs that span. [Delivery engineering](skills/delivery-engineering/SKILL.md) traces actual progress and repair.
+The collection includes execution methods for [100x performance](skills/performance-engineering/references/100x-campaign.md), [deleting half the code](skills/architectural-simplification/references/delete-half-campaign.md), [every historical bug](skills/regression-elimination/references/every-bug-campaign.md), and [implicit invariants](skills/invariants-and-concurrency/references/invariant-campaign.md).
 
-For asynchronous work, name the owner, actual wake-up mechanism, durable state, bounded retry policy and terminal outcome. A timer inside an interactive session cannot continue after that session ends. A review verdict or green build does not establish a release.
+Freeze the scope and acceptance, try materially different approaches, retain failed experiments and report the best validated result against the original target. A narrower benchmark or weaker check cannot make the goal achieved.
 
-Use the existing tracker as the system of record. The [work-record template](templates/work-record.json) can capture destination, attempts, interventions and continuation when there is no suitable existing record. It is a template, not a scheduler.
+For asynchronous work, name the owner, actual wake-up mechanism, durable state, retry policy and terminal outcome. A chat timer cannot continue after its session ends. A review verdict or green build does not establish a release.
 
-## Connect the real project
+## Verify and update
 
-The consuming repository owns its requirements, architecture, commands, gates and authority. Use [the adapter guide](adapters/README.md) to index those current sources. The [LangSpan example](adapters/langspan.example.json) is a dated starting point; refresh it before execution.
+```sh
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
 
-Lauren Tan's talk informs the priority: improve code and APIs, encode dependable constraints, supply useful verification, and use prose for the remaining judgment. Keep useful rationale and legitimate deadlines. Another team's comment bans, token ratios or reported throughput are not universal policy. See [source interpretation](sources/lauren-tan.md) and [design principles](docs/design.md).
+The validator checks packaging, metadata, references, provenance mappings and bundled copies. Tool tests cover installation, receipts and accounting. Behavioral scenarios test selected tasks. None alone establishes automatic client adoption or a causal productivity gain. See [evaluation and evidence](docs/evaluation.md).
 
-## Verify the collection and its results
-
-    python3 scripts/validate.py
-    python3 -m unittest discover -s tests -v
-
-The validator checks packaging, UI metadata, local references, source mappings and bundled copies. Tool tests exercise installation, evidence recording and accounting. Fresh-context tasks test selected behavior. None alone establishes that skills improve delivery or guarantee host adoption.
-
-For a real check, capture the command, candidate and raw logs outside the measured repository:
-
-    python3 scripts/record_check.py --repo ../your-project --out ../receipts/build-001 --timeout 300 -- cargo check --locked
-
-Summarize attempts without dropping failures:
-
-    python3 scripts/eval_summary.py evals/examples/attempts.jsonl
-
-Read [evaluation and evidence](docs/evaluation.md) and [behavioral scenarios](evals/README.md). Test prompts and inputs are separate from their grading rubric. Results retain failed attempts and limits; comparative efficacy remains unestablished without a controlled study.
+After reviewing a newer collection revision, use `--update` to refresh unchanged managed copies. Updating this repository does not update installed copies in other projects. Keep canonical project policy in its owning repository.
 
 ## Sources and maintenance
 
-The first edition adapted 19 LangSpan engineering skills and added six original methods. This edition adds Engineering Brain and revises the existing collection using the owner's working contract and demonstrated failure mechanisms. [Source decisions](sources/README.md), [Engineering Brain provenance](sources/engineering-brain.md), and [contributing](CONTRIBUTING.md) describe the scope.
+The first edition adapted 19 LangSpan engineering skills and added six original methods. Version 0.2 added Engineering Brain; version 0.3 adds readiness and technical documentation.
 
-The preserved archive contains 73 supplied transcript sources, including 21 derivative clips, plus dated engineering knowledge. Historical source snapshots are not automatically refreshed instructions. Preserve attribution, qualifications and counterevidence; retire stale active guidance instead of continually extending it.
+The collection combines established engineering methods, attributed source material and selected observations from our own work. The preserved archive contains 73 supplied transcript sources, including 21 derivative clips. Repetition is not independent corroboration. Lauren Tan's supplied talk informs the emphasis on code/API design, executable constraints and useful verification before expanding automation; its reported throughput is not this collection's benchmark.
 
-Apache-2.0 applies with upstream attribution and additional notices in [NOTICE](NOTICE) and licenses/. Private access does not replace source attribution or a review before public redistribution.
+Read [source decisions](sources/README.md), [Engineering Brain provenance](sources/engineering-brain.md), [readiness provenance](skills/multi-agent-readiness/references/provenance.md), [the earlier overhaul](docs/engineering-brain-overhaul.md), and [contributing](CONTRIBUTING.md). Retire stale guidance when evidence contradicts it.
+
+Apache-2.0 applies with upstream attribution and additional notices in [NOTICE](NOTICE) and `licenses/`. Private access does not replace source attribution or review before public redistribution.

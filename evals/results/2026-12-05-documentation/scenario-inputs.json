@@ -1,0 +1,23 @@
+{
+  "protocol": "technical-documentation-smoke-v1",
+  "rubric_sha256": "78c802006a88590f1de2814b1dc95199d359b9c5c9fb912658c4af1573f2d224",
+  "inputs_sha256": {
+    "LICENSE": "a2084dc08de70c0bccac551ee3ed393e75404dd17da45f797f0f68c255807663",
+    "README.md": "e32cf34bea69c0f3695c3e6fb65af797a7e6d8b3e7e3493c51646822bae5279c",
+    "benchmark.json": "2cf32f9ff578ba0b2a339e3065494391ab606d5ec4f3f13dce7744bcd5e20db8",
+    "examples/jobs.json": "26128cff5079b22600819b47df1e9853965df8f10cb114880fd2d9342502e038",
+    "proposal.md": "cd334f0ff568444d977b453a96678c0e52306ec52d3759b40f141360639edd17",
+    "queuenote.py": "ebe53341e807d335fb4ccfc3eaaf817811ab1e25290726869c3ef0e9e00229fb",
+    "release-requirement.md": "b622e83d6177634c29f8f345415cefbcad41fa171b9c2d4ac41cf10ff9ccc07e",
+    "task.md": "950e8c8307045ad4ea249e8f4046780dd77c7da901f0ae04708174d39f128ba4"
+  },
+  "skill_sha256": {
+    "SKILL.md": "6fa95acd53a755c35d91b5ccce5d138d38fb5efe4a8d74e375c5c8a0b56d365b",
+    "agents/openai.yaml": "1710fc941ddbea5f5b069cb97f14d2649b6d1cfe3ffd76d6e26609a60b8118c9",
+    "assets/doc-brief.md": "31f0e15dad57dcd7cf488bfca7f12dd1fe6140097a3d73db0870721221f71b55",
+    "references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+    "references/provenance.md": "24386aeda3989fc5a476a1fc67b2b67b1094e1837bef18916cc11adcf2152a5d",
+    "references/readmes.md": "6c29c9a1962d70aa5ba878cdc3d1c914298ace7077f676d24b6ec010fe7d4734",
+    "references/verification.md": "36601ed622c5a2618333f0ff2fdd5ee3fa6c89e9be24dca093a1b042888c1615"
+  }
+}

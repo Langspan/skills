@@ -1,10 +1,12 @@
 # Skill catalog
 
-Version 0.2.0. Select skills by the uncertainty they resolve. A pack installs resources; the host still chooses which skill bodies to load.
+Version 0.3.0. Select skills by the uncertainty they resolve. A pack installs resources; the host still chooses which skill bodies to load.
 
 | Skill | Responsibility |
 | --- | --- |
 | [engineering-brain](../skills/engineering-brain/SKILL.md) | Turn messy engineering goals into concrete decisions and completed authorized work, with evidence proportionate to the risk. |
+| [multi-agent-readiness](../skills/multi-agent-readiness/SKILL.md) | Assess a repository for a specific multi-agent operating mode, repair the limiting mechanisms and verify useful delivery. |
+| [technical-documentation](../skills/technical-documentation/SKILL.md) | Write and maintain accurate technical guides and READMEs that help readers reach a verified working result. |
 | [workflow-orchestration](../skills/workflow-orchestration/SKILL.md) | Carry an authorized idea through decisions, issues, implementation, verification, release and learning. |
 | [product-discovery](../skills/product-discovery/SKILL.md) | Recover the customer problem, compare alternatives and test the consequential assumption. |
 | [product-strategy](../skills/product-strategy/SKILL.md) | Choose audiences and investments with explicit opportunity costs and decision thresholds. |
@@ -39,11 +41,13 @@ Packs overlap intentionally. Existing pack names remain supported.
 | --- | ---: | --- |
 | starter | 6 | engineering-brain, workflow-orchestration, product-discovery, backlog-refinement, test-integrity, engineering-review |
 | product | 5 | product-discovery, product-strategy, backlog-refinement, usability-research, product-value-research |
-| engineering | 13 | engineering-brain, software-architecture, rust-engineering, defect-diagnosis, performance-engineering, architectural-simplification, behavioral-equivalence, regression-elimination, invariants-and-concurrency, test-integrity, engineering-review, delivery-engineering, multi-agent-scaling |
+| engineering | 14 | engineering-brain, software-architecture, technical-documentation, rust-engineering, defect-diagnosis, performance-engineering, architectural-simplification, behavioral-equivalence, regression-elimination, invariants-and-concurrency, test-integrity, engineering-review, delivery-engineering, multi-agent-scaling |
 | design | 4 | terminal-design, web-design-engineering, usability-research, product-storytelling |
 | marketing | 4 | product-strategy, product-storytelling, marketing-experiments, product-value-research |
-| improvement | 4 | environment-improvement, skill-evaluation, context-engineering, multi-agent-scaling |
-| factory | 26 | engineering-brain, workflow-orchestration, product-discovery, product-strategy, backlog-refinement, usability-research, product-value-research, software-architecture, rust-engineering, defect-diagnosis, performance-engineering, architectural-simplification, behavioral-equivalence, regression-elimination, invariants-and-concurrency, test-integrity, engineering-review, delivery-engineering, multi-agent-scaling, terminal-design, web-design-engineering, product-storytelling, marketing-experiments, environment-improvement, skill-evaluation, context-engineering |
-| brain | 9 | engineering-brain, workflow-orchestration, context-engineering, defect-diagnosis, software-architecture, performance-engineering, delivery-engineering, test-integrity, multi-agent-scaling |
+| improvement | 5 | multi-agent-readiness, environment-improvement, skill-evaluation, context-engineering, multi-agent-scaling |
+| factory | 28 | engineering-brain, multi-agent-readiness, technical-documentation, workflow-orchestration, product-discovery, product-strategy, backlog-refinement, usability-research, product-value-research, software-architecture, rust-engineering, defect-diagnosis, performance-engineering, architectural-simplification, behavioral-equivalence, regression-elimination, invariants-and-concurrency, test-integrity, engineering-review, delivery-engineering, multi-agent-scaling, terminal-design, web-design-engineering, product-storytelling, marketing-experiments, environment-improvement, skill-evaluation, context-engineering |
+| brain | 11 | engineering-brain, multi-agent-readiness, technical-documentation, workflow-orchestration, context-engineering, defect-diagnosis, software-architecture, performance-engineering, delivery-engineering, test-integrity, multi-agent-scaling |
+| readiness | 12 | multi-agent-readiness, engineering-brain, context-engineering, defect-diagnosis, software-architecture, environment-improvement, test-integrity, performance-engineering, multi-agent-scaling, delivery-engineering, technical-documentation, skill-evaluation |
+| documentation | 3 | technical-documentation, context-engineering, test-integrity |
 
 All skill efficacy remains unestablished by packaging checks. See [evaluation](evaluation.md) for behavioral observations and their limits.

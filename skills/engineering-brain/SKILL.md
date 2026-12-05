@@ -36,6 +36,8 @@ Read only the applicable specialist when it is available. Reading a skill does n
 | Old bugs or implicit rules need systematic coverage | regression-elimination; invariants-and-concurrency |
 | Green checks or a READY report may be misleading | test-integrity; engineering-review |
 | Work stops at a handoff, restart or release | workflow-orchestration; delivery-engineering |
+| A repository needs assessment or preparation for multiple agents | multi-agent-readiness; assess the requested task, concurrency, authority and destination |
+| A README, guide or reference needs writing or updating | technical-documentation; verify the reader's task against the stated product version |
 | More agents or stronger prompts are proposed | multi-agent-scaling; context-engineering; environment-improvement |
 | Product use or business value is uncertain | usability-research; product-value-research |
 

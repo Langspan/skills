@@ -13,6 +13,8 @@ Read the target project's coordination rules and the host's actual capabilities.
 
 Set a proportionate ceiling for workers, time, cost and further delegation. Keep one record of assignments and acceptance rather than a competing task system.
 
+Use multi-agent-readiness when adoption or scaling depends on an uncertain repository or runtime. Assess only the proposed operating mode and its material constraints. An ordinary bounded delegation does not require a new readiness audit.
+
 ## Method
 
 1. Define the user's outcome, authorized destination and independent acceptance for each task and the combined result. Keep one accountable integration and delivery owner.
