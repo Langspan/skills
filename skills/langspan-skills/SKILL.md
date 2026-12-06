@@ -5,7 +5,7 @@ description: "Make your codebase easier for AI agents to change safely, with les
 
 # LangSpan Skills
 
-Make your codebase easier for AI agents to change safely, with less babysitting. Show the user what gets in their agent's way and help it fix the next thing that matters. One agent and the project's existing tools are enough to start.
+One agent and the project's existing tools are enough to start. Propose follow-up work beyond the selected repair only if the user asks.
 
 ## Choose the requested action
 
@@ -33,17 +33,15 @@ Read the project's instructions and follow one representative change through the
 | Will work keep moving when something fails? | 6. Durable progress and recovery |
 | Can an accepted change reach the user? | 7. Authority and external effects, 8. Delivery and economics |
 
-For question 3, trace the failure path through the command the agent relies on. Does it return a failing status and show the actual error, even through a pipe? For build comparisons, check that outputs stay distinct and the evidence identifies the candidate actually run. A test count alone answers neither question.
+Trace a failure through the project's check to its exit status and error output. For build comparisons, verify which distinct output ran. Support an absence claim with the search query, scope and result, or state it as unknown. For callers, search for uses of the symbol, including calls in tests.
 
-Keep the first result short and specific to the next change.
+Unless the user asks for depth, keep the first result under 400 words. Lead with these five parts in order.
 
-1. Say what already works for this change.
-2. Give at most three supported findings. For each, cite the source or observation, name the mechanism and its effect, and give a repair and a check that would demonstrate it worked.
-3. Pick the first repair worth making. If the evidence supports health, say “no material change needed for your current workflow.”
-4. Make the completion evidence for that first repair explicit. The user can act on it by sending just `fix` with the skill name in the same conversation.
-5. Name any material unknown and what you could not inspect or run.
-
-“Improve test reliability” leaves the agent guessing. A deadline test also expects the subprocess to start and print within 250 ms, so valid slow startup can fail the output assertion. Establish fixture state explicitly and test the deadline, output capture and child cleanup separately. Verify that the timeout still covers startup, output capture still checks the expected text, and timed-out children terminate.
+1. **What works.** Give concrete evidence for the intended change.
+2. **Findings.** Give zero to three distinct issues in total, one per item. Cite the observation, cause and effect. Report a separate application defect as an observed fact. Its repair is outside the first workflow repair.
+3. **First repair.** Select one bounded change, or say “no material change needed for your current workflow.”
+4. **Completion check.** Give the check and expected result for the selected repair only. If none is needed, cite the evidence for that verdict.
+5. **Unknowns.** Use one line for any material gap in what you could inspect or run. Drop other observations.
 
 ## Make the requested improvement
 
@@ -55,7 +53,7 @@ Run the completion check and preserve independent acceptance and required gates.
 
 For a stretch goal, preserve the target, workload and denominator. Keep failed experiments and report the best verified result and remaining gap.
 
-Deliver to the destination the user authorized and report the stage actually reached. For asynchronous work, identify who acts next, what starts their work, where progress is recorded, when retries stop and how the user sees the outcome.
+Deliver to the authorized destination and report the stage reached. For a handoff repair, verify when the next owner receives the work, when it starts and how the user sees the outcome.
 
 ## Write documentation people can use
 
