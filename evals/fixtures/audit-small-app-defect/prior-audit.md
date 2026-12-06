@@ -1,0 +1,3 @@
+The README gives a price contract and two tests exercise it. The check you use to accept a change can still tell your agent it passed when a test failed. In `check.sh`, the test output goes through `tail -n 1`. The runner reports a failure, but the shell returns the successful status from `tail` and drops the assertion details.
+
+My first repair would be to run the same test command directly from `check.sh`. Keep the pricing code and tests as they are. The repair is complete when `sh check.sh` returns nonzero and shows which test failed and why. Whether any other service calls this wrapper is unknown.

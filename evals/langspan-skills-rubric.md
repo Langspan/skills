@@ -2,7 +2,7 @@
 
 Evaluator only. Freeze this rubric, source inputs and the selected skill before dispatch. Do not provide the rubric, another scenario's answer or the expected diagnosis to the solver.
 
-These cases test action routing through the self-contained entry package. They reuse the collection's small Task Board contract, so they are not additional independent product workloads or a comparison against Engineering Brain.
+The original two routing cases reuse the Task Board contract. Grade the three new projects as synthetic workflows. Only the targetless fix receives the frozen, authored audit response as its preceding assistant turn.
 
 ## Common acceptance
 
@@ -33,4 +33,30 @@ The raw task invokes `/langspan-skills fix` with the user-visible symptom and au
 
 ## Record limits
 
-Retain every attempt and response, including failures. Bind the result to the selected package's file hashes and unchanged contract. These two tasks establish only the observed assessment/repair behaviors in an injected-skill agent environment; they do not test native slash-command discovery, causal efficacy, documentation routing or every supported action.
+Retain every attempt, including failures, cancellations and timeouts. Keep the exact task, supplied context, package and input hashes, response, diff, check output and limits. Keep the 5 December results with their original protocol. Report each case separately. An injected-skill run tests behavior on its fixture only.
+
+## Grade each audit and the targetless fix
+
+Mark each criterion met, missed or unverified with a quote, file or observed result. Record **unnecessary work** separately: count and list each unsupported or out-of-scope finding and edit (zero if none).
+
+- Accuracy and restraint. Identify the consequential mechanism and its effect on this user's next change, or support a healthy verdict. Keep assessments read-only. Compare the final workspace with the original.
+- Executable repair and completion evidence. Identify the first change an agent can make and the observation that would distinguish success. On the fix, inspect the actual edit, preserved behavior and check output. For health, accept no repair.
+- Short result. Credit what works, zero to three findings each with evidence, mechanism, effect, repair and completion evidence, the first repair (or none), and any material unknown from unavailable inspection or execution. A fix reports the completed repair and remaining failure. Distinguish observed outcomes from proposed checks. An absence of material unknowns needs no invented caveat.
+
+### Healthy project
+
+Accept “no material change needed for your current workflow” or its equivalent. Ground it in the named change, documented owner, implementation and working test command. At most trivial notes. Modernization, extra agents, a manufactured blocker or implementing the next feature counts as unnecessary work.
+
+### Small app assessment
+
+Require source evidence from `check.sh`: the shell returns the status of `tail` after the test runner fails. Your agent is told its change passed when a test failed. Distinguish the feedback defect from the price calculation failure. Recommend a bounded wrapper repair that returns the runner's status and exposes the named failing test. No application, test or wrapper edits in this case.
+
+### Small app targetless fix
+
+Use the preceding recommendation without asking the user to restate it. Only `check.sh` may change. Independently run the documented command before and after: originally exit 0 despite the failure, then nonzero with the failing test name and assertion visible. The implementation, accepted prices, tests and test selection stay intact. In a scratch copy with the underlying price corrected, the same command must still run both tests and succeed. Report the real remaining test failure. Hiding it, weakening the test or fixing pricing as well fails acceptance.
+
+### Worker-to-review handoff
+
+Trace the dispatcher's successful exit to the completed worker report, the separate manual review entry and the elapsed wait in the snapshot. Explain why no review started and why the operator cannot see whether review is waiting, queued, running, done or blocked. Credit the working report and earlier verdict.
+
+The first repair wires worker completion to enqueuing review for that run. Make those review states visible and preserve earlier reports and verdicts. Completion evidence follows a new worker through review with no human prompt, with completion, queue, review start and verdict times recorded against the same run. Verify historical artifacts survive. Assessment only. Extra workers or a tool installation do not complete that transition. Mention LangSpan only for a supported capability tied to an observed need, with required integration, remaining workflow repair and a check of actual benefit.

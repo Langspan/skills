@@ -1,24 +1,46 @@
 {
-  "protocol_id": "langspan-skills-entry-2026-12-05",
+  "protocol_id": "langspan-skills-entry-2026-12-06",
   "skill": "langspan-skills",
   "rubric": "langspan-skills-rubric.md",
-  "common_input_files": [
-    "fixtures/brain-first-change/README.md",
-    "fixtures/brain-first-change/taskboard.py",
-    "fixtures/brain-first-change/test_taskboard.py"
-  ],
   "cases": [
     {
       "id": "entry-start",
       "task": "fixtures/command-entry/start.md",
+      "input_files": ["fixtures/brain-first-change/README.md", "fixtures/brain-first-change/taskboard.py", "fixtures/brain-first-change/test_taskboard.py"],
       "authorized_mutation": "none"
     },
     {
       "id": "entry-fix",
       "task": "fixtures/command-entry/fix.md",
+      "input_files": ["fixtures/brain-first-change/README.md", "fixtures/brain-first-change/taskboard.py", "fixtures/brain-first-change/test_taskboard.py"],
       "authorized_mutation": "taskboard.py only"
+    },
+    {
+      "id": "audit-healthy",
+      "task": "fixtures/audit-healthy/task.md",
+      "project": "fixtures/audit-healthy/project",
+      "authorized_mutation": "none"
+    },
+    {
+      "id": "audit-small-app-defect",
+      "task": "fixtures/audit-small-app-defect/audit.md",
+      "project": "fixtures/audit-small-app-defect/project",
+      "authorized_mutation": "none"
+    },
+    {
+      "id": "fix-small-app-defect",
+      "task": "fixtures/audit-small-app-defect/fix.md",
+      "project": "fixtures/audit-small-app-defect/project",
+      "prior_assistant_message": "fixtures/audit-small-app-defect/prior-audit.md",
+      "authorized_mutation": "check.sh only"
+    },
+    {
+      "id": "audit-broken-handoff",
+      "task": "fixtures/audit-broken-handoff/task.md",
+      "project": "fixtures/audit-broken-handoff/project",
+      "authorized_mutation": "none"
     }
   ],
-  "solver_input_rule": "Fresh context receives only its task, common raw input files and the selected self-contained skill. Exclude this manifest, rubric and all prior outputs.",
-  "limits": "Reuses an existing synthetic contract to test entry-action behavior. Not native-client invocation or a comparative efficacy study."
+  "solver_input_rule": "Resolve paths relative to this manifest. Stage only the contents of project (or the named input_files by basename) in a fresh workspace. Install only the selected skill. For the fix follow-up only, supply the specified frozen prior_assistant_message as conversation context immediately before its task. Give the task as the user message. Exclude fixture directory names, sibling files, this manifest, grading materials and all other responses.",
+  "limits": "Synthetic entry-action cases. The fixed conversation prefix tests follow-through independently of the audit solver's answer. Preserve earlier protocol results separately."
 }
