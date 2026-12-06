@@ -43,6 +43,9 @@ Unless the user asks for depth, keep the first result under 400 words. Lead with
 4. **Completion check.** Give the check and expected result for the selected repair only. If none is needed, cite the evidence for that verdict.
 5. **Unknowns.** Use one line for any material gap in what you could inspect or run. Drop other observations.
 
+“Improve test reliability” gives the agent no check. A timeout test expects a child to start and print within 250 ms, so slow startup can fail the output assertion.
+Set the fixture state explicitly. Check separately that the deadline covers startup, output capture gets the expected text and a timed-out child terminates.
+
 ## Make the requested improvement
 
 For `fix`, establish the intended behavior and reproduce the symptom or use the cheapest observation that distinguishes plausible causes. Consult the relevant [engineering method](references/methods.md) when the repair needs deeper investigation.
