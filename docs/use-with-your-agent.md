@@ -1,13 +1,13 @@
 # Use LangSpan Skills
 
-After [installing the entry skill](install.md), type its name **inside your coding agent**:
+Make your codebase easier for AI agents to change safely, with less babysitting. After [installing the entry skill](install.md), tell your coding agent what you want to change. For example, you might want to add a view to a task board.
 
-| Host | Start here | Another way to select it |
+| Host | First message | Follow-up in the same conversation |
 | --- | --- | --- |
-| Claude Code | `/langspan-skills` | Find `langspan-skills` in the `/` skill menu. |
-| Codex CLI or IDE extension | `$langspan-skills` | Open `/skills` and select `langspan-skills`. |
+| Claude Code | `/langspan-skills audit I want to add a view for overdue tasks.` | `/langspan-skills fix` |
+| Codex CLI or IDE extension | `$langspan-skills audit I want to add a view for overdue tasks.` | `$langspan-skills fix` |
 
-The first run reads your project and recommends a useful first improvement, with evidence and a plain-language explanation. It does not edit files or require a full readiness audit. The entry works on its own; you do not have to choose from the specialist skills first.
+The audit tells you what works, gives up to three findings with evidence, and recommends the first repair and a way to check it. It flags anything important the agent couldn't verify. If the workflow already supports your change, the audit can end there. Otherwise, send the follow-up to apply the recommendation. The agent already has the target and completion check.
 
 ## Choose the work
 
@@ -16,32 +16,12 @@ Add a mode and, when useful, the problem you want to address:
 | Mode | What it does | Changes files? |
 | --- | --- | --- |
 | No mode, or `start` | Reads the project and recommends the first useful improvement it can support with evidence. | No |
-| `audit` | Assesses the repository for the work and agent usage you describe; explains constraints and unknowns. | No |
-| `fix` | Completes the bounded repair you request and checks the affected behavior. | Yes, within the authorized task |
+| `audit` | Assesses the part of the workflow your next change relies on. | No |
+| `fix` | Applies the preceding recommendation or a repair you name, and checks the affected behavior. | Yes, within the authorized task |
 | `docs` | Writes or updates the documentation you request against the actual product. | Yes, within the authorized task |
 | `help` | Explains the entry and its modes. | No; does not start an audit |
 
-For example, in **Claude Code**:
-
-```text
-/langspan-skills start I want to add features without breaking existing flows.
-```
-
-```text
-/langspan-skills fix Completed tasks disappear when I switch filters.
-```
-
-In **Codex**:
-
-```text
-$langspan-skills audit Would two agents help with the next items in this backlog?
-```
-
-```text
-$langspan-skills docs Update the README quickstart against the released version.
-```
-
-Use `/langspan-skills help` in Claude Code or `$langspan-skills help` in Codex to see the choices. These are messages to your coding agent, not shell commands.
+You can also name a symptom directly, such as `/langspan-skills fix Completed tasks disappear when I switch filters.` To select the skill from a menu, use `/` in Claude Code or `/skills` in Codex.
 
 The entry preserves the project's rules and your existing authorization. A requested repair should stay within its scope, keep required checks, and reach the delivery boundary you authorized. An assessment does not authorize unrelated edits, a blanket rewrite, a deployment, or installing LangSpan. More agents are useful only when the work and environment support them.
 

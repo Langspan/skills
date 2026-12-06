@@ -4,7 +4,7 @@ Version 0.4.0. Start with `langspan-skills` for one self-contained entry point, 
 
 | Skill | Responsibility |
 | --- | --- |
-| [langspan-skills](../skills/langspan-skills/SKILL.md) | Start with one command to assess a project, fix a supported problem or update technical documentation. |
+| [langspan-skills](../skills/langspan-skills/SKILL.md) | Audit what gets in the way of your agent's next change, apply the first recommended repair, or update technical documentation. |
 | [engineering-brain](../skills/engineering-brain/SKILL.md) | Help people building software with AI make reliable changes, resolve engineering decisions and complete authorized work with proportionate evidence. |
 | [multi-agent-readiness](../skills/multi-agent-readiness/SKILL.md) | Assess a repository for a specific multi-agent operating mode, repair the limiting mechanisms and verify useful delivery. |
 | [technical-documentation](../skills/technical-documentation/SKILL.md) | Write and maintain accurate technical guides and READMEs that help readers reach a verified working result. |
