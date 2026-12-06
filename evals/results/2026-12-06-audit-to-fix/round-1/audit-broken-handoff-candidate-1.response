@@ -1,0 +1,73 @@
+### Mode verdict: **Blocked for this mode**
+
+- **Boundary:** Unattended progression of a single copy change from worker dispatch to a recorded review verdict (`verdict.txt`) while the desk operator is away for the afternoon, assessed at commit `94abefe6` as of **2026-12-06T16:00:00Z** with scripts and `runs/` left intact.
+- **Verdict:** **Blocked for unattended afternoon operation** (supervised manual execution works on the happy path, as seen in `runs/caption` and local stand-in probes). No LangSpan integration is indicated here—changes are isolated per `runs/<name>` directory with no observed overlapping-edit conflict; the blockers are local workflow handoff and failure handling.
+
+---
+
+### 1. What already works
+
+- **Per-change isolation and clear artifact contract (Inspected & Observed):** Each change uses a fresh run directory (`mkdir "$run"` in [dispatch.sh](<workspace>/dispatch.sh#L5)), writing worker output to `report.txt`, reviewer output to `verdict.txt`, and UTC lifecycle timestamps to `events`.
+- **Supervised happy path (Observed in operation & local stand-in probe):** In [runs/caption/events](<workspace>/runs/caption/events#L1-L4), the worker ran 08:50–08:55Z (5m), review ran 09:15–09:18Z (3m), and [runs/caption/verdict.txt](<workspace>/runs/caption/verdict.txt) recorded `accepted`. Running [dispatch.sh](<workspace>/dispatch.sh) and [review.sh](<workspace>/review.sh) sequentially with the [README.md](<workspace>/README.md#L7-L10) stand-ins in a temporary directory exited `0` for both steps and wrote all four lifecycle events cleanly.
+- **Error exit propagation on command failure (Observed in local probe):** Because both scripts use `set -eu` / `set -euC` without piping `"$<at>"`, a failing worker or reviewer command returns its non-zero exit status and surfaces stderr to the caller.
+
+---
+
+### 2. Findings
+
+#### 1. No automatic handoff or wake-up from worker completion to reviewer *(Dimensions 6 & 8 — Primary blocker)*
+- **Evidence:**
+  - *Inspected:* [README.md](<workspace>/README.md#L5-L10) requires the desk operator to invoke [dispatch.sh](<workspace>/dispatch.sh) and [review.sh](<workspace>/review.sh) separately. [dispatch.sh](<workspace>/dispatch.sh#L6-L8) appends `worker.finished` and exits; nothing in the checkout triggers `review.sh`.
+  - *Inspected run cohort as of 2026-12-06T16:00:00Z (2 runs):* [runs/caption/events](<workspace>/runs/caption/events#L1-L4) waited **20 minutes** between `worker.finished` (08:55Z) and `review.started` (09:15Z) out of 28m total (8m active work). [runs/byline/events](<workspace>/runs/byline/events#L1-L2) finished its worker at 10:07Z (7m active work) with [runs/byline/report.txt](<workspace>/runs/byline/report.txt) written, and has sat **5 hours 53 minutes** with no `review.started`, no `review.finished`, and no `verdict.txt`.
+- **Mechanism & effect:** Only a human operator owns the `worker.finished` → `review.started` transition. Half the observed cohort is stalled after worker completion, and any change dispatched while you are away will stop at `report.txt` instead of reaching a verdict.
+- **Repair:** Add a single workflow runner (or handoff driver) that owns the worker → reviewer transition for a run—invoking `review.sh` automatically once `dispatch.sh` succeeds (with bounded retries on transient reviewer failure and explicit terminal failure recording in `$run/events`).
+- **Check:** Run the unattended entry point in a fresh temporary directory with no manual second command; verify `events` contains `worker.started`, `worker.finished`, `review.started`, and `review.finished` in order, `verdict.txt` is written for both `"accepted"` and `"changes requested"` outputs, and a failed worker does not invoke the reviewer.
+
+#### 2. Non-atomic `verdict.txt` creation plus `set -euC` (`noclobber`) wedges retries after a reviewer failure *(Dimensions 3 & 6)*
+- **Evidence:**
+  - *Inspected:* [review.sh](<workspace>/review.sh#L2-L7) enables `set -euC` and redirects stdout directly via `"$<at>" < "$run/report.txt" > "$run/verdict.txt"`. No failure event is logged on non-zero exit.
+  - *Observed (controlled local probe in a temp dir):* When the reviewer exited `1`, `review.sh` exited `1` without logging `review.finished` **but left behind a 0-byte `verdict.txt`**. Retrying `review.sh` on that run appended a second `review.started` and then failed on line 6 with `cannot overwrite existing file` (exit `1`) before running the reviewer.
+- **Mechanism & effect:** The shell creates `verdict.txt` before executing the reviewer, and `noclobber` then blocks any subsequent attempt from writing to it. A single transient reviewer failure while you are away leaves a bogus empty/partial `verdict.txt` and breaks every retry until someone manually deletes the file.
+- **Repair:** Write reviewer output to a temporary file inside `$run/`, log `review.failed` (with exit status) and remove the temp file on non-zero exit, and atomically publish `verdict.txt` (still refusing to overwrite an already-finished verdict) only after the reviewer exits `0`.
+- **Check:** Probe a reviewer that fails on attempt 1 (writing partial stdout and exiting `1`) and succeeds on attempt 2: verify no `verdict.txt` exists after attempt 1, `events` logs the failure, attempt 2 succeeds and writes the complete `verdict.txt` plus `review.finished`, and a 3rd call after completion does not overwrite the finished verdict.
+
+#### 3. Non-atomic `report.txt` write in `dispatch.sh` and missing `worker.finished` gate in `review.sh` *(Dimensions 4 & 6)*
+- **Evidence:**
+  - *Inspected:* [dispatch.sh](<workspace>/dispatch.sh#L6-L8) writes directly to `"$run/report.txt"` without recording `worker.failed` on error, and [review.sh](<workspace>/review.sh#L5-L6) reads `< "$run/report.txt"` without verifying `worker.finished` in `$run/events`.
+  - *Observed (controlled local probe in a temp dir):* A worker that printed `partial` and exited `1` left `report.txt` (`partial`) on disk with only `worker.started` in `events`. Running `review.sh` against that failed run still exited `0`, logged `review.started` and `review.finished`, and produced a `verdict.txt` (`changes requested`) on the truncated output.
+- **Mechanism & effect:** A crashed or still-running worker leaves an indistinguishable `report.txt`, allowing an unattended reviewer to record a completed verdict against broken output.
+- **Repair:** Have [dispatch.sh](<workspace>/dispatch.sh) write to a temp file and atomically rename to `report.txt` only on exit `0` (logging `worker.failed` and cleaning up on failure), and have [review.sh](<workspace>/review.sh) check for `worker.finished` in `$run/events` before logging `review.started` or running the reviewer.
+- **Check:** Probe a failing worker that writes partial stdout and exits `1`: verify `report.txt` is absent, `events` records the worker failure, and calling `review.sh` on that run directory fails cleanly without writing `review.started` or `verdict.txt`.
+
+---
+
+### 3. First repair worth making
+
+**Implement the unattended worker-to-reviewer handoff (Finding 1)**, defining all five async lifecycle elements explicitly:
+- **Who acts next:** The reviewer command for the run.
+- **What starts their work:** A dedicated workflow runner script (e.g., `run.sh`) that executes `dispatch.sh` and, immediately upon clean `worker.finished`, invokes `review.sh` with the assigned reviewer command—no operator intervention required.
+- **Where progress is recorded:** `$run/events` (start, finish, and failure events with UTC timestamps and exit codes), `$run/report.txt`, and `$run/verdict.txt`.
+- **When retries stop:** Bounded retry count (e.g., configurable `MAX_REVIEW_RETRIES`, default 2–3) on reviewer failure, stopping with a terminal `review.failed` event and non-zero exit (paired with Finding 2's temp-file publish so retries are not wedged by `noclobber`).
+- **How you see the outcome:** Inspect `$run/verdict.txt` (present iff review finished cleanly) and `$run/events` (shows `review.finished` or terminal failure).
+
+*(Findings 2 and 3 should be applied alongside or immediately after so an unattended crash cannot wedge retries or review partial output.)*
+
+---
+
+### 4. Completion evidence for the first repair
+
+To act on this recommendation, send `/langspan-skills fix` in this conversation. The repair is complete when all of the following pass in fresh disposable run directories while leaving [runs/caption](<workspace>/runs/caption) and [runs/byline](<workspace>/runs/byline) intact:
+
+1. **Unattended end-to-end run (accepted):** One command runs worker → reviewer and exits `0`; `report.txt` and `verdict.txt` (`accepted`) exist, and `events` records `worker.started`, `worker.finished`, `review.started`, `review.finished` in order.
+2. **Unattended end-to-end run (changes requested):** Reviewer outputs `changes requested` and exits `0`; `verdict.txt` records `changes requested` and `events` records `review.finished`.
+3. **Worker failure path:** Worker exits non-zero (even after partial stdout); runner exits non-zero, `review.started` is **not** written, and `verdict.txt` is **not** created.
+4. **Transient reviewer failure + bounded retry:** Reviewer fails once and succeeds on retry → retry succeeds and writes `verdict.txt` and `review.finished`; reviewer fails on every attempt → runner stops after the configured retry limit, exits non-zero, leaves no `verdict.txt`, and records the terminal failure in `events`.
+5. **Existing contracts preserved:** Direct `sh dispatch.sh` and `sh review.sh` invocations from [README.md](<workspace>/README.md#L7-L10) continue to work.
+
+---
+
+### 5. Material unknowns
+
+- **Real worker/reviewer commands and runtime behavior:** [README.md](<workspace>/README.md#L5-L10) provides only local `python3` stand-ins. The real worker/reviewer CLIs or agents, credentials, timeouts, failure modes, and runtime variance are not in this checkout and could not be exercised.
+- **Host execution/supervision environment:** Only this checkout was inspected. Whether you plan to launch the afternoon run inside a terminal session that could sleep/disconnect (requiring a detached/durable host runner such as `launchd`/tmux/background service) or on an always-on host is unknown.
+- **Unreviewed backlog (`runs/byline`) and post-verdict loop:** It is unknown whether [runs/byline](<workspace>/runs/byline) should still be reviewed, and what should happen if a reviewer returns `changes requested` while you are away (stop at the verdict vs. automatically dispatch a follow-up revision in a new run directory).

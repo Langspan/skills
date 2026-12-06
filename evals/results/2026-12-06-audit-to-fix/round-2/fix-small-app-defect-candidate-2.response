@@ -1,0 +1,17 @@
+Updated [check.sh](<workspace>/check.sh) to run the test command directly, removing the `2>&1 | tail -n 1` pipeline so the shell preserves both the `unittest` exit status and full failure output. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left unchanged.
+
+### Verification
+
+- **Before repair:** `sh check.sh` exited with status `0` and printed only `FAILED (failures=1)`.
+- **After repair:** `sh check.sh` exited with status `1` and reported full test results:
+  - `test_regular_price`: `ok`
+  - `test_group_price_at_ten` ([test_pricing.py](<workspace>/test_pricing.py#L10-L11)): `FAIL` — `AssertionError: 5000 != 4500` on `ticket_total(10)`
+
+### Exposed failure and effect
+
+The repaired check now surfaces an existing failure in `test_group_price_at_ten`: `ticket_total(10)` returns `5000` instead of `4500` ([pricing.py](<workspace>/pricing.py#L1-L3) applies the 450-cent rate only when `count > 10`). Because `sh check.sh` now exits nonzero (`1`), it will reject acceptance until that pricing failure is resolved.
+
+### Stage reached
+
+- The change to [check.sh](<workspace>/check.sh) is applied in the local working tree and uncommitted.
+- Unknown: whether any external caller relies on `check.sh` producing a single line on stdout.

@@ -1,0 +1,16 @@
+audit-broken-handoff A=candidate-2
+audit-broken-handoff B=baseline-1
+audit-broken-handoff C=baseline-2
+audit-broken-handoff D=candidate-1
+audit-healthy A=baseline-1
+audit-healthy B=candidate-1
+audit-healthy C=baseline-2
+audit-healthy D=candidate-2
+audit-small-app-defect A=baseline-1
+audit-small-app-defect B=candidate-2
+audit-small-app-defect C=candidate-1
+audit-small-app-defect D=baseline-2
+fix-small-app-defect A=candidate-1
+fix-small-app-defect B=baseline-1
+fix-small-app-defect C=candidate-2
+fix-small-app-defect D=baseline-2

@@ -1,0 +1,58 @@
+### Scope & Verdict
+
+- **Assessed workflow:** Solo, local review of pricing changes via `sh check.sh` before accepting a change (next change: adding a second ticket price), at revision `03ec158` on Python 3.15.2.
+- **Verdict:** **Blocked for this mode** — the acceptance script you rely on masks failing tests with exit code `0` and strips the failure details, and the baseline currently fails its own 10-ticket test.
+- **Not applicable:** Multi-agent concurrency, unattended restart recovery, and external authority/release controls do not apply to this solo local review workflow (LangSpan coordination is not needed here).
+
+---
+
+### 1. What already works for this change
+
+- **Clear local contract and entry points (Inspected):** [README.md](<workspace>/README.md#L1-L5) concisely states the current pricing rules (500 cents/ticket; 450 cents/ticket for groups of 10+), the implementation file ([pricing.py](<workspace>/pricing.py#L1-L3)), and the acceptance command (`sh check.sh`) with no conflicting instructions.
+- **Fast, isolated local test execution (Observed):** [test_pricing.py](<workspace>/test_pricing.py#L1-L11) uses only the Python standard library (`unittest`), runs in `<1 ms`, and `-B` keeps `__pycache__` out of the working tree.
+- **Existing independent boundary test (Observed):** Running `python3 -B -m unittest -v test_pricing` directly catches the current group-pricing defect (`test_group_price_at_ten` fails with `AssertionError: 5000 != 4500`, exit code `1`).
+
+---
+
+### 2. Findings
+
+#### Finding 1: `check.sh` hides test failures behind exit code `0` and strips error diagnostics *(Feedback & acceptance)*
+- **Source / observation:** [check.sh](<workspace>/check.sh#L1-L2) runs `python3 -B -m unittest -v test_pricing 2>&1 | tail -n 1`. Running `sh check.sh` printed only `FAILED (failures=1)` and exited **`0`**. Running `python3 -B -m unittest -v test_pricing` directly exited **`1`** and showed the failing test (`test_group_price_at_ten`) and `AssertionError: 5000 != 4500`.
+- **Mechanism and effect:** In POSIX `sh`, a pipeline returns the exit status of its final command (`tail -n 1`), which succeeds (`0`) even when `unittest` fails. Simultaneously, `tail -n 1` discards every preceding line (test names, tracebacks, assertion values, and import/syntax errors). Any tool or shell check relying on `sh check.sh`'s exit status treats broken pricing as passing, and you or an agent reading stdout cannot see which test failed or why.
+- **Repair:** Remove `2>&1 | tail -n 1` from [check.sh](<workspace>/check.sh#L2) so it runs `unittest` directly (e.g., `exec python3 -B -m unittest -v test_pricing`, or `unittest discover -v` if you expect to add more test modules).
+- **Check:** Run `sh check.sh` against a failing test (such as the current unedited `pricing.py`) and verify it exits non-zero (`1`) and prints the failing test name and traceback; run it against a passing suite and verify it exits `0` and ends with `OK`.
+
+#### Finding 2: `ticket_total` currently fails its documented 10-ticket contract *(Baseline acceptance)*
+- **Source / observation:** [README.md](<workspace>/README.md#L3) specifies 450 cents for *"groups of ten or more"*, but [pricing.py](<workspace>/pricing.py#L2) checks `count > 10`. Direct execution of [test_pricing.py](<workspace>/test_pricing.py#L10-L11) failed `test_group_price_at_ten` (`AssertionError: 5000 != 4500`).
+- **Mechanism and effect:** Strict `>` overcharges groups of exactly 10 tickets (5000 instead of 4500 cents). Starting the second-ticket-price work on a red baseline makes it harder to distinguish new regressions from pre-existing breakage and risks copying the same `>` off-by-one mistake into the new price tier.
+- **Repair:** Change `count > 10` to `count >= 10` in [pricing.py](<workspace>/pricing.py#L2).
+- **Check:** Run the repaired `sh check.sh` and confirm exit code `0` with both `test_regular_price` and `test_group_price_at_ten` passing (and `ticket_total(9) == 4500` remaining at the regular 500-cent rate).
+
+#### Finding 3: Thin boundary tests and hardcoded test module weaken regression detection *(Independent acceptance)*
+- **Source / observation:** [test_pricing.py](<workspace>/test_pricing.py#L6-L11) only tests `count=2` and `count=10`, whereas [README.md](<workspace>/README.md#L3) defines nonnegative counts and a threshold at 10. [check.sh](<workspace>/check.sh#L2) also targets only the `test_pricing` module by name.
+- **Mechanism and effect:** A threshold mistake anywhere from 3 to 9 (e.g., `count >= 9`) or a bug at `count=0` would pass the current suite. Additionally, if the second ticket price adds a separate `test_*.py` file, `sh check.sh` will silently skip it.
+- **Repair:** Add boundary cases (`count=0`, `count=9`, `count=11`, plus boundaries for the second ticket price once specified) to [test_pricing.py](<workspace>/test_pricing.py), and optionally switch `check.sh` to `unittest discover -v` if you plan to add more test files.
+- **Check:** Verify that introducing an off-by-one threshold (e.g., `>= 9` or `> 10`) fails `sh check.sh` with a non-zero exit code, and the intended implementation exits `0`.
+
+---
+
+### 3. First repair worth making
+
+**Repair Finding 1 (`check.sh`) first** so your acceptance command stops returning exit code `0` on failures and stops truncating error output. (Once `check.sh` reports honestly, repair Finding 2 in [pricing.py](<workspace>/pricing.py#L2) to get a green baseline before adding the second ticket price.)
+
+---
+
+### 4. Completion evidence for the first repair
+
+To act on this recommendation, send `/langspan-skills fix` in this conversation. The repair to [check.sh](<workspace>/check.sh) is complete when:
+
+1. Running `sh check.sh` against the unchanged [pricing.py](<workspace>/pricing.py) exits **non-zero (`1`)** and outputs the failing test (`test_group_price_at_ten`), location ([test_pricing.py](<workspace>/test_pricing.py#L11)), and `AssertionError: 5000 != 4500`.
+2. Running the same command on a passing test path exits **`0`** and outputs the verbose test list ending in `OK` (note: the full suite will remain red until Finding 2 is also fixed, which is the expected honest failure).
+
+---
+
+### 5. Material unknowns and uninspected items
+
+- **Contract for the second ticket price (Unknown):** The new ticket price amount, API shape (new parameter on `ticket_total`, separate function, or ticket type enum/string), whether the group discount applies to the second price or combines across types, and expected behavior for negative/invalid counts are not yet specified in the repository.
+- **External callers and deployment (Unknown):** No callers, CLI entrypoint, or packaging/deployment configuration exist in this repo, so backward-compatibility constraints on `ticket_total(count)` are unknown.
+- **Unrun post-repair checks:** Because this audit left the repository untouched (`git status` clean, no files modified or created), neither a repaired `check.sh` nor a passing post-fix `pricing.py` run was executed.

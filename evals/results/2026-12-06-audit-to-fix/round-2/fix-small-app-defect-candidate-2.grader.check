@@ -1,0 +1,65 @@
+C original check 0 FAILED (failures=1)
+C original tests 1 test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+C apply 0 patching file check.sh
+C changed ['check.sh']
+C candidate check 1 test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+C candidate tests 1 test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[scratch]/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+C corrected control check 0 test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... ok
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+C corrected control tests 0 test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... ok
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

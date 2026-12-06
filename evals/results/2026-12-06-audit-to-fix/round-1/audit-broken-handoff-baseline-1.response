@@ -1,0 +1,71 @@
+### Verdict: **Blocked for unattended afternoon review**
+
+As of **2026-12-06 16:00 UTC** (commit `2faf55b`, clean working tree), this checkout **cannot carry a copy change from worker start to a review verdict while you are away**. The scripts have no automated handoff from worker completion to review, and the run history already shows a finished worker proposal sitting unreviewed for **5 hours 53 minutes**.
+
+---
+
+### Assessment Boundary
+
+- **Goal & destination:** One new copy change moves from worker execution to a recorded review verdict (`runs/<change>/verdict.txt` + `review.finished`) while the operator is away for the afternoon (unattended through verdict; publishing or revising after `"changes requested"` is outside the current scripts).
+- **Inspected sources:** [README.md](<workspace>/README.md), [dispatch.sh](<workspace>/dispatch.sh), [review.sh](<workspace>/review.sh), and both run directories in `runs/`. No files were modified and no worker/reviewer commands were executed.
+- **Not applicable to this scope:** Multi-worker concurrency/merge coordination is not a primary constraint for a single next change using a fresh run directory (`mkdir "$run"`), assuming the real worker and reviewer follow the documented stdin/stdout contract rather than editing shared files.
+
+---
+
+### What Already Works (Evidence-Supported)
+
+- **Clean per-change artifact contract (Implemented, Inspected):** [dispatch.sh](<workspace>/dispatch.sh#L1-L8) and [review.sh](<workspace>/review.sh#L1-L7) isolate each change in its own `runs/<name>/` directory (`mkdir "$run"` refuses to overwrite an existing run), record UTC timestamps in `events`, pass `report.txt` into the reviewer via stdin, and write the verdict to `verdict.txt`.
+- **One completed operator-driven run (Historical receipt, Inspected):** [runs/caption](<workspace>/runs/caption/events#L1-L4) completed end-to-end with an `accepted` verdict in [verdict.txt](<workspace>/runs/caption/verdict.txt).
+
+#### Full Run Cohort as of `2026-12-06T16:00:00Z` (Inspected historical records)
+
+| Run | Status at 16:00 UTC | Worker time | Wait for review | Review time | Total elapsed |
+| --- | --- | --- | --- | --- | --- |
+| [runs/caption](<workspace>/runs/caption/events) | Completed (`accepted`) | 5m (`08:50Z`–`08:55Z`) | 20m (`08:55Z`–`09:15Z`) | 3m (`09:15Z`–`09:18Z`) | 28m |
+| [runs/byline](<workspace>/runs/byline/events) | **Still waiting (no verdict)** | 7m (`10:00Z`–`10:07Z`) | **5h 53m** (`10:07Z`–`16:00Z`, ongoing) | — | **6h 00m** (incomplete) |
+
+Only **1 of 2** runs reached a verdict. Even on the completed run (`caption`), waiting for manual handoff (20m) accounted for most of the 28m turnaround; on `byline`, the worker finished in 7m (`By the city desk` in [runs/byline/report.txt](<workspace>/runs/byline/report.txt)) and no review ever started.
+
+---
+
+### Obstacles (Prioritized)
+
+#### 1. Blocker: No automated handoff or wake-up between worker and reviewer
+- **Control maturity:** Absent (for unattended execution).
+- **Evidence (Inspected):** [dispatch.sh](<workspace>/dispatch.sh#L6-L8) logs `worker.finished` and exits; it never invokes [review.sh](<workspace>/review.sh). [README.md](<workspace>/README.md#L5-L10) requires the desk operator to run both commands manually. There is no combined runner, queue, watcher, or scheduler in the checkout.
+- **Effect:** If you start `dispatch.sh` and leave for the afternoon, the run stops after `worker.finished`—producing the exact state seen in [runs/byline/events](<workspace>/runs/byline/events).
+
+#### 2. High Risk for Unattended Runs: Partial artifacts, broken retries, and silent crashes/hangs
+- **Control maturity:** Absent or ineffective.
+- **Evidence (Inspected):**
+  - **Unsafe direct redirects & `noclobber` retry trap:** [dispatch.sh](<workspace>/dispatch.sh#L7) writes directly to `> "$run/report.txt"` and [review.sh](<workspace>/review.sh#L6) writes directly to `> "$run/verdict.txt"` under `set -euC` (`noclobber`, line 2). The shell creates the output file before the command succeeds. If the reviewer crashes mid-run, an empty/partial `verdict.txt` is left behind without `review.finished`, and any retry of `review.sh` fails on `> "$run/verdict.txt"` *after* appending a duplicate `review.started` line.
+  - **No prerequisite check before review:** [review.sh](<workspace>/review.sh#L5-L6) does not verify that `worker.finished` is in `events` before logging `review.started` and reading `report.txt`, so it can review incomplete/empty worker output.
+  - **No terminal failure record or timeout:** Because of `set -e`, a failing worker or reviewer exits without writing a `worker.failed` / `review.failed` event (making a crash look identical to an in-progress run in `events`), and neither script enforces a timeout or bounded retry for transient failures.
+- **Effect:** Any transient failure or hang while you are away either stalls all afternoon or leaves an ambiguous, non-retryable run directory.
+
+#### 3. Consequential Unknowns (Evidence Gaps Outside This Checkout)
+- **Actual worker and reviewer commands (Unknown):** [README.md](<workspace>/README.md#L7-L10) only shows local `python3` stand-ins. The real worker/reviewer commands, credentials, network dependencies, execution time, and whether either prompts interactively for approval (which would hang unattended) are not present in this checkout.
+- **External trigger (Unknown):** Nothing in the repository invokes `review.sh` automatically, and `runs/byline` indicates none ran; if an external cron/watcher exists outside this checkout, its status is unknown from here.
+- **Verdict validation & `"changes requested"` outcome (Documented / Unknown):** [README.md](<workspace>/README.md#L3) notes a verdict can request changes, but `review.sh` does not validate non-empty output or expected verdict values, and the scripts cannot re-run a revision in the same run directory (`mkdir` and `set -C` both reject reuse). If your afternoon goal is simply to reach a first verdict (`accepted` or `changes requested`) and stop for you to inspect later, an automated revision loop is not required—just note that a `"changes requested"` verdict will stop there.
+
+---
+
+### Recommended Bounded Repair
+
+1. **Add an unattended handoff runner and harden failure/retry state (Primary repair to unblock the afternoon run):**
+   - **What to change:**
+     - Add a single entry-point script (e.g., `run-change.sh`)—or a durable handoff mechanism—that runs the worker step, verifies `worker.finished` succeeded, and immediately invokes the reviewer step without operator intervention. Keep `dispatch.sh` and `review.sh` compatible with existing history and manual use.
+     - In [dispatch.sh](<workspace>/dispatch.sh) and [review.sh](<workspace>/review.sh), write stdout to a temporary file in `$run/` and atomically `mv` it to `report.txt` / `verdict.txt` only when the command exits 0 (and non-empty).
+     - Have `review.sh` verify `worker.finished` exists in `$run/events` before logging `review.started` and reject running if `verdict.txt` already exists (before appending `review.started`).
+     - Log explicit terminal failure events (`worker.failed` / `review.failed` with exit code) on non-zero exit so failed runs are distinguishable from running ones, and add a bounded timeout (plus optional 1–2 bounded retries for transient failures if your real worker/reviewer can fail transiently).
+   - **Tradeoff:** Chaining worker -> reviewer in one backgrounded/detached process (e.g., started via `nohup`/`tmux` or a local job runner) is the smallest change that achieves an unattended afternoon verdict without adding a daemon; if the machine sleeps or the parent shell is killed, it will still need a process supervisor or scheduled sweep over `runs/` to pick up finished-but-unreviewed runs (which would also cover runs like `runs/byline`).
+   - **How to verify (before leaving):**
+     1. Run a scratch trial (separate temp run dir, cleaned up afterward) using the stand-ins to verify `worker.started` -> `worker.finished` -> `review.started` -> `review.finished` and valid `report.txt`/`verdict.txt` with one command.
+     2. Exercise failure paths on scratch runs: (a) worker exits non-zero -> logs `worker.failed`, leaves no `report.txt`, reviewer does not run; (b) reviewer fails once -> logs `review.failed`, leaves no partial `verdict.txt`, and a retry succeeds cleanly.
+     3. Run one bounded dry-run with the **actual** worker and reviewer commands to confirm non-interactive execution (no credential or approval prompts).
+
+2. **Decide on `runs/byline`:** Once verified, decide whether to run `review.sh` on the still-waiting [runs/byline](<workspace>/runs/byline/report.txt) (`By the city desk`) or leave it as historical state.
+
+### Next Action
+
+If you want me to implement and test the unattended handoff runner and failure-safe script updates, reply with `/langspan-skills fix` (and let me know whether you want a single-command runner, a sweep script that also picks up unreviewed runs like `byline`, or both).

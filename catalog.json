@@ -5,7 +5,7 @@
     {
       "name": "langspan-skills",
       "category": "engineering",
-      "purpose": "Start with one command to assess a project, fix a supported problem or update technical documentation.",
+      "purpose": "Audit what gets in the way of your agent's next change, apply the first recommended repair, or update technical documentation.",
       "origin": "original-synthesis",
       "evidence_status": "not-yet-causally-evaluated"
     },

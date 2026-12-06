@@ -70,6 +70,9 @@ We have also recorded small synthetic tasks with frozen acceptance criteria:
   the task, contract or tests.
 - **[An outdated README][documentation]:** only the README changed. An independent
   evaluator successfully ran all five documented commands and checked their output.
+- The [audit-to-fix evaluation][audit-to-fix] found no overall improvement in
+  the first round. After a revision, the candidate produced zero unnecessary
+  items in eight attempts on the same four cases.
 
 These observations show that selected agents completed the recorded tasks. They
 are not controlled comparisons with and without the skills, and they do not
@@ -90,3 +93,4 @@ the definition of success.
 [first-use]: https://github.com/Langspan/skills/blob/91d13bc21487c74b6762ad4b2b1a6d7e58a8165e/evals/results/2026-12-05-first-use/README.md
 [readiness]: https://github.com/Langspan/skills/blob/8466abea8e83f57da1ef20309bfc67d52aebacdf/evals/results/2026-12-05-readiness/README.md
 [documentation]: https://github.com/Langspan/skills/blob/8466abea8e83f57da1ef20309bfc67d52aebacdf/evals/results/2026-12-05-documentation/README.md
+[audit-to-fix]: ../evals/results/2026-12-06-audit-to-fix/README.md

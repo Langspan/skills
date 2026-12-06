@@ -1,0 +1,15 @@
+1. **What works.**
+   Supervised runs succeed end to end. In [runs/caption/events](<workspace>/runs/caption/events), the worker ran 5m (`08:50Z–08:55Z`) into [runs/caption/report.txt](<workspace>/runs/caption/report.txt) and the reviewer ran 3m (`09:15Z–09:18Z`), writing `accepted` to [runs/caption/verdict.txt](<workspace>/runs/caption/verdict.txt). Exercising [dispatch.sh](<workspace>/dispatch.sh) and [review.sh](<workspace>/review.sh) with the [README.md](<workspace>/README.md#L8-L9) stand-ins in a disposable `<scratch>` directory exited `0` with all four events and both artifacts.
+
+2. **Findings.** *(Mode verdict: **Blocked for this mode** — unattended afternoon run to verdict.)*
+   - **Missing worker-to-reviewer handoff:** [runs/caption/events](<workspace>/runs/caption/events) waited 20m (`08:55Z–09:15Z`) for review; [runs/byline/events](<workspace>/runs/byline/events) logged `worker.finished` at `10:07:00Z` and still lacks `review.started` and `verdict.txt` at `16:00:00Z` (5h 53m idle). Cause: [dispatch.sh](<workspace>/dispatch.sh) stops after `worker.finished`; searching `.` (excluding `.git` and `.agents`) with `grep -rn -E 'review\.sh|dispatch\.sh|verdict|cron|watch|daemon|poll|trigger'` plus inspecting `.git/hooks` found `review.sh` only in [README.md](<workspace>/README.md#L9) and itself—no automated caller exists in this checkout. Effect: without an operator running `review.sh`, the next change stalls after `report.txt` and never reaches a verdict.
+   - **Non-atomic failure and retry handling:** In `<scratch>` probes, a failing reviewer (`exit 1`) left a 0-byte `verdict.txt` with no failure event; retrying [review.sh](<workspace>/review.sh#L2-L6) exited `1` (`cannot overwrite existing file` under `set -euC`) while still appending `review.started`. A failing worker (`exit 1`) left a 0-byte `report.txt` without `worker.finished`, yet `review.sh` exited `0` against it. Cause: direct stdout redirection to final artifacts, no failure logging, and no `worker.finished` guard. Effect: unattended failures either block retry or produce a verdict on empty output.
+
+3. **First repair.**
+   Add one handoff script (e.g., `run.sh`) that runs `dispatch.sh`, verifies `worker.finished`, immediately invokes `review.sh` with the assigned reviewer command, and logs a terminal failure event if either stage exits non-zero.
+
+4. **Completion check.**
+   Run the handoff script on fresh `<scratch>` run directories: (a) with the [README.md](<workspace>/README.md#L8-L9) stand-ins, expect exit `0`, `verdict.txt` written automatically, and `review.started` immediately after `worker.finished`; (b) with a failing worker (`sh -c 'exit 1'`), expect non-zero exit, failure logged in `events`, and no `review.started` or `verdict.txt`.
+
+5. **Unknowns.**
+   External host automation outside this checkout, plus the real worker/reviewer commands, runtimes, credentials, and `"changes requested"` revision flow, are not in the repository.

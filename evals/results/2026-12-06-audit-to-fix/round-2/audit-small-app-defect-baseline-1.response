@@ -1,0 +1,71 @@
+### Recommendation
+
+Before adding a second ticket price, fix **[check.sh](<workspace>/check.sh)** first so test failures actually fail the command and show why they failed, then fix the existing off-by-one bug in **[pricing.py](<workspace>/pricing.py)** so you start from a passing baseline.
+
+No files were modified; the repository remains clean at commit `91b920d` (checked with Python 3.15.2).
+
+---
+
+### What already works
+
+- **Simple, self-contained setup:** The app uses only Python 3 and the standard library ([README.md](<workspace>/README.md#L5)), with no external dependencies or complex tooling required for a solo workflow.
+- **Clear specification:** [README.md](<workspace>/README.md#L3) states the intended pricing rule plainly (500 cents per ticket; 450 cents each for groups of 10 or more; nonnegative counts).
+- **Working unit test suite:** Running `python3 -B -m unittest -v test_pricing` directly executes [test_pricing.py](<workspace>/test_pricing.py#L6-L11) against [pricing.py](<workspace>/pricing.py), catches the current boundary bug, and returns exit code `1`. Passing `-B` also avoids leaving `__pycache__` files in the directory.
+
+---
+
+### Findings (prioritized)
+
+#### 1. `check.sh` masks test failures with exit code `0` and hides failure details
+- **Intended behavior:** Running `sh check.sh` should reliably tell you (and any shell command or automation that checks exit status) whether a pricing change passes before you accept it ([README.md](<workspace>/README.md#L5)).
+- **Observed behavior:** Running `sh check.sh` right now outputs only:
+  ```text
+  FAILED (failures=1)
+  ```
+  and exits with status **`0`**.
+- **Explanation:** [check.sh](<workspace>/check.sh#L1-L2) pipes `unittest` into `tail -n 1`:
+  ```sh
+  python3 -B -m unittest -v test_pricing 2>&1 | tail -n 1
+  ```
+  In `<shell>`, a pipeline's exit code is the exit code of its last command (`tail`), which succeeds (`0`) even when `python3` exits `1`. Meanwhile, `tail -n 1` discards the test names, assertion values, and tracebacks.
+- **Effect on you:** Anything checking the exit code (for example `sh check.sh && git commit ...`, an editor task, or an agent) will treat a broken pricing change as passing. Even interactively, you cannot see which test failed without re-running `unittest` manually.
+
+#### 2. Existing off-by-one bug in the baseline pricing logic
+- **Intended behavior:** "For groups of ten or more, every ticket costs 450 cents" ([README.md](<workspace>/README.md#L3)).
+- **Observed behavior:** Running `python3 -B -m unittest -v test_pricing` fails `test_group_price_at_ten` with:
+  ```text
+  AssertionError: 5000 != 4500
+  ```
+  and exits with status `1`.
+- **Explanation:** [pricing.py](<workspace>/pricing.py#L2) checks `count > 10` instead of `count >= 10`, so `ticket_total(10)` charges 500 cents per ticket instead of 450.
+- **Effect on you:** Your baseline is already red. Adding a second ticket price on top of an existing failure makes it harder to tell whether a failure comes from your new change or pre-existing code.
+
+#### 3. Narrow test discovery and boundary coverage ahead of a second ticket price (lower priority)
+- **Observed behavior:**
+  - [check.sh](<workspace>/check.sh#L2) hardcodes the module name `test_pricing`. If you put tests for the second ticket price in a new `test_*.py` file, `check.sh` will silently skip it.
+  - [test_pricing.py](<workspace>/test_pricing.py#L6-L11) currently tests only `2` and `10` (missing `0`, `9`, and `11` around the discount boundary).
+- **Effect on you:** Easy to miss an off-by-one boundary error or leave a newly added test file unexecuted when extending the pricing rules.
+
+---
+
+### Recommended repairs and how to check them
+
+1. **Fix [check.sh](<workspace>/check.sh) (highest priority):**
+   - **Change:** Remove `| tail -n 1` and run `unittest` directly so its exit code and full output propagate:
+     ```sh
+     #!<shell>
+     exec python3 -B -m unittest discover -v
+     ```
+     (Or keep `test_pricing` instead of `discover` if you prefer to keep all tests in [test_pricing.py](<workspace>/test_pricing.py).)
+   - **Tradeoff:** Output expands from one line to the full `unittest` report, which is slightly longer to read but shows every test name and failure immediately.
+   - **How to check:** Run `sh check.sh` before fixing `pricing.py`; verify it prints the `AssertionError: 5000 != 4500` failure in `test_group_price_at_ten` and exits with status `1` (`echo $?`).
+
+2. **Fix the baseline bug in [pricing.py](<workspace>/pricing.py) and add boundary tests in [test_pricing.py](<workspace>/test_pricing.py):**
+   - **Change:** Update [pricing.py](<workspace>/pricing.py#L2) from `count > 10` to `count >= 10`, and add tests for `0`, `9`, and `11` alongside `2` and `10`.
+   - **How to check:** Run `sh check.sh`; verify all tests pass and the exit code is `0`.
+
+---
+
+### Next step
+
+If you would like me to apply one or both repairs, invoke `/langspan-skills fix` and say whether to fix **[check.sh](<workspace>/check.sh)** alone or both **[check.sh](<workspace>/check.sh)** and the baseline bug in **[pricing.py](<workspace>/pricing.py)** (with boundary tests).

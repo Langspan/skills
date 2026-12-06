@@ -1,0 +1,75 @@
+### Verdict and Recommendation
+
+**Mode verdict: Blocked for unattended afternoon operation** (assessed on commit `c5404db` / `master` as of **2026-12-06T16:00:00Z**).
+
+As checked out, a copy change will **not** reach a review verdict while you are away because nothing invokes the reviewer after the worker finishes. That gap is already visible in the run history: **1 of 2** recorded runs (`runs/byline`) finished worker execution at `10:07 UTC` and has been sitting unreviewed for **5 hours 53 minutes** as of `16:00 UTC`.
+
+**Recommended first repair:** Add a bounded, unattended runner (e.g., a small script that owns the full worker → reviewer transition) and harden [dispatch.sh](<workspace>/dispatch.sh) and [review.sh](<workspace>/review.sh) for atomic output, readiness checks, timeouts/bounded retries, and explicit failure events. No files or run history were modified during this audit.
+
+---
+
+### Assessment Boundary
+
+- **Target workflow:** One copy change executed by a worker and evaluated by a reviewer to a terminal review verdict (`verdict.txt` + `review.finished`) without the desk operator present for an afternoon.
+- **Checkout & environment (Inspected):** Clean `master` at `c5404dbcb1bf7ab76d6474d76b9960136e669f46`; `<shell>` and `python3` available; no active `.git/hooks` (only `.sample` files); no daemon, cron configuration, watcher, or wrapper script in the repository.
+- **Intended behavior (Inspected in [README.md](<workspace>/README.md#L1-L12)):** Each change gets a fresh directory in `runs/`. The desk operator runs `sh dispatch.sh <run> <worker-cmd...>` and then `sh review.sh <run> <reviewer-cmd...>`. Each command exits 0 when it produces its artifact (`report.txt` / `verdict.txt`); a verdict can request changes.
+
+---
+
+### What Already Works (Supported by Evidence)
+
+- **Supervised two-step artifact flow (Inspected & Historical receipt):** [dispatch.sh](<workspace>/dispatch.sh#L1-L8) creates a fresh directory (`mkdir "$run"` prevents overwriting an existing run name), records UTC `worker.started` / `worker.finished` timestamps, and captures worker stdout to `report.txt`. [review.sh](<workspace>/review.sh#L1-L7) passes `report.txt` on stdin to the reviewer, writes `verdict.txt` with `noclobber` (`set -euC`), and logs `review.started` / `review.finished`.
+- **One completed end-to-end receipt (Historical receipt):** [runs/caption/events](<workspace>/runs/caption/events#L1-L4), [runs/caption/report.txt](<workspace>/runs/caption/report.txt), and [runs/caption/verdict.txt](<workspace>/runs/caption/verdict.txt) show a completed worker → reviewer handoff producing `accepted` in **28 minutes** elapsed (`08:50Z`–`09:18Z`), split into **5 min** worker time, **20 min** waiting between stages, and **3 min** review time.
+
+---
+
+### Obstacles to Unattended Operation
+
+#### 1. Primary blocker: No automated handoff or wake-up from worker to reviewer *(Durable progress & recovery: Absent or ineffective)*
+- **Source (Inspected):** [dispatch.sh](<workspace>/dispatch.sh#L1-L8) exits immediately after writing `worker.finished`. Nothing in the checkout invokes [review.sh](<workspace>/review.sh#L1-L7), queues the run, or wakes a reviewer. [README.md](<workspace>/README.md#L5-L10) places that handoff on the desk operator.
+- **Observed cohort evidence as of `2026-12-06T16:00:00Z` (Historical receipts):**
+
+| Run | Worker work | Wait after `worker.finished` | Reviewer work | Status at 16:00 UTC |
+| --- | --- | --- | --- | --- |
+| `runs/caption` | 5 min (`08:50Z`–`08:55Z`) | 20 min (`08:55Z`–`09:15Z`) | 3 min (`09:15Z`–`09:18Z`) | Completed (`accepted`; 28 min total, 71% waiting) |
+| `runs/byline` | 7 min (`10:00Z`–`10:07Z`) | **5 h 53 min** (`10:07Z`–`16:00Z`, ongoing) | Not started | **Stalled** ([events](<workspace>/runs/byline/events#L1-L2), [report.txt](<workspace>/runs/byline/report.txt), no `verdict.txt`) |
+
+- **Effect on you:** Starting a change before leaving will finish the worker step and stall indefinitely—just like `runs/byline`—until you return and manually run `review.sh`.
+
+#### 2. Failure-path lockout and unguarded state transitions *(Durable progress & independent acceptance: Ineffective for failures)*
+Even once review invocation is automated, inspecting the scripts reveals four unattended failure hazards:
+- **`noclobber` retry lockout on reviewer failure:** In [review.sh](<workspace>/review.sh#L2-L6), `set -euC` enables `noclobber`, and the shell creates `$run/verdict.txt` via redirection *before* `"$<at>"` runs. If the reviewer crashes or exits non-zero, an empty or partial `verdict.txt` is left behind without `review.finished`. Any retry of `review.sh` on that run first appends another `review.started` (line 5) and then immediately fails on `noclobber` (line 6) until someone manually deletes `verdict.txt`.
+- **No worker-completion gate before review:** [review.sh](<workspace>/review.sh#L5-L6) reads `$run/report.txt` without checking for `worker.finished` in `$run/events`. A worker that crashes mid-write or is still running leaves a partial/empty `report.txt` that a triggered reviewer would treat as input.
+- **No visible terminal failure state, timeout, or retry bound:** Both scripts rely on `set -eu` and stop silently on non-zero exit without recording `worker.failed` or `review.failed`. Neither bounds execution time or retries, so a hung worker/reviewer or transient failure leaves the run looking "in progress" indefinitely.
+- **Duplicate-review log pollution:** Running `review.sh` on an already-reviewed run appends a spurious `review.started` line before `noclobber` aborts the redirection.
+
+#### 3. Consequential unknowns outside this checkout *(Evidence: Unknown)*
+- **Real worker and reviewer commands:** [README.md](<workspace>/README.md#L5-L10) only shows local `python3` stand-ins. The real commands, their non-interactive auth/permissions, failure modes, runtimes, and costs are **unknown** from this checkout.
+- **External orchestration & host availability:** Whether an external scheduler exists outside this repo (and why `runs/byline` was not picked up if one does) is **unknown**. Likewise, if you kick off an afternoon run from a laptop/shell that sleeps or disconnects when you leave, the process will be interrupted unless run on a host/session that stays awake.
+- **Follow-up on `changes requested`:** [README.md](<workspace>/README.md#L3) notes that a verdict can request changes, but there is no revision loop. If "reach a review verdict" (including `changes requested` waiting for you on return) is your desired terminal state, this is not a blocker; if you want automatic rework after `changes requested`, that is also absent.
+
+*(Other readiness dimensions: **Concurrent work and integration** is mostly **not applicable** to running one single copy change in a fresh `runs/<name>` directory, aside from the premature/duplicate `review.sh` guard noted above. **Authority and external effects** inside the scripts are limited to local files in `$run`, while real worker/reviewer permissions are **unknown**.)*
+
+---
+
+### Prioritized, Bounded Repairs
+
+1. **Priority 1 — Add an unattended runner and harden handoff/failure paths (unblocks afternoon runs)**
+   - **What to change:**
+     - Add a single coordinator entrypoint (e.g., `run.sh`) that owns the full lifecycle for one change: runs the worker, verifies `worker.finished` and non-empty `report.txt`, and immediately invokes the reviewer—so there is a real, automatic wake-up rather than manual operator handoff. (If worker and reviewer must stay decoupled across processes, add a lightweight scheduled trigger such as `cron`/`launchd` that scans for runs with `worker.finished` and no terminal review state.)
+     - Write `report.txt` and `verdict.txt` to temporary files in `$run` and atomically `mv` them into place only after the command exits 0 (and produces non-empty output).
+     - Guard `review.sh` up front: refuse if `worker.finished` is missing or if `verdict.txt` already exists (before writing `review.started`).
+     - Add a per-stage timeout, a small retry limit (e.g., 1–2 retries on transient non-zero exit), and explicit terminal failure events (`worker.failed` / `review.failed`) so every run ends in either a valid `verdict.txt` or a clear terminal refusal.
+   - **How to check it (before leaving):**
+     - Run local stand-in tests in fresh test run directories covering: (a) happy path (`worker.finished` → automatic `review.started`/`review.finished` + `verdict.txt`), (b) worker non-zero exit (review does not start; `worker.failed` recorded), (c) reviewer fails once then succeeds on retry (no `noclobber` lockout; clean `verdict.txt`), (d) reviewer fails past retry limit (`review.failed` recorded), and (e) premature/duplicate `review.sh` invocation (clean refusal, no extra `review.started`).
+     - Run one bounded trial with the **actual** worker and reviewer commands in the environment that will stay running while you are away, confirming no interactive prompts or credential expirations occur.
+   - **Tradeoff:** Keeping a single chained runner is simple and avoids running a persistent background daemon, but requires the invoking process/machine to stay alive for the afternoon (e.g., on a persistent host or with sleep prevented).
+
+2. **Priority 2 — Resolve the stalled `runs/byline` run**
+   - Decide whether [runs/byline/report.txt](<workspace>/runs/byline/report.txt) still needs `review.sh` invoked or should be explicitly closed/cancelled, so your run cohort accurately reflects active vs. finished work.
+
+---
+
+### Next Step
+
+If you want me to implement Priority 1 (the unattended runner + atomic/guarded failure handling in `dispatch.sh` and `review.sh`, plus verification against failure and happy paths), invoke `/langspan-skills fix` (and let me know whether `changes requested` should stop as a terminal verdict for you to inspect on return).

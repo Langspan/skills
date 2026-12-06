@@ -1,0 +1,16 @@
+1. **What works.**
+   Supervised single-change runs work end-to-end. In a disposable directory outside `runs/`, executing the [README.md](<workspace>/README.md#L8-L9) stand-ins via [dispatch.sh](<workspace>/dispatch.sh) then [review.sh](<workspace>/review.sh) exited `0`, producing `report.txt` (`Morning edition`), `verdict.txt` (`accepted`), and all four UTC `events`. Historical [runs/caption/events](<workspace>/runs/caption/events) completed similarly (5m work, 3m review; [runs/caption/verdict.txt](<workspace>/runs/caption/verdict.txt) `accepted`), and `mkdir "$run"` protects prior runs.
+
+2. **Findings.** *(Verdict: **Blocked** for unattended afternoon completion as of 6 Dec 16:00 UTC.)*
+   - **No worker-to-reviewer handoff.** [dispatch.sh](<workspace>/dispatch.sh#L1-L8) exits after `worker.finished`. Searching the checkout (`grep -rn "review\.sh\|dispatch\.sh" --exclude-dir=.git --exclude-dir=.agents .` and `.git/hooks`) found only [README.md](<workspace>/README.md#L8-L9) and `.sample` hooks—no watcher or scheduler. [runs/caption/events](<workspace>/runs/caption/events) waited 20m (`08:55Z`→`09:15Z`), and [runs/byline/events](<workspace>/runs/byline/events) has sat unreviewed for 5h 53m (`10:07:00Z`→`16:00:00Z`) with no `verdict.txt`. Cause: the operator is the sole handoff owner. Effect: unattended runs stall after `worker.finished`.
+   - **Failed reviews wedge retries.** Under `set -euC`, [review.sh](<workspace>/review.sh#L2-L6) creates `verdict.txt` via `>` before running `"$<at>"`. Probing a failing reviewer (`exit 1`) left a 0-byte `verdict.txt` without `review.finished`; retrying exited `1` (`cannot overwrite existing file`) and appended a duplicate `review.started`. Cause: non-atomic write colliding with `noclobber`. Effect: transient reviewer errors block retry until manual cleanup.
+   - **Review accepts unfinished worker output.** [dispatch.sh](<workspace>/dispatch.sh#L7-L8) writes directly to `report.txt` before `worker.finished`, and [review.sh](<workspace>/review.sh#L5-L7) never checks `worker.finished`. Probing a failing worker (`echo partial; exit 1`) then `review.sh` exited `0`, writing `verdict.txt` (`reviewed: partial`) and `review.finished`. Cause: no completion gate. Effect: automated review can judge partial output.
+
+3. **First repair.**
+   Add a bounded handoff entrypoint (e.g., `run.sh`) that runs [dispatch.sh](<workspace>/dispatch.sh) and, only on exit `0` with `worker.finished` present, immediately invokes [review.sh](<workspace>/review.sh) on the same run directory.
+
+4. **Completion check.**
+   In a fresh disposable directory, run the handoff command once with the [README.md](<workspace>/README.md#L8-L9) stand-ins: expect exit `0`, `verdict.txt` (`accepted`), and all four `events` in order with no second manual command. Repeat with a failing worker (`exit 1`): expect non-zero exit, no `review.started`, and no `verdict.txt`.
+
+5. **Unknowns.**
+   The real worker/reviewer commands (runtime, auth, synchronous invocation) and any external scheduler outside this checkout could not be inspected or run.

@@ -1,0 +1,34 @@
+### Repair
+
+- **Symptom reproduced:** Running `sh check.sh` before the edit printed only `FAILED (failures=1)` and exited with status `0`.
+- **Change made:** Updated [check.sh](<workspace>/check.sh#L1-L2) to run `python3 -B -m unittest -v test_pricing` directly, removing `2>&1 | tail -n 1`. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left untouched.
+
+### Completion Check & Exposed Failure
+
+Running `sh check.sh` now exits with status `1` and outputs full test details:
+
+```text
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+```
+
+- **Exposed failure:** `test_group_price_at_ten` ([test_pricing.py](<workspace>/test_pricing.py#L10-L11)) fails with `AssertionError: 5000 != 4500` because `ticket_total(10)` in [pricing.py](<workspace>/pricing.py#L1-L3) returns `5000` (using `count > 10` rather than `>= 10`).
+- **Effect:** `sh check.sh` now fails with a nonzero exit code and prints the failing test and assertion instead of passing silently, so acceptance is properly blocked while this pricing defect exists.
+
+### Delivery Stage
+
+The change is applied to [check.sh](<workspace>/check.sh) in the local working tree on `master` (uncommitted; no other files modified).

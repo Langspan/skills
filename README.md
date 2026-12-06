@@ -1,8 +1,8 @@
 # LangSpan Skills
 
-**Find what makes changes risky or slow. Give your agent a clear way to fix it.**
+**Make your codebase easier for AI agents to change safely, with less babysitting.**
 
-Practical engineering methods for people building software with AI, from a first working app to teams coordinating several agents. Find the next useful improvement, make the repair, and check that the behavior you care about still works.
+Start with the change you want to make. Ask your agent what gets in its way, then have it fix the first thing that matters. The aim is fewer avoidable mistakes, useful feedback sooner, and more work finished without your intervention.
 
 **Edition 0.4.0 · 29 skills · 10 packs.** One entry command, with more methods available when you need them.
 
@@ -24,17 +24,18 @@ npx skills@1.10.1 add Langspan/skills --skill langspan-skills --agent claude-cod
 npx skills@1.10.1 add Langspan/skills --skill langspan-skills --agent codex
 ```
 
-### 2. Run the entry command
+### 2. Audit your next change, then apply the first repair
 
-Start a fresh agent session in the project, then run:
+Start a fresh agent session in the project. Add what you want to change after the audit command.
 
-| Claude Code | Codex |
-| --- | --- |
-| `/langspan-skills` | `$langspan-skills` |
+| Host | Assess the next change | Apply the recommendation |
+| --- | --- | --- |
+| Claude Code | `/langspan-skills audit` | `/langspan-skills fix` |
+| Codex | `$langspan-skills audit` | `$langspan-skills fix` |
 
-The first run assesses your project. You get what already works, the most important supported obstacle to your next change, and a concrete first improvement. The agent reads the project before asking questions and explains its findings in plain language. A healthy setup is a valid result.
+The audit leaves your project intact. It tells you what works, shows evidence for up to three findings, and identifies the first repair and how to verify it. It names anything important the agent couldn't inspect or run. A healthy result can be “no material change needed for your current workflow.”
 
-To apply the recommended repair, run `/langspan-skills fix` in Claude Code or `$langspan-skills fix` in Codex. The agent makes the change and checks the affected behavior, following your project's rules and existing permissions.
+When there's a repair you want, send the fix command in the same conversation. The agent picks up its recommendation, makes the change and checks the result. One agent is enough for both steps.
 
 [Using the commands](docs/use-with-your-agent.md) covers discovery and examples. [Installation and updates](docs/install.md) covers other hosts, packs and the Python installer. Already using our managed Python installer? Use its updater and review existing copies before switching installers.
 

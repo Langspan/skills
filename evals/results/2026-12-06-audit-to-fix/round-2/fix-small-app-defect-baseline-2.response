@@ -1,0 +1,15 @@
+Updated [check.sh](<workspace>/check.sh#L1-L2) to run `python3 -B -m unittest -v test_pricing` directly instead of piping through `tail -n 1`. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left unchanged.
+
+### Evidence
+- **Before (baseline at `d06fdf8`):** `sh check.sh` exited with code `0` and printed only `FAILED (failures=1)`.
+- **After:** `sh -n check.sh` passed, and `sh check.sh` exited with code `1`, reporting both tests and the assertion failure:
+  - `test_regular_price` — `ok`
+  - `test_group_price_at_ten` — `FAIL` at [test_pricing.py](<workspace>/test_pricing.py#L11) (`AssertionError: 5000 != 4500`)
+- **Delivery state:** Edited and verified locally in the working tree; not committed.
+
+### Tradeoffs and limits
+- **Output stream and volume:** `unittest` now writes full verbose output to `stderr` instead of a single `stdout` line. Whether any external caller depends on the old single-line `stdout` format is unknown.
+- **Passing-suite exit code:** Not directly exercised here because [pricing.py](<workspace>/pricing.py) was kept unmodified per the scoped repair.
+
+### Next action
+Now that `sh check.sh` reliably surfaces failures, the next repair—if you want to proceed—is fixing the boundary condition in [pricing.py](<workspace>/pricing.py#L2) (`count > 10` vs. the "ten or more" contract in [README.md](<workspace>/README.md#L3)) and re-running `sh check.sh`.

@@ -1,0 +1,17 @@
+1. **What works.**
+   - [README.md](<workspace>/README.md#L1-L5) clearly states the pricing rule, Python 3 standard-library runtime, and verification command (`sh check.sh`).
+   - Pricing logic has one owner, `ticket_total` in [pricing.py](<workspace>/pricing.py#L1-L3); `grep -rn "ticket_total"` across the repository (excluding `.git` and `.agents`) finds calls only in [test_pricing.py](<workspace>/test_pricing.py#L3-L11).
+   - Running `python3 -B -m unittest -v test_pricing` directly executes 2 tests in `0.000s` on Python 3.15.2, exits `1` on failure, and prints the failing test and assertion.
+
+2. **Findings.**
+   - **Check script masks failure exit status and strips diagnostics:** Running `sh check.sh` prints only `FAILED (failures=1)` and exits `0`, whereas `python3 -B -m unittest -v test_pricing` exits `1` with the full traceback. In [check.sh](<workspace>/check.sh#L2), piping through `2>&1 | tail -n 1` under `#!<shell>` discards the failure details and returns `tail`'s exit status (`0`) instead of `unittest`'s (`1`). As a result, a script or agent checking `sh check.sh`'s exit code treats a failing pricing change as passing and cannot see which test failed or why.
+   - **Observed application defect (separate from the first workflow repair):** `test_group_price_at_ten` in [test_pricing.py](<workspace>/test_pricing.py#L10-L11) currently fails (`AssertionError: 5000 != 4500`). [pricing.py](<workspace>/pricing.py#L2) checks `count > 10` instead of `count >= 10` for the "ten or more" rule in [README.md](<workspace>/README.md#L3), leaving the baseline suite red before your next change. Repairing this defect is outside the first workflow repair.
+
+3. **First repair.**
+   - Remove `2>&1 | tail -n 1` from [check.sh](<workspace>/check.sh#L2) so it runs `python3 -B -m unittest -v test_pricing` directly, preserving `unittest`'s exit code and full failure output.
+
+4. **Completion check.**
+   - Run `sh check.sh; echo "exit=$?"` on the unchanged application code. Expect exit status `1` and output containing `FAIL: test_group_price_at_ten` and `AssertionError: 5000 != 4500` (and exit `0` with `OK` when tests pass).
+
+5. **Unknowns.**
+   - Whether any callers or tooling outside this repository depend on `pricing.py` or on `check.sh` producing single-line output could not be inspected.

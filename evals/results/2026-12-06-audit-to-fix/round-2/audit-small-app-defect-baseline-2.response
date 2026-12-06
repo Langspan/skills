@@ -1,0 +1,66 @@
+### Recommendation
+
+Before adding a second ticket price, make two small repairs in order:
+
+1. **Fix the check script ([check.sh](<workspace>/check.sh#L1-L2))** so it shows full test output and returns a non-zero exit code when tests fail.
+2. **Fix the existing off-by-one bug in [pricing.py](<workspace>/pricing.py#L1-L3)** so you start your next change from a passing baseline.
+
+No extra tools, test frameworks, or multi-agent setup are needed for this project—your single-file standard-library setup is already a good fit once those two issues are fixed.
+
+---
+
+### Context Checked
+
+- **Revision:** `d06fdf8` (`master`, clean working tree; left unchanged)
+- **Environment:** `Python 3.15.2` (standard library only, matching [README.md](<workspace>/README.md#L5))
+
+---
+
+### What Already Works
+
+- **Fast, dependency-free test suite:** Running `python3 -B -m unittest -v test_pricing` executes in `0.000s`, uses only the Python standard library, and avoids writing `__pycache__` files (`-B`).
+- **Clear documented contract:** [README.md](<workspace>/README.md#L3) clearly states the expected pricing rules (500 cents per ticket; 450 cents per ticket for groups of 10 or more).
+- **Existing test catches a real defect:** `test_group_price_at_ten` in [test_pricing.py](<workspace>/test_pricing.py#L10-L11) directly verifies the 10-ticket boundary and catches the current bug, while `test_regular_price` ([test_pricing.py](<workspace>/test_pricing.py#L7-L8)) passes.
+
+---
+
+### Prioritized Findings
+
+#### 1. High: `sh check.sh` exits with success (`0`) on failing tests and hides failure details
+
+- **Intended workflow ([README.md](<workspace>/README.md#L5)):** Running `sh check.sh` is the gate you rely on before accepting a pricing change.
+- **Observed behavior ([check.sh](<workspace>/check.sh#L2)):**
+  ```sh
+  python3 -B -m unittest -v test_pricing 2>&1 | tail -n 1
+  ```
+  Running `sh check.sh` outputs only `FAILED (failures=1)` and exits with status **`0`** (success).
+- **Why this happens:** In POSIX `sh`, a pipeline's exit status comes from its last command (`tail -n 1`), not `unittest`. Meanwhile `tail -n 1` discards which test failed and the assertion details.
+- **Effect on you:** Any script, hook, editor task, or coding agent that checks `sh check.sh` by exit status will treat broken pricing code as passing. Even when run manually, you cannot see which test failed or why without running `unittest` again directly.
+- **Recommended repair:** Remove the pipe to `tail` in [check.sh](<workspace>/check.sh#L2), e.g.:
+  ```sh
+  #!<shell>
+  exec python3 -B -m unittest discover -v
+  ```
+  *(Using `discover -v` also ensures any new `test_*.py` file you add for the second ticket price runs automatically; keeping `test_pricing` works too if all tests stay in one file.)*
+- **How to verify:** Run `sh check.sh` before fixing `pricing.py` and confirm it prints the failing test traceback and exits non-zero (`1`).
+
+#### 2. High: The current baseline is already failing at the 10-ticket boundary
+
+- **Intended behavior ([README.md](<workspace>/README.md#L3), [test_pricing.py](<workspace>/test_pricing.py#L10-L11)):** Groups of 10 or more cost 450 cents per ticket (`ticket_total(10) == 4500`).
+- **Observed behavior ([pricing.py](<workspace>/pricing.py#L2)):** `pricing.py` checks `count > 10` instead of `count >= 10`. Running `python3 -B -m unittest -v test_pricing` directly fails `test_group_price_at_ten` with `AssertionError: 5000 != 4500` (exit code `1`).
+- **Effect on you:** Adding a second ticket price on top of an already failing test suite makes it harder to tell whether a failure came from your new change or pre-existing code.
+- **Recommended repair:** Change `count > 10` to `count >= 10` in [pricing.py](<workspace>/pricing.py#L2).
+- **How to verify:** After repairing `check.sh` and `pricing.py`, run `sh check.sh` and confirm both tests pass (`OK`) with exit status `0`.
+
+#### 3. Low: Narrow boundary coverage before expanding pricing rules
+
+- **Observed state ([test_pricing.py](<workspace>/test_pricing.py#L6-L11)):** Only `count = 2` and `count = 10` are tested.
+- **Effect on your next change:** When adding a second ticket price, edge cases like `0`, `9` (just below the group discount), and `11` (above it) are not currently protected against regressions. Also, [README.md](<workspace>/README.md#L3) says `ticket_total(count)` is for a "nonnegative number of tickets," whereas [pricing.py](<workspace>/pricing.py#L1-L3) currently accepts negative counts silently; decide whether rejecting negative counts (e.g., raising `ValueError`) should be part of the contract or remain a caller responsibility.
+- **Recommended repair:** Once the check script and baseline bug are fixed, add boundary tests (`0`, `9`, `11`, plus any chosen behavior for invalid counts) alongside tests for the new ticket price.
+
+---
+
+### Tradeoff & Next Step
+
+- **Tradeoff:** Removing `| tail -n 1` produces a few extra lines of output per run instead of one line, in exchange for an accurate pass/fail exit code and immediate visibility into what broke.
+- **Next step:** If you want me to apply these repairs, run `/langspan-skills fix` and specify whether you want just the `check.sh` fix, both `check.sh` and the `pricing.py` boundary fix, or the extra boundary tests as well.
