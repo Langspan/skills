@@ -46,7 +46,9 @@ Main and candidate `3a4cd76` each ran twice per case. All 16 attempts were corre
 | Small-app fix | 2, 1 | 0, 0 | 165, 180 | 184, 159 |
 | Broken handoff | 5, 6 | 0, 0 | 1,467, 1,293 | 325, 327 |
 
-The grader marked the requested response format partially met on both main pricing audits and on one candidate pricing fix.
+In round 2, the grader marked the requested response format “Partly met” on both main pricing audits, one candidate pricing fix and all four handoff audits (two per arm).
+
+Across both rounds, neither arm fully met the handoff checks for a timestamped queue transition, visibility of all review states, and verification that historical reports and verdicts survive a new run.
 
 The evaluated candidate was `3a4cd76`, which omitted the 250 ms timeout example. The example was restored after round 2. The restored version was not re-evaluated.
 
