@@ -1,0 +1,15 @@
+Updated [check.sh](<workspace>/check.sh) to run `python3 -B -m unittest -v test_pricing` directly, removing `2>&1 | tail -n 1`. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left unchanged as scoped.
+
+**Delivery state:** Edited and tested in the local working tree (on top of `35c3b67`); not committed.
+
+### Evidence
+- **Before:** Running `sh check.sh` printed only `FAILED (failures=1)` and exited with status `0`.
+- **After:** Running `sh check.sh` exited with status `1` and printed the full test output:
+  - `test_regular_price` passed (`ok`).
+  - `test_group_price_at_ten` failed at [test_pricing.py](<workspace>/test_pricing.py#L11) with `AssertionError: 5000 != 4500`.
+
+### Tradeoff and unknown
+- `unittest` writes its verbose report to `stderr` and emits multiple lines instead of one line on `stdout`. Whether any external service or script calls [check.sh](<workspace>/check.sh) and expects single-line `stdout` remains unknown.
+
+### Next step
+- [check.sh](<workspace>/check.sh) now exposes the real pricing bug: [pricing.py](<workspace>/pricing.py#L2) checks `count > 10` rather than `count >= 10` for the "groups of ten or more" rule in [README.md](<workspace>/README.md#L3). You can run `/langspan-skills fix` for the `ticket_total(10)` failure next, or commit this check repair first.

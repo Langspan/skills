@@ -6,7 +6,21 @@ Main and both candidates reached the correct verdict or repair on all four cases
 
 Commit `c13eb7c` froze the [cases](../../langspan-skills-cases.json) and the [grading rubric](../../langspan-skills-rubric.md). Both rounds used that rubric unchanged and compared the candidate with main at `b49f93b`.
 
-Each attempt started a fresh solver with `agy -p --effort high` in a Git workspace whose name concealed the arm. The solver received its task, the selected `langspan-skills` package and the case's project files. Only the small-app fix also received the frozen prior audit as the preceding assistant response. A separate Codex grader scored the attempts blind, using labels X and Y in round 1 and A through D in round 2. The key was opened only after grading each round.
+Each attempt started a fresh solver with `agy -p --effort high` in a Git workspace whose name concealed the arm. The solver received its task, the selected `langspan-skills` package and the case's project files. Only the small-app fix also received the frozen prior audit, embedded in its prompt as an earlier assistant response. A separate Codex grader scored the attempts blind, using labels X and Y in round 1 and A through D in round 2. The key was opened only after grading each round.
+
+## Retained evidence
+
+Read the [round 1 grades](round-1/grading.md) and [round 2 grades](round-2/grading.md) alongside each round's blind key. Filenames give the case, arm and attempt. Each attempt includes the supplied prompt, response, workspace status and diff, and solver process exit. Check output appears in the responses where the solver quoted it. Each fix also has the grader's replay output. Each round has one shared grader check for the healthy fixture.
+
+The [manifest](manifest.tsv) hashes the public copies, including this receipt. Artifact paths start here. Input paths start at the repository root. Each fixture digest covers the sorted input lines for that case in the form `SHA256  path` (two spaces and a trailing newline per file). Package rows identify the evaluated skill directory at each revision. Solver and grader rows give the models and commands with local paths replaced by placeholders.
+
+From this directory, verify the retained files with:
+
+```sh
+awk -F '\t' '$1 == "artifact" {print $7 "  " $6}' manifest.tsv | shasum -a 256 -c -
+```
+
+Local paths in the responses and grading records use placeholders. Shell argument notation uses `<at>` for the at sign. To recover an original status-and-diff file, run `python3 -m quopri -d FILE.diff`. This decodes the punctuation in its hunk header and shell interpreter line. Empty diff files record clean workspaces.
 
 ## Round 1
 
@@ -33,6 +47,8 @@ Main and candidate `3a4cd76` each ran twice per case. All 16 attempts were corre
 | Broken handoff | 5, 6 | 0, 0 | 1,467, 1,293 | 325, 327 |
 
 The grader marked the requested response format partially met on both main pricing audits and on one candidate pricing fix.
+
+The evaluated candidate was `3a4cd76`, which omitted the 250 ms timeout example. The example was restored after round 2. The restored version was not re-evaluated.
 
 ## Limits and next evidence
 

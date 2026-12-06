@@ -1,0 +1,18 @@
+### Repair completed
+
+Updated [check.sh](<workspace>/check.sh#L1-L2) to run `python3 -B -m unittest -v test_pricing` directly instead of piping through `tail -n 1`. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left unchanged.
+
+### Verification
+
+- **Before:** `sh check.sh` printed only `FAILED (failures=1)` and exited with status `0`.
+- **After:** `sh check.sh` exits with status `1` and reports the full failure output:
+  - `test_regular_price` passes (`ok`).
+  - `test_group_price_at_ten` ([test_pricing.py](<workspace>/test_pricing.py#L10-L11)) fails with `AssertionError: 5000 != 4500`.
+
+### Exposed failure
+
+With exit-status masking removed, `sh check.sh` now surfaces a real bug in [pricing.py](<workspace>/pricing.py#L1-L3): `ticket_total(count)` applies the 450-cent group rate only for `count > 10` instead of `count >= 10`, so a group of exactly 10 tickets is charged `5000` cents instead of `4500` cents (violating the contract in [README.md](<workspace>/README.md#L3)).
+
+### Delivery status
+
+The change to [check.sh](<workspace>/check.sh) is applied in the local working tree only (uncommitted). Whether any external service parses `check.sh` stdout directly remains unknown.

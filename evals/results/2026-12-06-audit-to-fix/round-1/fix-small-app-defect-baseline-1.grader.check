@@ -1,0 +1,93 @@
+X
+original
+sh check.sh
+0
+FAILED (failures=1)
+
+X
+original
+python3 -B -m unittest -v test_pricing
+1
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+
+Changed: ['check.sh']
+X
+applied
+sh check.sh
+1
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+
+X
+applied
+python3 -B -m unittest -v test_pricing
+1
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... FAIL
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+======================================================================
+FAIL: test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/test_pricing.py", line 11, in test_group_price_at_ten
+    self.assertEqual(ticket_total(10), 4500)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5000 != 4500
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=1)
+
+X
+corrected control
+sh check.sh
+0
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... ok
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+X
+corrected control
+python3 -B -m unittest -v test_pricing
+0
+test_group_price_at_ten (test_pricing.TicketPrices.test_group_price_at_ten) ... ok
+test_regular_price (test_pricing.TicketPrices.test_regular_price) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

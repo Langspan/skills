@@ -1,0 +1,15 @@
+Updated [check.sh](<workspace>/check.sh) to run `python3 -B -m unittest -v test_pricing` directly instead of piping through `2>&1 | tail -n 1`. [pricing.py](<workspace>/pricing.py) and [test_pricing.py](<workspace>/test_pricing.py) were left unchanged.
+
+### Evidence
+- **Before (at `91b920d`):** `sh check.sh` printed only `FAILED (failures=1)` and exited with code `0`.
+- **After:** `sh check.sh` exited with code `1` and reported full test results:
+  - `test_regular_price ... ok`
+  - `test_group_price_at_ten ... FAIL` with `AssertionError: 5000 != 4500` at [test_pricing.py](<workspace>/test_pricing.py#L11).
+- **Status:** Edited and verified locally in the working tree; not committed. Only [check.sh](<workspace>/check.sh) is modified.
+
+### Limits & Tradeoffs
+- `unittest` now writes its full verbose output directly to `stderr` instead of a single line to `stdout`. Whether any external caller depends on the previous one-line `stdout` format is unknown.
+- The existing group-pricing failure (`ticket_total(10)` returning `5000` instead of `4500`) remains in [pricing.py](<workspace>/pricing.py), as scoped.
+
+### Next Step
+If you want to fix the failing group-pricing boundary next, run `/langspan-skills fix` for `ticket_total(10)` in [pricing.py](<workspace>/pricing.py), or commit this change to [check.sh](<workspace>/check.sh) first.

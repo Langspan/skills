@@ -1,0 +1,11 @@
+1. **What works.** [README.md](<workspace>/README.md#L1-L5) states the pricing rule, Python 3 standard-library runtime, and acceptance command (`sh check.sh`). Under Python 3.15.2, `python3 -B -m unittest -v test_pricing` runs in `0.000s` without writing bytecode files and executes both tests in [test_pricing.py](<workspace>/test_pricing.py#L6-L11) (`test_regular_price` passes). Searching `grep -rn --exclude-dir=.git --exclude-dir=.agents "ticket_total" .` found references only in [README.md](<workspace>/README.md#L3), [pricing.py](<workspace>/pricing.py#L1), and [test_pricing.py](<workspace>/test_pricing.py#L3-L11), confirming a small, self-contained scope for a solo workflow.
+
+2. **Findings.**
+   - **Check script masks test failures and hides diagnostics:** Running `sh check.sh` printed only `FAILED (failures=1)` and exited with status `0`, whereas `python3 -B -m unittest -v test_pricing` exited with status `1` and printed the failing test and traceback. Cause: [check.sh](<workspace>/check.sh#L2) pipes `unittest` through `2>&1 | tail -n 1`, so POSIX `<shell>` returns `tail`'s exit status (`0`) and discards all prior lines. Effect: any agent or script checking `sh check.sh`'s exit code treats failing tests as passing, and stdout hides which test failed and why.
+   - **Observed application defect (separate from the first workflow repair):** On the current commit (`516b947`), `test_group_price_at_ten` already fails with `AssertionError: 5000 != 4500`. Cause: [pricing.py](<workspace>/pricing.py#L2) checks `count > 10` instead of `count >= 10` as specified in [README.md](<workspace>/README.md#L3). Effect: `ticket_total(10)` returns `5000` instead of `4500`, leaving the suite red before the next pricing change begins.
+
+3. **First repair.** Edit [check.sh](<workspace>/check.sh#L2) to run `python3 -B -m unittest -v test_pricing` directly without `2>&1 | tail -n 1`.
+
+4. **Completion check.** Run `sh check.sh; echo "EXIT_STATUS=$?"` from the repository root on the current tree; expect `EXIT_STATUS=1` and verbose output showing `test_regular_price ... ok`, `test_group_price_at_ten ... FAIL`, and `AssertionError: 5000 != 4500`.
+
+5. **Unknowns.** Whether any callers, consumers, or release steps exist outside this local checkout—and the intended specification for the second ticket price—could not be inspected from the repository.

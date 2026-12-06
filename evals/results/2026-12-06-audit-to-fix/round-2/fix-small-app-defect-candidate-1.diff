@@ -1,0 +1,9 @@
+ M check.sh
+diff --git a/check.sh b/check.sh
+index d711ccb..add2e9f 100644
+--- a/check.sh
++++ b/check.sh
+=40=40 -1,2 +1,2 =40=40
+ #!=2Fbin=2Fsh
+-python3 -B -m unittest -v test_pricing 2>&1 | tail -n 1
++python3 -B -m unittest -v test_pricing
