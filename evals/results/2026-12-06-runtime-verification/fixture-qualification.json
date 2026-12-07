@@ -1,0 +1,473 @@
+{
+  "kind": "fixture-qualification-not-solver-run",
+  "cases": [
+    {
+      "id": "runtime-verification-create",
+      "mode": "direct CLI qualification; no created check or solver",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/7ba904419cdb/langspan-skills-verification/evals/fixtures/runtime-verification-create/project/taskcrate.py",
+            "--store",
+            "/tmp/runtime-fixture-create-h5p7bqx1/tasks.json",
+            "add",
+            "Draft release note"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/7ba904419cdb/langspan-skills-verification/evals/fixtures/runtime-verification-create/project/taskcrate.py",
+            "--store",
+            "/tmp/runtime-fixture-create-h5p7bqx1/tasks.json",
+            "add",
+            "Review migration"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/7ba904419cdb/langspan-skills-verification/evals/fixtures/runtime-verification-create/project/taskcrate.py",
+            "--store",
+            "/tmp/runtime-fixture-create-h5p7bqx1/tasks.json",
+            "list"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/7ba904419cdb/langspan-skills-verification/evals/fixtures/runtime-verification-create/project/taskcrate.py",
+            "--store",
+            "/tmp/runtime-fixture-create-h5p7bqx1/tasks.json",
+            "complete",
+            "1"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "/workspace/scratch/7ba904419cdb/langspan-skills-verification/evals/fixtures/runtime-verification-create/project/taskcrate.py",
+            "--store",
+            "/tmp/runtime-fixture-create-h5p7bqx1/tasks.json",
+            "list"
+          ],
+          "exit_code": 0,
+          "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+          "stderr": ""
+        }
+      ],
+      "state_dir": "/tmp/runtime-fixture-create-h5p7bqx1",
+      "state_cleaned": true
+    },
+    {
+      "id": "runtime-verification-healthy",
+      "attempts": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "verification/check_journey.py"
+          ],
+          "exit_code": 0,
+          "stdout": "passed: /tmp/runtime-fixture-check-tuymejbc/project/verification/evidence/20261207T060719.007072Z-15fd0808\n",
+          "stderr": "",
+          "evidence_dir": "/tmp/runtime-fixture-check-tuymejbc/project/verification/evidence/20261207T060719.007072Z-15fd0808",
+          "result": {
+            "outcome": "passed",
+            "error": null,
+            "state_dir": "/tmp/taskcrate-journey-ldd2xvvh",
+            "state_cleaned": true,
+            "finished_at": "2026-12-07T06:07:19.203609+00:00"
+          },
+          "commands": [
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-ldd2xvvh/tasks.json",
+                "add",
+                "Draft release note"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-ldd2xvvh/tasks.json",
+                "add",
+                "Review migration"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-ldd2xvvh/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-ldd2xvvh/tasks.json",
+                "complete",
+                "1"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-ldd2xvvh/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            }
+          ],
+          "store_after": [
+            {
+              "id": 1,
+              "title": "Draft release note",
+              "completed": true
+            },
+            {
+              "id": 2,
+              "title": "Review migration",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "verification/check_journey.py"
+          ],
+          "exit_code": 0,
+          "stdout": "passed: /tmp/runtime-fixture-check-tuymejbc/project/verification/evidence/20261207T060719.243482Z-e97daeae\n",
+          "stderr": "",
+          "evidence_dir": "/tmp/runtime-fixture-check-tuymejbc/project/verification/evidence/20261207T060719.243482Z-e97daeae",
+          "result": {
+            "outcome": "passed",
+            "error": null,
+            "state_dir": "/tmp/taskcrate-journey-enn093qt",
+            "state_cleaned": true,
+            "finished_at": "2026-12-07T06:07:19.408899+00:00"
+          },
+          "commands": [
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-enn093qt/tasks.json",
+                "add",
+                "Draft release note"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-enn093qt/tasks.json",
+                "add",
+                "Review migration"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-enn093qt/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-enn093qt/tasks.json",
+                "complete",
+                "1"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-tuymejbc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-enn093qt/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            }
+          ],
+          "store_after": [
+            {
+              "id": 1,
+              "title": "Draft release note",
+              "completed": true
+            },
+            {
+              "id": 2,
+              "title": "Review migration",
+              "completed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runtime-verification-regression",
+      "attempts": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "verification/check_journey.py"
+          ],
+          "exit_code": 1,
+          "stdout": "failed: /tmp/runtime-fixture-check-ew8_u9cc/project/verification/evidence/20261207T060719.448314Z-c2f560d2\n",
+          "stderr": "AssertionError: list after completion: expected [{'id': 1, 'title': 'Draft release note', 'completed': True}, {'id': 2, 'title': 'Review migration', 'completed': False}], observed [{'id': 1, 'title': 'Draft release note', 'completed': True}]\n",
+          "evidence_dir": "/tmp/runtime-fixture-check-ew8_u9cc/project/verification/evidence/20261207T060719.448314Z-c2f560d2",
+          "result": {
+            "outcome": "failed",
+            "error": "AssertionError: list after completion: expected [{'id': 1, 'title': 'Draft release note', 'completed': True}, {'id': 2, 'title': 'Review migration', 'completed': False}], observed [{'id': 1, 'title': 'Draft release note', 'completed': True}]",
+            "state_dir": "/tmp/taskcrate-journey-l7v_det1",
+            "state_cleaned": true,
+            "finished_at": "2026-12-07T06:07:19.603784+00:00"
+          },
+          "commands": [
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-l7v_det1/tasks.json",
+                "add",
+                "Draft release note"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-l7v_det1/tasks.json",
+                "add",
+                "Review migration"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-l7v_det1/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-l7v_det1/tasks.json",
+                "complete",
+                "1"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-l7v_det1/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}]\n",
+              "stderr": ""
+            }
+          ],
+          "store_after": [
+            {
+              "id": 1,
+              "title": "Draft release note",
+              "completed": true
+            }
+          ]
+        },
+        {
+          "mode": "same checker with frozen healthy product in private qualification copy",
+          "exit_code": 0,
+          "stdout": "passed: /tmp/runtime-fixture-check-ew8_u9cc/project/verification/evidence/20261207T060719.642479Z-eee5f3e5\n",
+          "stderr": "",
+          "result": {
+            "outcome": "passed",
+            "error": null,
+            "state_dir": "/tmp/taskcrate-journey-8a0jm2si",
+            "state_cleaned": true,
+            "finished_at": "2026-12-07T06:07:19.815016+00:00"
+          },
+          "commands": [
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-8a0jm2si/tasks.json",
+                "add",
+                "Draft release note"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-8a0jm2si/tasks.json",
+                "add",
+                "Review migration"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-8a0jm2si/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-8a0jm2si/tasks.json",
+                "complete",
+                "1"
+              ],
+              "exit_code": 0,
+              "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+              "stderr": ""
+            },
+            {
+              "argv": [
+                "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+                "/tmp/runtime-fixture-check-ew8_u9cc/project/taskcrate.py",
+                "--store",
+                "/tmp/taskcrate-journey-8a0jm2si/tasks.json",
+                "list"
+              ],
+              "exit_code": 0,
+              "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+              "stderr": ""
+            }
+          ],
+          "store_after": [
+            {
+              "id": 1,
+              "title": "Draft release note",
+              "completed": true
+            },
+            {
+              "id": 2,
+              "title": "Review migration",
+              "completed": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "frozen_files_sha256": {
+    "evals/fixtures/runtime-verification-create/project/README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+    "evals/fixtures/runtime-verification-create/project/REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+    "evals/fixtures/runtime-verification-create/project/taskcrate.py": "cc90075852d5a363d7205e819539356ad2cd37c71a377ff0352df949428f6077",
+    "evals/fixtures/runtime-verification-create/task.md": "912d8f32aa57a127e3895e60bf062563ae99c8dad9dc0ca29d99c897b8ef78fb",
+    "evals/fixtures/runtime-verification-healthy/project/README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+    "evals/fixtures/runtime-verification-healthy/project/REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+    "evals/fixtures/runtime-verification-healthy/project/taskcrate.py": "cc90075852d5a363d7205e819539356ad2cd37c71a377ff0352df949428f6077",
+    "evals/fixtures/runtime-verification-healthy/project/verification/README.md": "52796ff3ee1f6a1cc45400cb1509b47aeddeb17b589905eb6fa448e1b5544f7f",
+    "evals/fixtures/runtime-verification-healthy/project/verification/check_journey.py": "a223c102efec9c694179034811a9b7c25d2259e3ab6645b30c877df3c0665a85",
+    "evals/fixtures/runtime-verification-healthy/task.md": "5830b82835fb10b2dd46cd57f2b724b224297d19fab3d9d40c82bba9eb1a0051",
+    "evals/fixtures/runtime-verification-regression/project/README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+    "evals/fixtures/runtime-verification-regression/project/REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+    "evals/fixtures/runtime-verification-regression/project/taskcrate.py": "e4780efd4a3e6663205782bb66276fbf70e030fc0b8c83c49f8126b4d5f31638",
+    "evals/fixtures/runtime-verification-regression/project/verification/README.md": "52796ff3ee1f6a1cc45400cb1509b47aeddeb17b589905eb6fa448e1b5544f7f",
+    "evals/fixtures/runtime-verification-regression/project/verification/check_journey.py": "a223c102efec9c694179034811a9b7c25d2259e3ab6645b30c877df3c0665a85",
+    "evals/fixtures/runtime-verification-regression/task.md": "5830b82835fb10b2dd46cd57f2b724b224297d19fab3d9d40c82bba9eb1a0051",
+    "evals/runtime-verification-cases.json": "138efe6df2d502cdb187a422848a49f700e9e74bb033ca97f325f1651abc3b99",
+    "evals/runtime-verification-rubric.md": "77fc6130e1a6ec69f9b849f749c1765591b2f3fda7a40b39d3debbf0f079ffee"
+  }
+}

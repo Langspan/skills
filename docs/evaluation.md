@@ -27,6 +27,10 @@ These are behavioral smoke checks. They do not cover every skill, demonstrate au
 
 The first candidate showed no overall improvement. After a revision targeting the observed failures, the second candidate reached the correct result with zero unnecessary items in all eight attempts on the same four cases. The [audit-to-fix receipt](../evals/results/2026-12-06-audit-to-fix/README.md) records both blind comparisons and their limits.
 
+### Project verification lifecycle scenarios
+
+The [verification cases](../evals/runtime-verification-cases.json) cover creating a missing CLI journey check, reusing a healthy check, and maintaining a correct check when the product regresses. Their [frozen rubric](../evals/runtime-verification-rubric.md) remains outside solver inputs. The [recorded results](../evals/results/2026-12-06-runtime-verification/README.md) include actual CLI evidence, cleanup observations, protected-file comparisons and independent good/bad controls. All three agents met their handling criteria; the deliberately broken product correctly remained failing. These are single-attempt behavioral observations, not a comparative efficacy or native-client discovery study.
+
 ### Multi-agent readiness scenarios
 
 [The readiness cases](../evals/multi-agent-readiness-cases.json) exercise a misleading green report, a small project that supports bounded supervised work without LangSpan, and an authorized repair to a coordination defect. Keep the [evaluator rubric](../evals/multi-agent-readiness-rubric.md) outside the solver's workspace. Freeze inputs and expectations before testing, retain unsuccessful attempts, and inspect actual changes and preserved acceptance in the repair case.

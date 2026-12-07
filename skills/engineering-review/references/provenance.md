@@ -8,6 +8,10 @@ This adaptation preserves the workflow and independently checkable acceptance, r
 
 The original [knowledge catalog](https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/catalog.md), [definitions](https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering-standard.md) and [source decisions](https://github.com/Langspan/LangSpan.dev/blob/9927ef9d7926189b4247cee6b4305367f3e82cea/docs/engineering/sources.md) provide the fuller rationale. The current body supplies the operative procedure without requiring those pages to execute it.
 
+## Project verification adaptation
+
+The [project verification method](runtime-verification.md) and its procedure scaffold additionally adapt Lauren Tan's pstack `create-verification-skill` and `maintain-verification-skill`, inspected at [backnotprop/pstack bbbb41f4](https://github.com/backnotprop/pstack/tree/bbbb41f4b3545c444bbe0ffb6d67b2129af06c76) on 6 December 2026. The method names the exact source files and changes. The [original MIT notice](pstack-license.txt) is retained in this installable package.
+
 ## Evidence status
 
 This is adapted guidance, not a demonstrated productivity gain. Structural validation or a routing case does not establish behavioral or outcome improvement. Evaluate it against representative tasks and an independent acceptance boundary before making an efficacy claim. Historical study outcomes apply only to their recorded task, host and budget.

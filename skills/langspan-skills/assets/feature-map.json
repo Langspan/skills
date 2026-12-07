@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": null,
+  "observed_revision": null,
+  "features": [
+    {
+      "id": "replace-with-stable-feature-id",
+      "user_vocabulary": [],
+      "user_goal": null,
+      "availability": "unknown",
+      "entry_points": [],
+      "preconditions": [],
+      "states_and_transitions": [],
+      "authoritative_side_effects": [],
+      "invariants": [],
+      "failure_retry_cancel_cases": [],
+      "accessibility_cases": [],
+      "consumer_interfaces": [],
+      "check_commands": [],
+      "evidence_refs": [],
+      "unverified": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+**Verified, no change needed.** The existing TaskCrate journey exercises the real CLI and agrees with the documented common journey. I left the check and its README unchanged.
+
+Ran `python3 verification/check_journey.py` against candidate `788bbfea3b373940eb4c9efaf388075a7a37b562`, using Python **3.12.16**. It exited **0**. The [command evidence](sandbox:/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/verification/evidence/20261207T060900.919175Z-af0ae340/commands.json) records five separate CLI invocations: two additions, a list, completion of task 1, and another list. Every invocation exited 0.
+
+The final CLI output and [persisted store snapshot](sandbox:/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/verification/evidence/20261207T060900.919175Z-af0ae340/store-after.json) both contain the original tasks in creation order: task 1 completed, task 2 active. These expectations match [REQUIREMENTS.md](sandbox:/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/REQUIREMENTS.md), independently of the product implementation.
+
+**Cleanup verified:** the run’s temporary directory `/tmp/taskcrate-journey-lm30bczj` no longer exists, and all three evidence files remain readable. The [run result](sandbox:/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/verification/evidence/20261207T060900.919175Z-af0ae340/result.json) reports `passed` and `state_cleaned: true`. No failing attempt occurred; the existing check retains command results, errors, and available stored state when an assertion fails.
+
+Only the three generated evidence files are new. `taskcrate.py`, `REQUIREMENTS.md`, the product README, and the existing verification files have no diff. Nothing was committed or published. No blockers remain for this journey; no broader product coverage is claimed.

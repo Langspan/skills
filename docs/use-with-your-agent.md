@@ -25,6 +25,24 @@ You can also name a symptom directly, such as `/langspan-skills fix Completed ta
 
 The entry preserves the project's rules and your existing authorization. A requested repair should stay within its scope, keep required checks, and reach the delivery boundary you authorized. An assessment does not authorize unrelated edits, a blanket rewrite, a deployment, or installing LangSpan. More agents are useful only when the work and environment support them.
 
+## Check the running product
+
+Use the same `fix` action when the missing piece is a way to check what a user actually does:
+
+```text
+/langspan-skills fix Create and run a reusable check for adding a task, then confirming it is still there after reopening the app.
+```
+
+Use `$langspan-skills` in Codex. The agent first looks for an existing check. If a new procedure is needed, it belongs in your project and uses its actual commands. It covers setup, the correct app instance, the user action, evidence and cleanup. The agent must run the procedure before calling it verified; a missing browser, credential or environment remains an explicit gap.
+
+To maintain it later:
+
+```text
+/langspan-skills fix Check whether our task-creation verification procedure still works. Update verification files if needed; leave product code unchanged.
+```
+
+The result may be a proven correction, no change needed, or a concrete blocker. If the product is broken, the agent preserves the failing check and reports the defect. It does not make the expectation match the bug. These requests do not schedule recurring work.
+
 ## If the command does not appear
 
 Check that the installer lists the entry for your host:

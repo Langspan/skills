@@ -50,6 +50,8 @@ Set the fixture state explicitly. Check separately that the deadline covers star
 
 For `fix`, establish the intended behavior and reproduce the symptom or use the cheapest observation that distinguishes plausible causes. Consult the relevant [engineering method](references/methods.md) when the repair needs deeper investigation.
 
+If the selected repair is a missing or stale way to check the running product, use the [project verification method](references/runtime-verification.md). Reuse the project's harness, create or repair a bounded procedure in that repository, and execute it through cleanup with retained evidence. During an audit, recommend that work without changing files. Verification maintenance must distinguish outdated instructions from an actual product regression.
+
 Repair the mechanism at its owner. Apply Lauren Tan's principles where a safer interface or enforceable boundary prevents the observed mistake. Preserve useful comments, legitimate timers and existing structure unless the evidence implicates them. Recommend parallel agents only for work that benefits from parallelism and has review capacity.
 
 Run the completion check and preserve independent acceptance and required gates. Exercise relevant failure paths. If the repair exposes a real failure, report the failing check and its effect.

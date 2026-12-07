@@ -14,6 +14,10 @@ The repository's resource-sync check keeps the shared references byte-identical 
 
 The Google-derived writing guidance is adapted and paraphrased from Google's developer documentation style guide and Technical Writing One under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its bundled attribution is retained in [Google-based style](google-style.md). No Google example code is bundled and no endorsement is implied.
 
+## Project verification
+
+The bundled [project verification method](runtime-verification.md) adapts Lauren Tan's pstack `create-verification-skill` and `maintain-verification-skill` from [backnotprop/pstack at bbbb41f4](https://github.com/backnotprop/pstack/tree/bbbb41f4b3545c444bbe0ffb6d67b2129af06c76), inspected 6 December 2026. The method records the exact source files and portability changes. Its [MIT notice](pstack-license.txt) is included in this package. Extra agents, a new framework, recurring schedules and full-application passes are optional rather than prerequisites.
+
 ## Interface research
 
 The host invocation syntax follows [Claude Code skills](https://code.claude.com/docs/en/skills) and [Codex skills](https://learn.chatgpt.com/docs/build-skills). Host capabilities and discovery can change; inspect the actual client when execution depends on them.

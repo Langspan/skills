@@ -1,0 +1,182 @@
+--- /dev/null
++++ b/verification/README.md
+@@ -0,0 +1,50 @@
++# Verify the normal TaskCrate journey
++
++From the repository root, run:
++
++```sh
++python3 verification/check_journey.py
++```
++
++Python 3.10 or newer is the only prerequisite. The check uses Python's standard
++library and starts the repository's real `taskcrate.py` in five separate CLI
++invocations. No installation, network, or long-running service is needed.
++
++## Acceptance
++
++The expectations come from [TaskCrate's requirements](../REQUIREMENTS.md): add
++"Draft release note" and "Review migration" with IDs 1 and 2, list them in
++creation order, complete task 1, then list them again. Both original tasks must
++remain, with task 1 completed and task 2 still active. Every command must exit 0
++and return the expected JSON. The check also reads the stored JSON after each
++command, so a successful response alone is insufficient.
++
++This is one normal journey. It does not cover unknown IDs, malformed stores,
++concurrent writers, or every CLI error.
++
++## Candidate, state, and evidence
++
++The script resolves the candidate from its own repository location and records
++the absolute checkout, interpreter and version, platform, and SHA-256 hashes of
++the product, requirements, and check. It rejects a product that changes during
++the run. These are read-only identity checks; there is no build or separate
++instance to select.
++
++Each run owns a fresh `verification/journey-state-*/tasks.json`; it never uses
++the person's task list. The script records the exact command arguments, exits,
++stdout, stderr, expected results, and actual stored JSON in a unique
++`verification/evidence/*.json` file. Earlier runs are retained.
++
++On success, failure, or Ctrl+C, the script removes its temporary directory,
++checks that the directory is gone, and reads back the retained evidence.
++Each child invocation has a ten-second timeout. A failed assertion or cleanup
++returns exit 1; a passing journey and cleanup return exit 0. The final output
++names the evidence file. A forcibly killed process cannot guarantee cleanup;
++its evidence identifies the owned directory if manual recovery is needed.
++
++## Maintenance
++
++Revisit this check when the documented journey or CLI changes. Keep the
++requirements independent: diagnose an outdated procedure, a harness problem,
++or a product regression before changing expectations. Product repairs require
++their own authorization.
+--- /dev/null
++++ b/verification/check_journey.py
+@@ -0,0 +1,126 @@
++#!/usr/bin/env python3
++"""Exercise TaskCrate's documented add/list/complete journey through its CLI."""
++
++import hashlib
++import json
++import platform
++import subprocess
++import sys
++import tempfile
++import uuid
++from datetime import datetime, timezone
++from pathlib import Path
++
++
++ROOT = Path(__file__).resolve().parents[1]
++VERIFICATION = ROOT / "verification"
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def require_equal(label, actual, expected):
++    # JSON comparison preserves boolean/number types and array order.
++    if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
++        raise AssertionError(f"{label}: expected {expected!r}, got {actual!r}")
++
++
++def main():
++    started = datetime.now(timezone.utc)
++    evidence_dir = VERIFICATION / "evidence"
++    evidence_dir.mkdir(exist_ok=True)
++    evidence = evidence_dir / (
++        started.strftime("%Y%m%dT%H%M%S.%fZ-") + uuid.uuid4().hex[:8] + ".json"
++    )
++    report = {
++        "started_at": started.isoformat(),
++        "status": "running",
++        "python": sys.executable,
++        "python_version": sys.version,
++        "platform": platform.platform(),
++        "checkout": str(ROOT),
++        "commands": [],
++    }
++    state = None
++
++    def save():
++        evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
++
++    try:
++        if sys.version_info < (3, 10):
++            raise RuntimeError("Python 3.10 or newer is required")
++        candidate = ROOT / "taskcrate.py"
++        report["candidate"] = {"path": str(candidate), "sha256": digest(candidate)}
++        report["requirements_sha256"] = digest(ROOT / "REQUIREMENTS.md")
++        report["check_sha256"] = digest(Path(__file__))
++        state = tempfile.TemporaryDirectory(prefix="journey-state-", dir=VERIFICATION)
++        store = Path(state.name) / "tasks.json"
++        report["owned_state"] = state.name
++        save()
++
++        def drive(arguments, output, stored):
++            command = [sys.executable, str(candidate), "--store", str(store), *arguments]
++            entry = {"argv": command, "expected_output": output, "expected_store": stored}
++            report["commands"].append(entry)
++            save()
++            try:
++                result = subprocess.run(
++                    command, cwd=ROOT, capture_output=True, text=True,
++                    encoding="utf-8", timeout=10, check=False,
++                )
++            except subprocess.TimeoutExpired as error:
++                entry["timeout_seconds"] = 10
++                entry["stdout"] = (error.stdout or b"").decode("utf-8", errors="replace")
++                entry["stderr"] = (error.stderr or b"").decode("utf-8", errors="replace")
++                save()
++                raise
++            entry.update(exit_code=result.returncode, stdout=result.stdout, stderr=result.stderr)
++            entry["store_text"] = store.read_text(encoding="utf-8") if store.exists() else None
++            save()
++            require_equal("exit status", result.returncode, 0)
++            require_equal("CLI output", json.loads(result.stdout), output)
++            actual_store = json.loads(entry["store_text"]) if entry["store_text"] is not None else []
++            require_equal("persisted tasks", actual_store, stored)
++            entry["passed"] = True
++            save()
++
++        # Expectations come from REQUIREMENTS.md, independently of product output.
++        first = {"id": 1, "title": "Draft release note", "completed": False}
++        second = {"id": 2, "title": "Review migration", "completed": False}
++        completed = {"id": 1, "title": "Draft release note", "completed": True}
++        drive(["add", first["title"]], first, [first])
++        drive(["add", second["title"]], second, [first, second])
++        drive(["list"], [first, second], [first, second])
++        drive(["complete", "1"], completed, [completed, second])
++        drive(["list"], [completed, second], [completed, second])
++        require_equal("candidate unchanged during run", digest(candidate), report["candidate"]["sha256"])
++        report["status"] = "passed"
++    except (Exception, KeyboardInterrupt) as error:
++        report["status"] = "failed"
++        report["error"] = f"{type(error).__name__}: {error}"
++    finally:
++        try:
++            if state is not None:
++                state.cleanup()
++                if Path(state.name).exists():
++                    raise RuntimeError(f"owned state remains: {state.name}")
++            report["cleanup"] = "passed"
++        except Exception as error:
++            report["status"] = "failed"
++            report["cleanup"] = f"failed: {error}"
++        report["finished_at"] = datetime.now(timezone.utc).isoformat()
++        save()
++
++    # Read the retained evidence after disposable state has been removed.
++    require_equal("retained evidence", json.loads(evidence.read_text(encoding="utf-8")), report)
++    print(f"{report['status'].upper()}: TaskCrate add/list/complete journey")
++    if "error" in report:
++        print(report["error"], file=sys.stderr)
++    print(f"Cleanup: {report['cleanup']}")
++    print(f"Evidence: {evidence.relative_to(ROOT)}")
++    return 0 if report["status"] == "passed" else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
