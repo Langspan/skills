@@ -47,7 +47,8 @@
       "skills/workflow-orchestration/references/verification-and-recovery.md"
     ],
     "templates/feature-map.json": [
-      "skills/engineering-review/assets/feature-map.json"
+      "skills/engineering-review/assets/feature-map.json",
+      "skills/langspan-skills/assets/feature-map.json"
     ],
     "skills/engineering-brain/references/methods.md": [
       "skills/langspan-skills/references/methods.md"
@@ -60,6 +61,16 @@
     ],
     "skills/technical-documentation/references/google-style.md": [
       "skills/langspan-skills/references/google-style.md"
+    ],
+    "skills/engineering-review/references/runtime-verification.md": [
+      "skills/langspan-skills/references/runtime-verification.md"
+    ],
+    "skills/engineering-review/assets/verification-procedure.md": [
+      "skills/langspan-skills/assets/verification-procedure.md"
+    ],
+    "licenses/Lauren-Tan-pstack-MIT.txt": [
+      "skills/engineering-review/references/pstack-license.txt",
+      "skills/langspan-skills/references/pstack-license.txt"
     ]
   }
 }

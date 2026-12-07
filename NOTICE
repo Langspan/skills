@@ -13,6 +13,12 @@ Per-skill provenance identifies those adaptations. See LICENSE and licenses/.
 Some upstream methods adapt Matt Pocock's skills under the MIT License.
 The notice is retained in licenses/Matt-Pocock-MIT.txt and affected skill packages.
 
+Project verification generation and maintenance adapt Lauren Tan's pstack methods
+under the MIT License, Copyright (c) 2026 Lauren Tan, inspected through
+backnotprop/pstack at bbbb41f4b3545c444bbe0ffb6d67b2129af06c76.
+See sources/pstack.md for exact files and changes. The original notice is retained
+in licenses/Lauren-Tan-pstack-MIT.txt and the affected installable skill packages.
+
 The upstream LangSpan NOTICE attributes selected writing guidance to the Google
 developer documentation style guide, created by Google LLC under CC BY 4.0:
 https://developers.google.com/style

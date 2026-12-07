@@ -34,7 +34,7 @@ Use existing authorization for fixes or publication. Escalate an unresolved requ
 
 ## References
 
-- [Runtime verification and feature maps](references/runtime-verification.md) for observable product journeys.
+- [Project verification](references/runtime-verification.md) to inspect, create or maintain a reusable check of an observable product journey within the authorized scope.
 
 - [Boundary review](references/implementation-boundaries.md) for configuration, processes, dependencies and authorization.
 - [Provenance](references/provenance.md) for origin and adaptations.

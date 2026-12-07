@@ -53,6 +53,8 @@ Use `/langspan-skills` in Claude Code or `$langspan-skills` in Codex, followed b
 
 The same entry works for a feature that breaks something else, code that is hard to change, slow tests, or a delivery process that needs constant attention. It can also assess whether more agents would help and what needs fixing first. Small changes should stay small.
 
+Need a reliable way to check your app? Try `fix Create and run a reusable check for adding a task` with your own feature name. The agent uses your existing tools, runs the real user path, keeps the evidence, and leaves a procedure the next agent can reuse. It can also maintain an existing check without changing its expectations to hide a bug. [Examples](docs/use-with-your-agent.md#check-the-running-product) show both requests.
+
 ## Built from shared practice and our own work
 
 While building [LangSpan](https://github.com/Langspan/LangSpan.dev), we kept asking how to turn more agent activity into useful changes with less supervision. We learned from engineers sharing their work in public, tried those practices in our own repository, and turned the useful parts into methods other people can try. This collection brings that work together with established software engineering.
@@ -61,7 +63,7 @@ People whose work informs the collection include:
 
 | Practitioner | Practice we draw on |
 | --- | --- |
-| [Lauren Tan](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | Make mistakes harder to write through clear boundaries, safer APIs and enforceable checks. |
+| [Lauren Tan](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | Make mistakes harder to write through clear boundaries, safer APIs and enforceable checks; create and maintain practical product checks, adapted from [pstack](sources/pstack.md). |
 | [Jarred Sumner](https://ai.engineer/talks/TvsF67C2F54-ship-millions-lines-agent-written-code), creator of Bun | Check large changes against independent tests and the existing system; keep measuring as agents iterate. |
 | [Nicholas Carlini](https://www.anthropic.com/research/building-c-compiler) | Give parallel agents independent work, strong tests and useful feedback; investigate where the approach breaks down. |
 | [Matt Pocock](https://github.com/mattpocock/skills) | Resolve product decisions, break work into useful slices, diagnose failures and learn from review. |

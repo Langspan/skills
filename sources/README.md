@@ -11,6 +11,7 @@ The [attribution index](source-attributions.json) covers all 73 catalog entries.
 | Source | Role | Treatment |
 | --- | --- | --- |
 | Lauren Tan, All Code Is Slop (Except Mine) | Organizing direction: improve APIs and architecture, add mechanical constraints and verification, then judgment guidance | Original [timestamped synthesis](lauren-tan.md) from the user-supplied transcript. Product names and numerical claims remain reported |
+| Lauren Tan, pstack | Generate and maintain a reusable way to verify a real product journey | [Pinned MIT adaptation](pstack.md) of two selected methods, with scoped execution, retained evidence and no-change or blocked outcomes |
 | Original practitioners, authors and maintainers | Architecture, independent verification, delivery, context, evaluation and interface design | [Named credits and source map](practitioners.md), checked against accessible primary talks, articles and repositories on 5 December 2026; access limits retained |
 | @thehypekevin archive | 73 supplied transcripts spanning agent engineering, review, design, product and tools | [Machine-readable catalog](transcripts.json), original [consolidated lessons](transcript-lessons.md), exact file hashes and 21 parent-linked derivative clips |
 | LangSpan Engineering Knowledge System v0.2 | Original principles, examples and playbooks supplied by the owner | Preserved [working-draft snapshot](../knowledge/original-engineering-system-v0.2.md), exported from the owner's working Page; the committed snapshot is the accessible source for this edition |
