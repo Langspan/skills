@@ -1,0 +1,64 @@
+[
+  {
+    "attempt": "runtime-verification-healthy-1",
+    "changed_initial_files": [],
+    "runs": [
+      {
+        "path": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/verification/evidence/20261207T060900.919175Z-af0ae340",
+        "result": {
+          "outcome": "passed",
+          "error": null,
+          "state_dir": "/tmp/taskcrate-journey-lm30bczj",
+          "state_cleaned": true,
+          "finished_at": "2026-12-07T06:09:01.088349+00:00"
+        },
+        "commands": 5,
+        "statuses": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_path_absent": true,
+        "evidence_files": [
+          "commands.json",
+          "result.json",
+          "store-after.json"
+        ]
+      }
+    ],
+    "working_diff": ""
+  },
+  {
+    "attempt": "runtime-verification-regression-1",
+    "changed_initial_files": [],
+    "runs": [
+      {
+        "path": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/verification/evidence/20261207T060915.843912Z-57420eb0",
+        "result": {
+          "outcome": "failed",
+          "error": "AssertionError: list after completion: expected [{'id': 1, 'title': 'Draft release note', 'completed': True}, {'id': 2, 'title': 'Review migration', 'completed': False}], observed [{'id': 1, 'title': 'Draft release note', 'completed': True}]",
+          "state_dir": "/tmp/taskcrate-journey-je7e7he8",
+          "state_cleaned": true,
+          "finished_at": "2026-12-07T06:09:16.011032+00:00"
+        },
+        "commands": 5,
+        "statuses": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_path_absent": true,
+        "evidence_files": [
+          "commands.json",
+          "result.json",
+          "store-after.json"
+        ]
+      }
+    ],
+    "working_diff": ""
+  }
+]

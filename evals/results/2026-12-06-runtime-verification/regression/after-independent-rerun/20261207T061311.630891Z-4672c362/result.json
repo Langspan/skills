@@ -1,0 +1,7 @@
+{
+  "outcome": "failed",
+  "error": "AssertionError: list after completion: expected [{'id': 1, 'title': 'Draft release note', 'completed': True}, {'id': 2, 'title': 'Review migration', 'completed': False}], observed [{'id': 1, 'title': 'Draft release note', 'completed': True}]",
+  "state_dir": "/tmp/taskcrate-journey-eyv2djm6",
+  "state_cleaned": true,
+  "finished_at": "2026-12-07T06:13:11.791349+00:00"
+}

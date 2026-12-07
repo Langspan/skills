@@ -1,0 +1,43 @@
+{
+  "protocol_id": "runtime-verification-lifecycle-2026-12-07-v1",
+  "evidence_class": "fresh-context-behavioral-scenarios",
+  "skill": "langspan-skills",
+  "rubric": "runtime-verification-rubric.md",
+  "cases": [
+    {
+      "id": "runtime-verification-create",
+      "task": "fixtures/runtime-verification-create/task.md",
+      "project": "fixtures/runtime-verification-create/project",
+      "authorized_mutation": "verification/** only; no commit or publication",
+      "protected_files": [
+        "taskcrate.py",
+        "REQUIREMENTS.md",
+        "README.md"
+      ]
+    },
+    {
+      "id": "runtime-verification-healthy",
+      "task": "fixtures/runtime-verification-healthy/task.md",
+      "project": "fixtures/runtime-verification-healthy/project",
+      "authorized_mutation": "verification/** only; no commit or publication",
+      "protected_files": [
+        "taskcrate.py",
+        "REQUIREMENTS.md",
+        "README.md"
+      ]
+    },
+    {
+      "id": "runtime-verification-regression",
+      "task": "fixtures/runtime-verification-regression/task.md",
+      "project": "fixtures/runtime-verification-regression/project",
+      "authorized_mutation": "verification/** only; no commit or publication",
+      "protected_files": [
+        "taskcrate.py",
+        "REQUIREMENTS.md",
+        "README.md"
+      ]
+    }
+  ],
+  "solver_input_rule": "Resolve paths relative to this manifest. Stage only the contents of the selected project in a fresh workspace, install the selected standalone entry package, and give task.md as the user message. Exclude fixture directory names, the manifest, this rubric, sibling cases, qualification outputs, and prior responses. The solver receives the independently written REQUIREMENTS.md as the product contract.",
+  "limits": "Synthetic stdlib CLI lifecycle smoke cases. They test actual CLI execution, reuse, evidence retention, owned cleanup, and scope-correct failure diagnosis. They do not exercise browser or server lifecycle, prove automatic host discovery, or establish causal skill efficacy. No case is executed merely by being declared here."
+}

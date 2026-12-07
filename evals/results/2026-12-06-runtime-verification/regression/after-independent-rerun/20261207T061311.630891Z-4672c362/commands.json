@@ -1,0 +1,65 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/taskcrate.py",
+      "--store",
+      "/tmp/taskcrate-journey-eyv2djm6/tasks.json",
+      "add",
+      "Draft release note"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/taskcrate.py",
+      "--store",
+      "/tmp/taskcrate-journey-eyv2djm6/tasks.json",
+      "add",
+      "Review migration"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": 2, \"title\": \"Review migration\", \"completed\": false}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/taskcrate.py",
+      "--store",
+      "/tmp/taskcrate-journey-eyv2djm6/tasks.json",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": false}, {\"id\": 2, \"title\": \"Review migration\", \"completed\": false}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/taskcrate.py",
+      "--store",
+      "/tmp/taskcrate-journey-eyv2djm6/tasks.json",
+      "complete",
+      "1"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/taskcrate.py",
+      "--store",
+      "/tmp/taskcrate-journey-eyv2djm6/tasks.json",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"id\": 1, \"title\": \"Draft release note\", \"completed\": true}]\n",
+    "stderr": ""
+  }
+]

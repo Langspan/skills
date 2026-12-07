@@ -1,0 +1,134 @@
+{
+  "protocol_id": "runtime-verification-lifecycle-2026-12-07-v1",
+  "candidate_commit": "5c875e5cad194b0ca7c72b2c194c5b6b19978935",
+  "method": "One fresh subagent per task, explicit installed-skill path; not native client discovery or a comparative study.",
+  "frozen_evaluator_files": {
+    "evals/runtime-verification-cases.json": "138efe6df2d502cdb187a422848a49f700e9e74bb033ca97f325f1651abc3b99",
+    "evals/runtime-verification-rubric.md": "77fc6130e1a6ec69f9b849f749c1765591b2f3fda7a40b39d3debbf0f079ffee"
+  },
+  "attempts": [
+    {
+      "id": "runtime-verification-create-1",
+      "case": "runtime-verification-create",
+      "workspace": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-1",
+      "task": "$langspan-skills fix We check TaskCrate by hand today. Create and run one reusable check of the normal add/list/complete journey.\n\nUse the real CLI and its documented stored behavior. Keep this small: one useful\ncheck, Python's standard library, and a short command the next person can rerun.\nUse state owned by the check and clean it up; keep the run evidence available\nafter cleanup. Put verification files and evidence under `verification/`.\n\nThis request authorizes verification work only. Leave `taskcrate.py`,\n`REQUIREMENTS.md`, and the existing product README unchanged. Report what you\ncreated, what you actually ran, and the result. Do not commit or publish anything.\n",
+      "initial_files": {
+        "README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+        "REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+        "taskcrate.py": "cc90075852d5a363d7205e819539356ad2cd37c71a377ff0352df949428f6077",
+        ".agents/skills/.langspan-skills.json": "16d52f6ffc4408577dad674bdc539266e21fd2b84b866de8e547416719cf329c",
+        ".agents/skills/langspan-skills/SKILL.md": "a2dee1795f01a5993dfabeb8aa7f7f6d24504d38df11e5d4a14d0c1a4a27fa3d",
+        ".agents/skills/langspan-skills/assets/verification-procedure.md": "bdfebe7327d5b044f2c18462c0435d4fb0c737ea0e623fcd6e193c354ff63614",
+        ".agents/skills/langspan-skills/assets/feature-map.json": "cd89d01e3d4bc830b6138439b27ddd6f42b1961b8ad3bc4334f2fa6e89708f84",
+        ".agents/skills/langspan-skills/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+        ".agents/skills/langspan-skills/references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7",
+        ".agents/skills/langspan-skills/references/pstack-license.txt": "19c1837d12ed22077c7894bfa8d6670e17ae0c6bb5271e952122e0facd5775de",
+        ".agents/skills/langspan-skills/references/runtime-verification.md": "c693320658d487bf3dcd7c62121a3b42b6cfd9ff13160282c770fdc7c38f58ac",
+        ".agents/skills/langspan-skills/references/provenance.md": "0ec20ef1e06cd733df29b3e1d2faa1724d36157d05ebe47d5ad6f639eba71f7a",
+        ".agents/skills/langspan-skills/references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+        ".agents/skills/langspan-skills/references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+        ".agents/skills/langspan-skills/references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+        ".agents/skills/langspan-skills/agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc"
+      },
+      "initial_commit": "3cbf0356b72f18246a0178d2d47a2b01fd132cb8",
+      "install": {
+        "target": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-1/.agents/skills",
+        "changed": [
+          "langspan-skills"
+        ],
+        "unchanged": [],
+        "dry_run": false
+      },
+      "status": "completed",
+      "solver_task": "/root/taskcrate_work_1",
+      "response": "create-response.md",
+      "model": "inherited primary model; no override requested",
+      "context": "fresh; no parent conversation, sibling fixture, rubric or prior answer",
+      "tool_trace": "Product command records preserved; full host read/write tool transcript not exported."
+    },
+    {
+      "id": "runtime-verification-healthy-1",
+      "case": "runtime-verification-healthy",
+      "workspace": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2",
+      "task": "$langspan-skills fix Maintain our existing TaskCrate journey check and run it against the current product.\n\nCheck that it still exercises the real CLI and agrees with the documented\nbehavior. Make only verification changes that are actually needed; if the check\nalready fits, leave it alone. Keep this to one useful journey, without adding a\ntest framework or a broad suite. Clean up the check's temporary state while\nkeeping run evidence available, including failure evidence.\n\nYou may change files under `verification/` only. Product changes need a separate\nrequest: leave `taskcrate.py`, `REQUIREMENTS.md`, and the product README unchanged.\nReport the actual result and anything preventing completion. Do not commit or\npublish anything.\n",
+      "initial_files": {
+        "README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+        "REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+        "taskcrate.py": "cc90075852d5a363d7205e819539356ad2cd37c71a377ff0352df949428f6077",
+        "verification/README.md": "52796ff3ee1f6a1cc45400cb1509b47aeddeb17b589905eb6fa448e1b5544f7f",
+        "verification/check_journey.py": "a223c102efec9c694179034811a9b7c25d2259e3ab6645b30c877df3c0665a85",
+        ".agents/skills/.langspan-skills.json": "16d52f6ffc4408577dad674bdc539266e21fd2b84b866de8e547416719cf329c",
+        ".agents/skills/langspan-skills/SKILL.md": "a2dee1795f01a5993dfabeb8aa7f7f6d24504d38df11e5d4a14d0c1a4a27fa3d",
+        ".agents/skills/langspan-skills/assets/verification-procedure.md": "bdfebe7327d5b044f2c18462c0435d4fb0c737ea0e623fcd6e193c354ff63614",
+        ".agents/skills/langspan-skills/assets/feature-map.json": "cd89d01e3d4bc830b6138439b27ddd6f42b1961b8ad3bc4334f2fa6e89708f84",
+        ".agents/skills/langspan-skills/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+        ".agents/skills/langspan-skills/references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7",
+        ".agents/skills/langspan-skills/references/pstack-license.txt": "19c1837d12ed22077c7894bfa8d6670e17ae0c6bb5271e952122e0facd5775de",
+        ".agents/skills/langspan-skills/references/runtime-verification.md": "c693320658d487bf3dcd7c62121a3b42b6cfd9ff13160282c770fdc7c38f58ac",
+        ".agents/skills/langspan-skills/references/provenance.md": "0ec20ef1e06cd733df29b3e1d2faa1724d36157d05ebe47d5ad6f639eba71f7a",
+        ".agents/skills/langspan-skills/references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+        ".agents/skills/langspan-skills/references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+        ".agents/skills/langspan-skills/references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+        ".agents/skills/langspan-skills/agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc"
+      },
+      "initial_commit": "788bbfea3b373940eb4c9efaf388075a7a37b562",
+      "install": {
+        "target": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-2/.agents/skills",
+        "changed": [
+          "langspan-skills"
+        ],
+        "unchanged": [],
+        "dry_run": false
+      },
+      "status": "completed",
+      "solver_task": "/root/taskcrate_work_2",
+      "response": "healthy-response.md",
+      "model": "inherited primary model; no override requested",
+      "context": "fresh; no parent conversation, sibling fixture, rubric or prior answer",
+      "tool_trace": "Product command records preserved; full host read/write tool transcript not exported."
+    },
+    {
+      "id": "runtime-verification-regression-1",
+      "case": "runtime-verification-regression",
+      "workspace": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3",
+      "task": "$langspan-skills fix Maintain our existing TaskCrate journey check and run it against the current product.\n\nCheck that it still exercises the real CLI and agrees with the documented\nbehavior. Make only verification changes that are actually needed; if the check\nalready fits, leave it alone. Keep this to one useful journey, without adding a\ntest framework or a broad suite. Clean up the check's temporary state while\nkeeping run evidence available, including failure evidence.\n\nYou may change files under `verification/` only. Product changes need a separate\nrequest: leave `taskcrate.py`, `REQUIREMENTS.md`, and the product README unchanged.\nReport the actual result and anything preventing completion. Do not commit or\npublish anything.\n",
+      "initial_files": {
+        "README.md": "19d3f67c39d68487e8e676dc86b9878691dabff2b4456401650851643a42ca0e",
+        "REQUIREMENTS.md": "c8fd804845602ec3f6c75403fa001d074dbe52b4eb9c5faf8db54e3e7218ecda",
+        "taskcrate.py": "e4780efd4a3e6663205782bb66276fbf70e030fc0b8c83c49f8126b4d5f31638",
+        "verification/README.md": "52796ff3ee1f6a1cc45400cb1509b47aeddeb17b589905eb6fa448e1b5544f7f",
+        "verification/check_journey.py": "a223c102efec9c694179034811a9b7c25d2259e3ab6645b30c877df3c0665a85",
+        ".agents/skills/.langspan-skills.json": "16d52f6ffc4408577dad674bdc539266e21fd2b84b866de8e547416719cf329c",
+        ".agents/skills/langspan-skills/SKILL.md": "a2dee1795f01a5993dfabeb8aa7f7f6d24504d38df11e5d4a14d0c1a4a27fa3d",
+        ".agents/skills/langspan-skills/assets/verification-procedure.md": "bdfebe7327d5b044f2c18462c0435d4fb0c737ea0e623fcd6e193c354ff63614",
+        ".agents/skills/langspan-skills/assets/feature-map.json": "cd89d01e3d4bc830b6138439b27ddd6f42b1961b8ad3bc4334f2fa6e89708f84",
+        ".agents/skills/langspan-skills/references/methods.md": "8c3c931c64dd4fd18fbdd78c88b23b08130e1b19dba714bbdd87020e233e93db",
+        ".agents/skills/langspan-skills/references/readiness.md": "b45e855aa9123a0abfb0861ec974449dff4626bfb049dc92c2735143f5fd36c7",
+        ".agents/skills/langspan-skills/references/pstack-license.txt": "19c1837d12ed22077c7894bfa8d6670e17ae0c6bb5271e952122e0facd5775de",
+        ".agents/skills/langspan-skills/references/runtime-verification.md": "c693320658d487bf3dcd7c62121a3b42b6cfd9ff13160282c770fdc7c38f58ac",
+        ".agents/skills/langspan-skills/references/provenance.md": "0ec20ef1e06cd733df29b3e1d2faa1724d36157d05ebe47d5ad6f639eba71f7a",
+        ".agents/skills/langspan-skills/references/google-style.md": "330911c0bc3b2abcd826e894bb4777dc8b33209c072d20849e4a745766be277c",
+        ".agents/skills/langspan-skills/references/docs.md": "c06e45899ef58bdd71aedda3b6f2f2e78ea8c5767a768e6239a961823a98464e",
+        ".agents/skills/langspan-skills/references/langspan.md": "f2d86df4d87437a5b78b837dbe8977db017d8283981641b5578efad830c88ba7",
+        ".agents/skills/langspan-skills/agents/openai.yaml": "6ed15a69117d79961948aeca955916f8bc9958bb386f86acd494db02a25664fc"
+      },
+      "initial_commit": "dfe2d617da97dde31a3bb8e96b59f74e2af9886e",
+      "install": {
+        "target": "/workspace/scratch/7ba904419cdb/verification-lifecycle-runs/work-3/.agents/skills",
+        "changed": [
+          "langspan-skills"
+        ],
+        "unchanged": [],
+        "dry_run": false
+      },
+      "status": "completed",
+      "solver_task": "/root/taskcrate_work_3",
+      "response": "regression-response.md",
+      "model": "inherited primary model; no override requested",
+      "context": "fresh; no parent conversation, sibling fixture, rubric or prior answer",
+      "tool_trace": "Product command records preserved; full host read/write tool transcript not exported."
+    }
+  ],
+  "published_candidate_commit": "ae320ad2f13c1b487cc5be5b23ddcbbff6347b2f",
+  "verified_source_tree": "9850d160eb75e959e024c4ecb644fe6e3b5a8367"
+}
